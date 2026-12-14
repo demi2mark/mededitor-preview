@@ -870,6 +870,17 @@ ul.checklist { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
   .side-list a { padding-top: 10px; padding-bottom: 10px; }
 }
 
+/* Phone: the migration table becomes one card per deliverable */
+@media (max-width: 640px) {
+  .mg-table thead { display: none; }
+  .mg-table, .mg-table tbody, .mg-table tr, .mg-table td { display: block; width: 100%; }
+  .mg-table tr { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
+  .mg-table td { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; align-items: center; padding: 4px 0; border: 0; }
+  .mg-table td::before { content: attr(data-label); color: var(--t3, rgba(255,255,255,.55)); font-size: .85em; }
+  .mg-table input[type=text] { min-width: 0; }
+  .mg-table td > .pill, .mg-table td > .chk { justify-self: start; }
+}
+
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
 .views { flex: 1; min-height: 0; }
@@ -2057,23 +2068,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <tbody>
       
       <tr>
-        <td><strong>D01</strong> 纪要<small class="t3 block">示例学会 · 年会纪要 定稿</small></td>
-        <td><span class="pill st-等待">等待</span></td>
-        <td class="nowrap">未给</td>
-        <td>纪要_r02.md</td>
-        <td><input type="text" name="channel_D01" value="" list="channels" placeholder="待核" aria-label="D01 交付渠道"></td>
-        <td>
+        <td data-label="交付物"><strong>D01</strong> 纪要<small class="t3 block">示例学会 · 年会纪要 定稿</small></td>
+        <td data-label="状态"><span class="pill st-等待">等待</span></td>
+        <td data-label="期限" class="nowrap">未给</td>
+        <td data-label="底稿">纪要_r02.md</td>
+        <td data-label="交付渠道"><input type="text" name="channel_D01" value="" list="channels" placeholder="待核" aria-label="D01 交付渠道"></td>
+        <td data-label="发件记录">
           <label class="chk small"><input type="checkbox" name="verified_D01" value="1" ><span>已核实：没有漏登的发件</span></label>
           </td>
       </tr>
       
       <tr>
-        <td><strong>D02</strong> 会后快讯</td>
-        <td><span class="pill st-结项">结项</span></td>
-        <td class="nowrap">未给</td>
-        <td>—</td>
-        <td><input type="text" name="channel_D02" value="" list="channels" placeholder="待核" aria-label="D02 交付渠道"></td>
-        <td>
+        <td data-label="交付物"><strong>D02</strong> 会后快讯</td>
+        <td data-label="状态"><span class="pill st-结项">结项</span></td>
+        <td data-label="期限" class="nowrap">未给</td>
+        <td data-label="底稿">—</td>
+        <td data-label="交付渠道"><input type="text" name="channel_D02" value="" list="channels" placeholder="待核" aria-label="D02 交付渠道"></td>
+        <td data-label="发件记录">
           <label class="chk small"><input type="checkbox" name="verified_D02" value="1" ><span>已核实：没有漏登的发件</span></label>
           </td>
       </tr>
@@ -2856,11 +2867,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   
 <main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>文献库</h1>
-    <p>2 张研究卡 · 记下反复要核对的数字和页码，在对话和意见里直接引用</p></header>
+    <p>2 张研究卡 · 常核的数字和页码，审稿时直接引用</p></header>
   
   <div class="card-row lib-bar">
     <form class="card search-box lib-search" action="/library" method="get" role="search">
-      <input type="search" name="q" value="" placeholder="按名称、人群、DOI、数字或标签筛选" aria-label="筛选研究卡">
+      <input type="search" name="q" value="" placeholder="名称、DOI、数字或标签" aria-label="筛选研究卡">
       <button class="btn">筛选</button>
     </form>
     <a class="btn primary" href="#library-new"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
@@ -3402,14 +3413,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01 底稿设为“<mark>王教授</mark>访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01_<mark>王教授</mark>访谈_推文_r02_标记版.docx</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
@@ -3704,7 +3715,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">…给的数据表 〔研究 r20261214-01：<mark>ZX-101</mark> 示例单抗 II 期单…〕</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
@@ -3880,14 +3891,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">D01 底稿设为“降糖药<mark>患者</mark>手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起盲审：<mark>患者</mark>能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
@@ -3982,14 +3993,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-03-D01">
           <span class="r-main">发起<mark>盲审</mark>：重点看结论强度和数据表述</span>
-          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 12:03</small>
+          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起<mark>盲审</mark>：患者能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:14</small>
         </a>
       </li>
       
@@ -4101,17 +4112,17 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-0071a8c73b7d"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-3a7891f1578a"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-a1cd14cc82c5">
+<div class="msg user" id="m-755c1bc96ae2">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
   
 </div>
 
 
-<div class="msg bot" id="m-0c4b45fc785b" >
+<div class="msg bot" id="m-568b1bf42865" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4143,7 +4154,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/0/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/568b1bf42865/i/0/cite" data-cite-msg="m-568b1bf42865">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4162,7 +4173,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/1/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/568b1bf42865/i/1/cite" data-cite-msg="m-568b1bf42865">引用研究</button>
   </div>
 </li><li class="item v-否决">
   
@@ -4181,7 +4192,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-否决">已否决</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/2/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/568b1bf42865/i/2/cite" data-cite-msg="m-568b1bf42865">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4191,19 +4202,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-0c4b45fc785b" class="inline-err"></div>
+    <div id="err-568b1bf42865" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-c0ce0d3a0cb8">
+<div class="msg user" id="m-95404695c86a">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-131f20f7c82f" >
+<div class="msg bot" id="m-7c39d45a56c2" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4231,7 +4242,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/0/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7c39d45a56c2/i/0/cite" data-cite-msg="m-7c39d45a56c2">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4246,7 +4257,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/1/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7c39d45a56c2/i/1/cite" data-cite-msg="m-7c39d45a56c2">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4261,7 +4272,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/2/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7c39d45a56c2/i/2/cite" data-cite-msg="m-7c39d45a56c2">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4278,12 +4289,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-131f20f7c82f" class="inline-err"></div>
+    <div id="err-7c39d45a56c2" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-e500bf0b77e0">
+<div class="msg bot" id="m-8e408f97a267">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
@@ -4295,7 +4306,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <a class="btn ghost small" href="#doc-11">对照底稿</a>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-e500bf0b77e0" class="small"></span>
+    <span id="open-8e408f97a267" class="small"></span>
     
     
     
@@ -4311,19 +4322,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-e500bf0b77e0" class="inline-err"></div>
+    <div id="err-8e408f97a267" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-5940ac0239b6">
+<div class="msg user" id="m-a0e0ce429ae5">
   <div class="bubble">核对一下客户给的数据表 <a class="cite" href="#lib-r20261214-01">〔研究 r20261214-01：ZX-101 示例单抗 II 期单…〕</a></div>
   <div class="att-row"><span class="chip">ZX-101_数据表.xlsx</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-5c4596b2e41a" >
+<div class="msg bot" id="m-fa61433191fb" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4377,7 +4388,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/0/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/fa61433191fb/i/0/cite" data-cite-msg="m-fa61433191fb">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4396,7 +4407,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/1/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/fa61433191fb/i/1/cite" data-cite-msg="m-fa61433191fb">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4415,7 +4426,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/2/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/fa61433191fb/i/2/cite" data-cite-msg="m-fa61433191fb">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4428,7 +4439,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-5c4596b2e41a" class="inline-err"></div>
+    <div id="err-fa61433191fb" class="inline-err"></div>
   </div>
 </div>
 
@@ -4651,7 +4662,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -4674,7 +4685,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -4695,7 +4706,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:03</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -4718,7 +4729,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:03</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -4741,7 +4752,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:03</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -5210,7 +5221,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -5233,7 +5244,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -5256,7 +5267,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:03</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -5279,7 +5290,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:03</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -5302,7 +5313,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:03</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -6178,10 +6189,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-7d7543c2d151"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-633e9ced6a4d"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-cb794a549dfb">
+<div class="msg user" id="m-dbe0fb458dae">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
   
@@ -6190,7 +6201,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-30b3d8faf93a" >
+<div class="msg bot wide" id="m-07e83feeae88" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6209,9 +6220,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-30b3d8faf93a" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-30b3d8faf93a" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-30b3d8faf93a" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-07e83feeae88" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-07e83feeae88" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-07e83feeae88" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -6511,7 +6522,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让 Codex 出修改清单</button>
     </div>
     
-    <div id="err-30b3d8faf93a" class="inline-err"></div>
+    <div id="err-07e83feeae88" class="inline-err"></div>
   </div>
 </div>
 
@@ -6686,7 +6697,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -6969,10 +6980,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-fee39331c52b"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-1847a71d00e8"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-be9279b3f4b0">
+<div class="msg user" id="m-f7612ca5956b">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
   
@@ -6981,7 +6992,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-c1562176817e" >
+<div class="msg bot wide" id="m-ae4756bc36ef" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -7000,12 +7011,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 12:03 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 12:14 交回</p>
         
         
         
         
-        <div id="err-c1562176817e-codex" class="inline-err"></div>
+        <div id="err-ae4756bc36ef-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -7026,11 +7037,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-c1562176817e-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-ae4756bc36ef-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-c1562176817e-antigravity" class="small"></span>
+          <span id="pkgmsg-ae4756bc36ef-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-c1562176817e-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-ae4756bc36ef-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -7096,7 +7107,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-c1562176817e-antigravity" class="inline-err"></div>
+        <div id="err-ae4756bc36ef-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -7117,11 +7128,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-c1562176817e-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-ae4756bc36ef-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-c1562176817e-claude" class="small"></span>
+          <span id="pkgmsg-ae4756bc36ef-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-c1562176817e-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-ae4756bc36ef-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -7187,7 +7198,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-c1562176817e-claude" class="inline-err"></div>
+        <div id="err-ae4756bc36ef-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -7198,7 +7209,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-c1562176817e" class="inline-err"></div>
+    <div id="err-ae4756bc36ef" class="inline-err"></div>
   </div>
 </div>
 
@@ -7366,7 +7377,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -7387,7 +7398,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -7857,7 +7868,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
@@ -7880,7 +7891,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:03</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:14</small></span>
         
         <span class="factions">
           
