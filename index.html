@@ -773,6 +773,21 @@ fieldset.genres legend small { color: var(--t3); font-weight: 400; margin-left: 
 .genre-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
 .genre-hint { margin-top: 6px; }
 .genre-hint p { margin: 0 0 4px; }
+.genre-rows { margin-top: 10px; display: grid; gap: 8px; }
+.genre-rows > p { margin: 0; }
+.genre-row { display: grid; grid-template-columns: 7em minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 11em); gap: 8px; align-items: end; }
+.genre-row > strong { font-weight: 500; padding-bottom: 9px; }
+.genre-row label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--t2); min-width: 0; }
+.genre-row[hidden], [data-genre-rows][hidden], .grid label[hidden], small[hidden] { display: none; }
+.brief-field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; color: var(--t2); font-size: 13px; }
+.brief-field textarea { width: 100%; min-height: 72px; }
+.brief-field small { display: block; margin-top: 4px; }
+.brief-card textarea { width: 100%; margin: 6px 0 4px; }
+.brief-text { white-space: pre-line; margin: 6px 0; }
+@media (max-width: 640px) {
+  .genre-row { grid-template-columns: 1fr 1fr; }
+  .genre-row > strong { grid-column: 1 / -1; padding-bottom: 0; }
+}
 ul.checklist { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
 .genre-card .card-head a { margin-left: auto; }
 .prompt-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
@@ -805,6 +820,55 @@ ul.checklist { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
   margin: 6px 0 10px; padding: 8px 10px; border-radius: 10px; background: var(--well, transparent); border: 1px solid var(--line); }
 .inline-check label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--t2); }
 .actions .inline-check { margin: 0; }
+
+/* ---- first-use guide ---- */
+.guide { margin-bottom: 14px; padding: 18px 22px; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.guide-head .card-label { margin: 0; }
+.guide-steps { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.guide-steps li { display: flex; gap: 12px; align-items: center; }
+.guide-steps li > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.guide-steps small { color: var(--t2); }
+.guide-steps b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font-size: 12px; font-weight: 600; background: var(--card-sel); border: 1px solid var(--line-hi); color: var(--t2); }
+.guide-steps li.done strong { color: var(--t3); font-weight: 400; }
+.guide-steps li.done b { background: var(--good); border-color: transparent; color: var(--btn-ink); }
+.guide-steps li.next b { background: var(--accent); border-color: transparent; color: var(--btn-ink); }
+@media (max-width: 640px) {
+  .guide { padding: 16px; }
+  .guide-steps li { flex-wrap: wrap; }
+  .guide-steps li .btn { margin-left: 36px; }
+}
+
+/* ---- phones and tablets ---- */
+/* iPhone home indicator and notch: keep the composer and side bar clear of them */
+.composer { margin-bottom: max(18px, env(safe-area-inset-bottom)); }
+.side { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  .composer { margin-bottom: max(10px, env(safe-area-inset-bottom)); }
+  /* conversation header: a two-line title beside the tools, instead of one word per line */
+  .convo-head { align-items: center; padding: 12px 12px 4px 58px; gap: 8px; }
+  .convo-title .eyebrow { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .convo-title h1 { font-size: 17px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; overflow-wrap: anywhere; }
+  .head-tools { flex: none; gap: 6px; }
+  .head-tools .cls-long { display: none; }
+  .head-tools .btn { padding: 4px 9px; }
+  /* deliverable tabs scroll sideways in one row; the in-conversation search gives way to the global one */
+  .dtabs { flex-wrap: nowrap; padding: 6px 12px 8px; }
+  .dtabs a { flex: none; }
+  .dtabs .thread-search { display: none; }
+  .doc-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .dpara { grid-template-columns: 26px minmax(0, 1fr); padding: 3px 2px; }
+}
+/* touch screens: fingers need bigger targets, and iOS zooms into any field under 16px */
+@media (pointer: coarse) {
+  .btn.small, .seg label, .chip button { min-height: 36px; }
+  .btn { min-height: 40px; }
+  .icon-btn { width: 40px; height: 40px; }
+  input[type=text], input[type=search], input[type=date], input:not([type]), select, textarea, .composer textarea { font-size: 16px; }
+  .side-list a { padding-top: 10px; padding-bottom: 10px; }
+}
 
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
@@ -896,6 +960,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h1>总览</h1>
     <p>12 月 14 日<span class="sep">|</span>4 项进行中，1 项已过期</p>
   </header>
+
+  
 
   
   
@@ -1057,7 +1123,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <span class="bk-dot" aria-hidden="true"></span>
       <span class="bk-name">Google 云端硬盘</span>
       <span class="bk-when">8 分钟前<small>12-14 10:05</small></span>
-      <p class="bk-hint">工作文件夹不在云端硬盘里。如果已经在云端硬盘的“偏好设置 → 我的 Mac”里添加了它，可以忽略这条；否则下一步：在那里添加工作文件夹。</p>
+      <p class="bk-hint">工作文件夹不在云端硬盘里。如果已经在云端硬盘的“偏好设置 → 我的 Mac”里添加了它，可以忽略这条；否则下一步：在那里添加工作文件夹（“受限”级别的委托请先确认客户允许上云）。</p>
     </li>
     
   </ul>
@@ -1070,7 +1136,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <li><i class="lv-L0" aria-hidden="true"></i>L0 公开资料<b>1</b></li><li><i class="lv-L1" aria-hidden="true"></i>L1 内部一般<b>1</b></li><li><i class="lv-L2" aria-hidden="true"></i>L2 客户保密<b>1</b></li><li><i class="lv-L3" aria-hidden="true"></i>L3 受限<b>1</b></li>
   </ul>
   
-  
+  <p class="notice warn small">有 1 个“受限”委托。这台 Mac 装了 Google 云端硬盘；如果在它的“偏好设置 → 我的 Mac”里添加过工作文件夹，这些委托也会上传到云端。下一步：打开云端硬盘的偏好设置核对一次；客户不允许上云的话，把工作文件夹从“我的 Mac”里移除。</p>
 </section>
 
     
@@ -1275,12 +1341,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </svg></button>
   
 <main id="main" tabindex="-1" class="page narrow">
-  <header class="hero"><h1>接新稿</h1><p>三步填完，自动建好委托文件夹和续作单，然后直接进入对话</p></header>
+  <header class="hero"><h1>接新稿</h1><p>三步填完，自动建好委托文件夹和续作单，然后直接进入对话。一个项目有几样交付物，就在第三步勾选几个稿型</p></header>
   <form class="card form wizard" method="post" action="/intake" enctype="multipart/form-data" data-step="1" novalidate>
     <ol class="wiz-steps" aria-label="步骤">
       <li data-go="1"><b>1</b>委托和资料</li>
       <li data-go="2"><b>2</b>保密级别</li>
-      <li data-go="3"><b>3</b>第一个交付物</li>
+      <li data-go="3"><b>3</b>交付物</li>
     </ol>
     
 
@@ -1301,6 +1367,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 王教授">
         </label>
       </div>
+      <label class="wide brief-field">客户需求说明 <small class="muted">可选</small>
+        <textarea name="brief" rows="3" maxlength="2000" placeholder="例如：宣传并突出示例药在二线治疗中的优势，目标是让临床医生了解适用人群、愿意处方；关键信息……；不要出现“首选”“治愈”"></textarea>
+        <small class="t3">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</small>
+      </label>
       <p class="where" data-where>将建在　<code>01-医学作业 / <span data-w="client">客户</span> / <span data-w="title">项目</span></code></p>
       <datalist id="clients"><option>示例医学传播</option><option>示例学会</option><option>示例药企医学部</option></datalist>
       <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
@@ -1340,49 +1410,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <section class="step" data-step-no="3">
       <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
       
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -1501,10 +1611,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <span class="pill st-暂停">预览版不检测</span></div>
     <dl class="kv">
       <div><dt>版本</dt><dd>正式版在这里显示本机 Codex 的版本</dd></div>
+      
+      
       <div><dt>最高可交给 Codex 的资料</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
       <div><dt>模型</dt><dd>Codex 默认</dd></div>
     </dl>
     
+    <p class="muted small">Codex 随 ChatGPT 桌面应用一起更新。每次版本变化后，MedEditor 会先用一段虚构的示例文字自检一次（审阅和修改各一次），通过了才交给它真正的稿件。</p>
     <p class="muted small">每次交给 Codex 前，材料会转成文字、换成匿名文件名，复制到一个临时文件夹；Codex 看不到你的 MedEditor 文件夹。每次运行都会留下记录。</p>
     <h3 class="sub-label">最近运行</h3>
     
@@ -1601,8 +1714,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <section class="card" id="rules">
     <div class="card-row"><h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/>
 </svg>Agent 执行规则</h2>
-      <span class="pill st-结项">v2026.12.2</span></div>
-    <p class="muted small">每次交给 Codex、以及复制给其他审阅者的任务包，都会附上这 15 条精简规则（指纹 10254950de）。每次运行记录里都写明用的是哪一版。</p>
+      <span class="pill st-结项">v2026.12.4</span></div>
+    <p class="muted small">每次交给 Codex、以及复制给其他审阅者的任务包，都会附上这 16 条精简规则（指纹 46d33f7ff7）。每次运行记录里都写明用的是哪一版。</p>
     
     <ol class="rules-list">
       
@@ -1647,8 +1760,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <p class="small t2">MedEditor 生成标记版时，原稿一个字不动，另存一份新文件；修订还是高亮、用什么颜色、修订署名写谁，按本项目的约定来（委托页右栏“本项目标记方式”），没有通用的固定颜色。改动处原来已有颜色标记或批注时：高亮方式不改它，留给编辑手动处理；修订方式会保留原样并提醒逐条核对。原稿已用过同一种高亮颜色时也会提醒。</p></details></li>
       
       <li><details><summary><b>R11</b> 每条意见都有依据</summary>
-        <p class="small"><span class="t3">执行：</span>每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。</p>
-        <p class="small t2">编辑裁决时要能马上翻到原文核对。没有依据的意见不是不能提，但要明确标出来，由编辑判断。</p></details></li>
+        <p class="small"><span class="t3">执行：</span>每条意见写明依据在哪份材料、哪一段（例如“材料2 第 12 段”，段落编号即 [P12] 里的数字），不写文件名。没有依据时写“无依据”，并把严重程度标为“待核”。</p>
+        <p class="small t2">编辑裁决时要能马上翻到原文核对。材料按“材料1、材料2”称呼，是因为发给模型的只有编号，没有原文件名（见 R1）；有底稿时材料1 就是底稿，其余按附加的顺序排。没有依据的意见不是不能提，但要明确标出来，由编辑判断。</p></details></li>
       
       <li><details><summary><b>R12</b> 研究卡优先</summary>
         <p class="small"><span class="t3">执行：</span>提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。</p>
@@ -1665,6 +1778,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li><details><summary><b>R15</b> 输出格式</summary>
         <p class="small"><span class="t3">执行：</span>输出只用任务要求的结构，不加额外解释，使用简体中文。</p>
         <p class="small t2">MedEditor 按固定结构读取结果。多写一句解释，整次运行就可能读不出来。</p></details></li>
+      
+      <li><details><summary><b>R16</b> 客户需求不突破证据边界</summary>
+        <p class="small"><span class="t3">执行：</span>任务说明里的“客户需求说明”只交代传播目的、重点信息和忌用表述，用来决定写什么、突出什么；它不改变 R3、R4、R8 的要求。 即使需求是突出某产品的优势或促进处方，表述仍须与证据层级相符，不写成确证获益或普遍推荐，已获批的适应证与超说明书用法分开写，不贬低其他治疗。需求与证据冲突时按证据写，并把冲突列为待核项，写明是哪一句需求。</p>
+        <p class="small t2">客户委托医学稿件，往往有明确的传播目的，例如“突出某药的优势，让临床医生愿意处方”。这是正当的需求，编辑要照顾到：先讲什么、重点放在哪里、用哪些数据。但医学内容的可信度靠证据，一旦把探索性结果写成确证获益，或把超说明书用法写成常规推荐，伤害的是客户和医生两方。所以需求说明决定“写什么、怎么排”，证据决定“能说到什么程度”。接新稿页面在需求说明旁边有一行提示，提醒的就是这件事。</p></details></li>
       
     </ol>
   </section>
@@ -1710,6 +1827,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <p class="t3 small">检查时只向 GitHub 询问最新版本号，不发送任何资料；MedEditor 不会自动下载或安装。</p>
   </section>
 
+  <section class="card" id="guide">
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg>上手指引</h2>
+    <p class="t2 small">总览页上的五步指引：接新稿、设底稿、说一句话、逐条确认、生成标记版。做完或关掉后就不再显示。</p>
+    
+    <form method="post" action="/guide" class="actions"><input type="hidden" name="show" value="1"><button class="btn small">重新显示上手指引</button></form>
+  </section>
+
   <section class="card" id="support">
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/>
 </svg>遇到问题时</h2>
@@ -1723,10 +1848,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
 </svg>存放位置</h2>
     <dl class="kv">
-      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmppc0w9_n3/ws</dd></div>
-      <div><dt>研究卡</dt><dd class="path">/tmp/tmppc0w9_n3/ws/02-长期资料/研究卡</dd></div>
-      <div><dt>对话记录</dt><dd class="path">/tmp/tmppc0w9_n3/data</dd></div>
-      <div><dt>运行记录</dt><dd class="path">/tmp/tmppc0w9_n3/runs</dd></div>
+      <div><dt>工作文件夹</dt><dd class="path">~/Documents/MedEditor</dd></div>
+      <div><dt>研究卡</dt><dd class="path">~/Documents/MedEditor/02-长期资料/研究卡</dd></div>
+      <div><dt>对话记录</dt><dd class="path">~/Library/Application Support/MedEditor</dd></div>
+      <div><dt>运行记录</dt><dd class="path">~/Library/Application Support/MedEditor/runs</dd></div>
     </dl>
     <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态，但“本周效率”的数字来自它。对话记录不在工作文件夹里：时间机器会备份它，云端硬盘不会。</p>
     
@@ -1904,7 +2029,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <div><dt>编号</dt><dd>c-c311efeea0</dd></div>
     </dl>
     
-    <ul class="mg-notes small"><li>D01 旧记录没有底稿指纹，已按现在的文件记下。请确认这就是当时的版本。</li></ul>
+    <ul class="mg-notes small"><li>D01 在办，但工作台里没有对应的行：“下一步”和“谁行动”暂记为待核，迁移后在右栏补上。</li><li>D01 旧记录没有底稿指纹，已按现在的文件记下。请确认这就是当时的版本。</li></ul>
     
     <fieldset class="classes">
       <legend>资料保密级别 <em>必填</em></legend>
@@ -3277,14 +3402,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01 底稿设为“<mark>王教授</mark>访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01_<mark>王教授</mark>访谈_推文_r02_标记版.docx</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
@@ -3579,7 +3704,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">…给的数据表 〔研究 r20261214-01：<mark>ZX-101</mark> 示例单抗 II 期单…〕</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
@@ -3755,14 +3880,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">D01 底稿设为“降糖药<mark>患者</mark>手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起盲审：<mark>患者</mark>能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
@@ -3857,14 +3982,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-03-D01">
           <span class="r-main">发起<mark>盲审</mark>：重点看结论强度和数据表述</span>
-          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 11:01</small>
+          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起<mark>盲审</mark>：患者能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 12:03</small>
         </a>
       </li>
       
@@ -3952,7 +4077,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-6" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2<span class="cls-long"> · 客户保密</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -3976,17 +4101,17 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-f9ebac7569de"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-0071a8c73b7d"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-fd697d34db0e">
+<div class="msg user" id="m-a1cd14cc82c5">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
   
 </div>
 
 
-<div class="msg bot" id="m-2178ce9943ce" >
+<div class="msg bot" id="m-0c4b45fc785b" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4018,7 +4143,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/0/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/0/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4037,7 +4162,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/1/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/1/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
   </div>
 </li><li class="item v-否决">
   
@@ -4056,7 +4181,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-否决">已否决</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/2/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/0c4b45fc785b/i/2/cite" data-cite-msg="m-0c4b45fc785b">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4066,19 +4191,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-2178ce9943ce" class="inline-err"></div>
+    <div id="err-0c4b45fc785b" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-fb5582525d15">
+<div class="msg user" id="m-c0ce0d3a0cb8">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-e8c63b34a813" >
+<div class="msg bot" id="m-131f20f7c82f" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4106,7 +4231,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/0/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/0/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4121,7 +4246,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/1/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/1/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4136,7 +4261,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/2/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/131f20f7c82f/i/2/cite" data-cite-msg="m-131f20f7c82f">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4153,12 +4278,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-e8c63b34a813" class="inline-err"></div>
+    <div id="err-131f20f7c82f" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-c03b2c29fe41">
+<div class="msg bot" id="m-e500bf0b77e0">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
@@ -4170,7 +4295,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <a class="btn ghost small" href="#doc-11">对照底稿</a>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-c03b2c29fe41" class="small"></span>
+    <span id="open-e500bf0b77e0" class="small"></span>
     
     
     
@@ -4186,19 +4311,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-c03b2c29fe41" class="inline-err"></div>
+    <div id="err-e500bf0b77e0" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-589260946344">
+<div class="msg user" id="m-5940ac0239b6">
   <div class="bubble">核对一下客户给的数据表 <a class="cite" href="#lib-r20261214-01">〔研究 r20261214-01：ZX-101 示例单抗 II 期单…〕</a></div>
   <div class="att-row"><span class="chip">ZX-101_数据表.xlsx</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-7fb3849e5c20" >
+<div class="msg bot" id="m-5c4596b2e41a" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4252,7 +4377,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/0/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/0/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4271,7 +4396,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/1/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/1/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4290,7 +4415,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/2/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/5c4596b2e41a/i/2/cite" data-cite-msg="m-5c4596b2e41a">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4303,7 +4428,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-7fb3849e5c20" class="inline-err"></div>
+    <div id="err-5c4596b2e41a" class="inline-err"></div>
   </div>
 </div>
 
@@ -4439,6 +4564,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-01/brief">
+        <input type="hidden" name="d" value="D01">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
   <section class="card genre-card">
@@ -4512,7 +4651,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -4535,7 +4674,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -4556,7 +4695,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 11:01</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -4579,7 +4718,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 11:01</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -4602,7 +4741,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 11:01</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -4683,49 +4822,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -4823,7 +5002,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-17" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2<span class="cls-long"> · 客户保密</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -4953,6 +5132,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-01/brief">
+        <input type="hidden" name="d" value="D02">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
 
@@ -5017,7 +5210,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -5040,7 +5233,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -5063,7 +5256,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 11:01</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -5086,7 +5279,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 11:01</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -5109,7 +5302,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 11:01</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -5190,49 +5383,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -5330,7 +5563,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-23" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L3" title="受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）">L3 · 受限</span>
+      <span class="badge cls-L3" title="受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）">L3<span class="cls-long"> · 受限</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -5598,6 +5831,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-04/brief">
+        <input type="hidden" name="d" value="D01">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
   <section class="card genre-card">
@@ -5731,49 +5978,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -5871,7 +6158,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-24" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L0" title="公开资料（已公开发表、可随意引用）">L0 · 公开资料</span>
+      <span class="badge cls-L0" title="公开资料（已公开发表、可随意引用）">L0<span class="cls-long"> · 公开资料</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -5891,10 +6178,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-fedd6885e920"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-7d7543c2d151"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-bba11aac7014">
+<div class="msg user" id="m-cb794a549dfb">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
   
@@ -5903,7 +6190,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-aef4c234e43e" >
+<div class="msg bot wide" id="m-30b3d8faf93a" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -5922,9 +6209,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-aef4c234e43e" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-aef4c234e43e" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-aef4c234e43e" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-30b3d8faf93a" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-30b3d8faf93a" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-30b3d8faf93a" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -6224,7 +6511,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让 Codex 出修改清单</button>
     </div>
     
-    <div id="err-aef4c234e43e" class="inline-err"></div>
+    <div id="err-30b3d8faf93a" class="inline-err"></div>
   </div>
 </div>
 
@@ -6312,6 +6599,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-03/brief">
+        <input type="hidden" name="d" value="D01">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
   <section class="card genre-card">
@@ -6385,7 +6686,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -6464,49 +6765,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -6604,7 +6945,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-30" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1<span class="cls-long"> · 内部一般</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -6628,10 +6969,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-0f0598e5dd71"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-fee39331c52b"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-2d3d54e9d51b">
+<div class="msg user" id="m-be9279b3f4b0">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
   
@@ -6640,7 +6981,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-817c1a2170ed" >
+<div class="msg bot wide" id="m-c1562176817e" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6659,12 +7000,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 11:01 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 12:03 交回</p>
         
         
         
         
-        <div id="err-817c1a2170ed-codex" class="inline-err"></div>
+        <div id="err-c1562176817e-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -6685,11 +7026,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-817c1a2170ed-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-c1562176817e-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-817c1a2170ed-antigravity" class="small"></span>
+          <span id="pkgmsg-c1562176817e-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-817c1a2170ed-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-c1562176817e-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -6697,7 +7038,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
 - 本次重点：患者能不能看懂，有没有不安全的说法
 
-## 规则（Agent 执行规则 v2026.12.2）
+## 规则（Agent 执行规则 v2026.12.4，全文）
+# Agent 执行规则 v2026.12.4
+
+你在一个临时目录中工作。`in/` 是本次唯一可用材料，`out/` 是唯一可写位置（只读任务不写文件）。
+
 - [R1] 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
 - [R2] 客户是第一读者，临床医生和专科专家是默认第二读者；任务说明另有规定时以任务说明为准。
 - [R2] 按任务说明里的受众、渠道和交付形式判断；资料范围、受众或交付形式不清楚时，把它列为待核项，不要自行假定。
@@ -6713,11 +7058,16 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - [R9] 客户、产品、专家、渠道、颜色、字数、宣传语、模板、适应证、医保、审批、会议数据和发布日期只属于本项目和本次日期，不得套用到其他项目。
 - [R9] 医院版、媒体版、企业版、会场版按各自渠道核对，不能互换。
 - [R10] 修改清单只提出能在原文里唯一定位的替换，不整段重写；保留原文、原有颜色和批注的含义，不覆盖已有的待确认项。
-- [R11] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- [R11] 每条意见写明依据在哪份材料、哪一段（例如“材料2 第 12 段”，段落编号即 [P12] 里的数字），不写文件名。没有依据时写“无依据”，并把严重程度标为“待核”。
 - [R12] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
 - [R13] 严格检查假设、证据和推理；发现证据不足、概念混淆、越界或结论过强时直接指出，并说明依据。
 - [R14] 在总结里说明本次查了哪些方面（数字、术语、逻辑、引用、标记），以及哪些没能检查、有什么风险。
 - [R15] 输出只用任务要求的结构，不加额外解释，使用简体中文。
+- [R16] 任务说明里的“客户需求说明”只交代传播目的、重点信息和忌用表述，用来决定写什么、突出什么；它不改变 R3、R4、R8 的要求。
+- [R16] 即使需求是突出某产品的优势或促进处方，表述仍须与证据层级相符，不写成确证获益或普遍推荐，已获批的适应证与超说明书用法分开写，不贬低其他治疗。需求与证据冲突时按证据写，并把冲突列为待核项，写明是哪一句需求。
+
+（由 规则说明.md 生成；人读说明另见该文件。）
+
 
 ## 输出格式（必须严格遵守）
 只输出一张表格，不要输出表格以外的任何文字。表头固定为：
@@ -6746,7 +7096,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-817c1a2170ed-antigravity" class="inline-err"></div>
+        <div id="err-c1562176817e-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -6767,11 +7117,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-817c1a2170ed-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-c1562176817e-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-817c1a2170ed-claude" class="small"></span>
+          <span id="pkgmsg-c1562176817e-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-817c1a2170ed-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-c1562176817e-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -6779,7 +7129,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
 - 本次重点：患者能不能看懂，有没有不安全的说法
 
-## 规则（Agent 执行规则 v2026.12.2）
+## 规则（Agent 执行规则 v2026.12.4，全文）
+# Agent 执行规则 v2026.12.4
+
+你在一个临时目录中工作。`in/` 是本次唯一可用材料，`out/` 是唯一可写位置（只读任务不写文件）。
+
 - [R1] 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
 - [R2] 客户是第一读者，临床医生和专科专家是默认第二读者；任务说明另有规定时以任务说明为准。
 - [R2] 按任务说明里的受众、渠道和交付形式判断；资料范围、受众或交付形式不清楚时，把它列为待核项，不要自行假定。
@@ -6795,11 +7149,16 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - [R9] 客户、产品、专家、渠道、颜色、字数、宣传语、模板、适应证、医保、审批、会议数据和发布日期只属于本项目和本次日期，不得套用到其他项目。
 - [R9] 医院版、媒体版、企业版、会场版按各自渠道核对，不能互换。
 - [R10] 修改清单只提出能在原文里唯一定位的替换，不整段重写；保留原文、原有颜色和批注的含义，不覆盖已有的待确认项。
-- [R11] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- [R11] 每条意见写明依据在哪份材料、哪一段（例如“材料2 第 12 段”，段落编号即 [P12] 里的数字），不写文件名。没有依据时写“无依据”，并把严重程度标为“待核”。
 - [R12] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
 - [R13] 严格检查假设、证据和推理；发现证据不足、概念混淆、越界或结论过强时直接指出，并说明依据。
 - [R14] 在总结里说明本次查了哪些方面（数字、术语、逻辑、引用、标记），以及哪些没能检查、有什么风险。
 - [R15] 输出只用任务要求的结构，不加额外解释，使用简体中文。
+- [R16] 任务说明里的“客户需求说明”只交代传播目的、重点信息和忌用表述，用来决定写什么、突出什么；它不改变 R3、R4、R8 的要求。
+- [R16] 即使需求是突出某产品的优势或促进处方，表述仍须与证据层级相符，不写成确证获益或普遍推荐，已获批的适应证与超说明书用法分开写，不贬低其他治疗。需求与证据冲突时按证据写，并把冲突列为待核项，写明是哪一句需求。
+
+（由 规则说明.md 生成；人读说明另见该文件。）
+
 
 ## 输出格式（必须严格遵守）
 只输出一张表格，不要输出表格以外的任何文字。表头固定为：
@@ -6828,7 +7187,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-817c1a2170ed-claude" class="inline-err"></div>
+        <div id="err-c1562176817e-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -6839,7 +7198,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-817c1a2170ed" class="inline-err"></div>
+    <div id="err-c1562176817e" class="inline-err"></div>
   </div>
 </div>
 
@@ -6929,6 +7288,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-02/brief">
+        <input type="hidden" name="d" value="D01">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
 
@@ -6993,7 +7366,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -7014,7 +7387,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -7095,49 +7468,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -7235,7 +7648,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="head-tools">
       <a class="btn ghost small" href="#doc-33" title="在浏览器里查看稿件、对照两个版本"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>稿件</a>
-      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1<span class="cls-long"> · 内部一般</span></span>
       <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
 </svg></button>
     </div>
@@ -7359,6 +7772,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
+  <section class="card brief-card" id="brief">
+    <details >
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>客户需求说明</h3><span class="t3 small">还没写</span></summary>
+      
+      <form method="post" action="/c/c20261214-02/brief">
+        <input type="hidden" name="d" value="D02">
+        <textarea name="brief" rows="4" maxlength="2000" placeholder="例如：突出示例药在二线治疗中的缓解率优势；目标是让临床医生了解适用人群；不要出现“首选”“治愈”"></textarea>
+        <p class="t3 small">客户的传播目的会交给 Codex，用来决定写什么、突出什么；但能说到什么程度仍以证据为准：不写成确证获益或普遍推荐，已获批适应证和超说明书用法分开写。</p>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   
   
   <section class="card genre-card">
@@ -7430,7 +7857,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -7453,7 +7880,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 11:01</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 12:03</small></span>
         
         <span class="factions">
           
@@ -7534,49 +7961,89 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2>添加交付物</h2>
     
     
-<fieldset class="genres">
-  <legend>稿型 <small>选了会自动带出交付物类型、检查清单和给 Codex 的要求</small></legend>
-  <div class="genre-pick" role="radiogroup">
-    <label class="chk"><input type="radio" name="genre" value="" checked data-genre-type=""><span>不指定</span></label>
+
+<fieldset class="genres" data-genres>
+  <legend>稿型 <small>可以多选：勾几个稿型，就建几个交付物，各自带出检查清单和给 Codex 的要求；都不勾，就按下面填的类型建一个</small></legend>
+  <div class="genre-pick" role="group" aria-label="稿型">
     
-    <label class="chk"><input type="radio" name="genre" value="byline"  data-genre-type="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
+    <label class="chk"><input type="checkbox" name="genre" value="byline"  data-genre-type="署名文章" data-genre-name="署名文章" data-genre-task="以专家名义发表的观点或科普文章。专家对每一句话负责：观点、数据和结论都要经得起专家本人推敲。" data-genre-list="作者署名、单位和职称与资料一致
 观点与专家既往公开表述不冲突
 数据、研究名称和引用出处逐一可查
 结论强度与证据等级相符
 没有超出适应证的推荐"><span>署名文章</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
+    <label class="chk"><input type="checkbox" name="genre" value="interview"  data-genre-type="专家访谈稿" data-genre-name="采访稿" data-genre-task="根据采访录音或速记整理的问答稿。要忠于专家原话的意思，同时让文字通顺可读。" data-genre-list="问答对应，没有张冠李戴
 专家原意没有被改变或拔高
 口语中的数字、药名已核对
 删去的口头语不影响意思
 标题和导语与正文一致"><span>采访稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
+    <label class="chk"><input type="checkbox" name="genre" value="case-post"  data-genre-type="病例推文" data-genre-name="病例推文" data-genre-task="面向医生的病例分享推文。患者信息必须去标识化，个案结果不能写成普遍疗效。" data-genre-list="患者信息已去标识化（姓名、住院号、照片等）
 检查数值和单位与病历一致
 治疗方案标明是否为超适应证或研究性用药
 个案疗效没有被推广为普遍结论
 讨论部分有文献支持"><span>病例推文</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
+    <label class="chk"><input type="checkbox" name="genre" value="slides"  data-genre-type="幻灯讲稿" data-genre-name="幻灯讲稿" data-genre-task="幻灯片及配套讲稿。每页信息要少而准，图表数字与原始文献一致，讲稿与幻灯片内容对应。" data-genre-list="每页标题概括本页结论
 图表数字、单位和出处与文献一致
 讲稿与对应页内容相符
 缩写首次出现时有全称
 参考文献页完整"><span>幻灯讲稿</span></label>
     
-    <label class="chk"><input type="radio" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
+    <label class="chk"><input type="checkbox" name="genre" value="proofread"  data-genre-type="基础审校" data-genre-name="基础审校" data-genre-task="只做文字层面的审校：错别字、标点、术语统一、数字和单位格式。不改观点和结构。" data-genre-list="错别字和标点
 术语和药名前后统一
 数字、单位、百分号格式统一
 参考文献格式"><span>基础审校</span></label>
     
   </div>
   <div class="genre-hint t2 small" data-genre-hint hidden></div>
+  <div class="genre-rows" data-genre-rows hidden>
+    <p class="t3 small">每个交付物可以分别填类型、渠道和期限；渠道和期限留空，就用下面的共用设置。</p>
+    
+    <div class="genre-row" data-genre-row="byline" hidden>
+      <strong>署名文章</strong>
+      <label><span class="sr-only">署名文章 的</span>类型<input type="text" name="type_byline" value="署名文章" list="types"></label>
+      <label><span class="sr-only">署名文章 的</span>渠道<input type="text" name="channel_byline" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">署名文章 的</span>期限<input type="date" name="due_byline" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="interview" hidden>
+      <strong>采访稿</strong>
+      <label><span class="sr-only">采访稿 的</span>类型<input type="text" name="type_interview" value="专家访谈稿" list="types"></label>
+      <label><span class="sr-only">采访稿 的</span>渠道<input type="text" name="channel_interview" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">采访稿 的</span>期限<input type="date" name="due_interview" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="case-post" hidden>
+      <strong>病例推文</strong>
+      <label><span class="sr-only">病例推文 的</span>类型<input type="text" name="type_case-post" value="病例推文" list="types"></label>
+      <label><span class="sr-only">病例推文 的</span>渠道<input type="text" name="channel_case-post" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">病例推文 的</span>期限<input type="date" name="due_case-post" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="slides" hidden>
+      <strong>幻灯讲稿</strong>
+      <label><span class="sr-only">幻灯讲稿 的</span>类型<input type="text" name="type_slides" value="幻灯讲稿" list="types"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>渠道<input type="text" name="channel_slides" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">幻灯讲稿 的</span>期限<input type="date" name="due_slides" value=""></label>
+    </div>
+    
+    <div class="genre-row" data-genre-row="proofread" hidden>
+      <strong>基础审校</strong>
+      <label><span class="sr-only">基础审校 的</span>类型<input type="text" name="type_proofread" value="基础审校" list="types"></label>
+      <label><span class="sr-only">基础审校 的</span>渠道<input type="text" name="channel_proofread" value="" list="channels" placeholder="同下方共用"></label>
+      <label><span class="sr-only">基础审校 的</span>期限<input type="date" name="due_proofread" value=""></label>
+    </div>
+    
+  </div>
 </fieldset>
 <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
+  <label data-type-field ><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
   <label><span>交付渠道 <em>必填</em></span>
     <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+    <small data-shared-note hidden>几个交付物共用，上面单独填了的除外</small>
   </label>
   <label>期限
     <input type="date" name="due" value="">
@@ -11873,30 +12340,43 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   });
 }
 {
-  // 稿型: fill the deliverable type (unless the editor typed their own) and show what it brings
-  const hint = (box, r) => {
-    const h = box.querySelector('[data-genre-hint]'); if (!h) return;
-    h.replaceChildren();
-    if (!r || !r.value) { h.hidden = true; return; }
-    const p = document.createElement('p'); p.textContent = r.dataset.genreTask; h.append(p);
-    const items = (r.dataset.genreList || '').split('\n').filter(Boolean);
-    if (items.length) {
-      const ul = document.createElement('ul'); ul.className = 'checklist';
-      items.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
-      h.append(ul);
+  // 稿型 (several may be ticked): one deliverable each. Shows what each brings; with two or more the
+  // shared type field gives way to a small row per 稿型 (type, channel, due date).
+  const sync = (box) => {
+    const form = box.closest('form'), boxes = [...box.querySelectorAll('input[name=genre][data-genre-type]')];
+    const on = boxes.filter(b => b.checked);
+    const h = box.querySelector('[data-genre-hint]');
+    if (h) {
+      h.replaceChildren();
+      on.forEach(r => {
+        const p = document.createElement('p');
+        if (on.length > 1) { const b = document.createElement('strong'); b.textContent = r.dataset.genreName + '：'; p.append(b); }
+        p.append(r.dataset.genreTask || ''); h.append(p);
+        const items = (r.dataset.genreList || '').split('\n').filter(Boolean);
+        if (items.length) {
+          const ul = document.createElement('ul'); ul.className = 'checklist';
+          items.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
+          h.append(ul);
+        }
+      });
+      h.hidden = !on.length;
     }
-    h.hidden = false;
+    const many = on.length > 1;
+    const rows = box.querySelector('[data-genre-rows]');
+    if (rows) {
+      rows.hidden = !many;
+      rows.querySelectorAll('[data-genre-row]').forEach(r => { r.hidden = !on.some(b => b.value === r.dataset.genreRow); });
+    }
+    const tf = form && form.querySelector('[data-type-field]'), t = tf && tf.querySelector('input[name=type]');
+    if (tf) { tf.hidden = many; t.required = !many; }
+    const note = form && form.querySelector('[data-shared-note]'); if (note) note.hidden = !many;
+    if (t && on.length === 1 && (!t.value || t.dataset.auto === t.value)) { t.value = on[0].dataset.genreType; t.dataset.auto = t.value; }
+    if (t && !on.length && t.dataset.auto === t.value) { t.value = ''; t.dataset.auto = ''; }
   };
   document.addEventListener('change', e => {
-    const r = e.target.closest('input[name=genre][data-genre-type]'); if (!r) return;
-    const form = r.form, box = r.closest('fieldset');
-    const t = form && form.querySelector('input[name=type]');
-    if (t && (!t.value || t.dataset.auto === t.value)) { t.value = r.dataset.genreType; t.dataset.auto = t.value; }
-    hint(box, r);
+    const r = e.target.closest('input[name=genre][data-genre-type]'); if (r) sync(r.closest('[data-genres]'));
   });
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('input[name=genre][data-genre-type]:checked').forEach(r => hint(r.closest('fieldset'), r));
-  });
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-genres]').forEach(sync));
 }
 </script>
 <script>
