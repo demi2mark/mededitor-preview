@@ -1,330 +1,526 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="jingye">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedEditor 工作空间预览</title>
 <meta name="claude:search" content="MedEditor 医学编辑工作空间的可点击预览，全部使用虚构示例数据。左侧是委托列表，中间是在某个委托里用中文对话下指令（审稿、按反馈返修），结果逐条采纳或否决并生成标记版，右侧是交付物状态、底稿、文件和发件登记。另有总览看板、接稿表单和设置页。预览不保存任何内容。">
-<style>:root { color-scheme: light; }
-:root {
-  --bg: #fbfbfa; --side: #f4f4f2; --card: #ffffff; --ink: #17181c; --ink2: #3d4049; --muted: #75787f;
-  --line: #e6e6e2; --line2: #d9d9d4; --accent: #3451d1; --accent-ink: #ffffff; --accent-soft: #eef1fd;
-  --good: #1d7a4c; --good-soft: #e9f5ee; --warn: #9a5b00; --warn-soft: #fdf4e3; --bad: #b3261e; --bad-soft: #fcecea;
-  --r: 12px; --shadow: 0 1px 2px rgba(20, 20, 30, .04), 0 4px 16px rgba(20, 20, 30, .04);
-  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+<script>try{var t=localStorage.getItem('medkit-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>/* MedEditor · night-sky glass theme. Five themes share one set of variables. */
+:root, [data-theme="jingye"] {
+  --sky: linear-gradient(180deg, #0B1320 0%, #111D30 52%, #182740 100%);
+  --glow: radial-gradient(1100px 560px at 50% -12%, rgba(120, 158, 210, .14), transparent 64%);
+  --stars: .55;
+  --t1: rgba(255, 255, 255, .92); --t2: rgba(255, 255, 255, .64); --t3: rgba(255, 255, 255, .52);
+  --card: rgba(255, 255, 255, .07); --card-hover: rgba(255, 255, 255, .105); --card-sel: rgba(255, 255, 255, .14);
+  --line: rgba(255, 255, 255, .085); --line-hi: rgba(255, 255, 255, .24); --well: rgba(255, 255, 255, .06);
+  --field: rgba(255, 255, 255, .07); --field-line: rgba(255, 255, 255, .12);
+  --accent: #8CB6E3; --warn: #E3B661; --bad: #E58A80; --good: #8FCFA8;
+  --accent-grad: linear-gradient(90deg, #6FA8DC, #8CCFD8);
+  --warn-grad: linear-gradient(90deg, #E3C06B, #E39A57);
+  --bad-grad: linear-gradient(90deg, #E9A07A, #E5787A);
+  --btn: #E9EEF5; --btn-ink: #0E1726;
+  --shadow: 0 10px 28px rgba(4, 9, 18, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --side-bg: rgba(14, 22, 36, .55); --pop-bg: rgba(20, 30, 48, .86);
+  color-scheme: dark;
 }
+[data-theme="qingchuan"] {
+  --sky: linear-gradient(180deg, #CFE0F2 0%, #E1ECF8 52%, #EDF3FA 100%);
+  --glow: radial-gradient(1100px 560px at 50% -12%, rgba(255, 255, 255, .55), transparent 64%);
+  --stars: 0;
+  --t1: rgba(12, 24, 42, .92); --t2: rgba(12, 24, 42, .7); --t3: rgba(12, 24, 42, .6);
+  --card: rgba(255, 255, 255, .55); --card-hover: rgba(255, 255, 255, .7); --card-sel: rgba(255, 255, 255, .88);
+  --line: rgba(20, 44, 78, .1); --line-hi: rgba(20, 44, 78, .24); --well: rgba(20, 44, 78, .06);
+  --field: rgba(255, 255, 255, .72); --field-line: rgba(20, 44, 78, .16);
+  --accent: #245C99; --warn: #845700; --bad: #A63D33; --good: #1F6B43;
+  --accent-grad: linear-gradient(90deg, #4C8BD0, #3AA6B9);
+  --warn-grad: linear-gradient(90deg, #E2B04A, #D9822F);
+  --bad-grad: linear-gradient(90deg, #E2835C, #D45656);
+  --btn: #13243B; --btn-ink: #F3F7FC;
+  --shadow: 0 10px 28px rgba(40, 70, 110, .12), inset 0 1px 0 rgba(255, 255, 255, .7);
+  --side-bg: rgba(255, 255, 255, .45); --pop-bg: rgba(246, 250, 255, .94);
+  color-scheme: light;
+}
+[data-theme="liuxia"] {
+  --sky: linear-gradient(180deg, #1B1530 0%, #34213F 55%, #5A3046 100%);
+  --glow: radial-gradient(1100px 560px at 50% 112%, rgba(240, 150, 120, .22), transparent 64%);
+  --stars: .35; --accent: #E9B0C4; --accent-grad: linear-gradient(90deg, #C99BE0, #EDA6B8);
+  --side-bg: rgba(30, 20, 44, .55); --pop-bg: rgba(40, 26, 54, .88);
+}
+[data-theme="yanyu"] {
+  --sky: linear-gradient(180deg, #1A2228 0%, #25313A 55%, #34434D 100%);
+  --glow: radial-gradient(1100px 560px at 50% -12%, rgba(200, 215, 225, .12), transparent 64%);
+  --stars: 0; --accent: #A9C6D6; --accent-grad: linear-gradient(90deg, #8FB3C7, #A9D0CB);
+  --side-bg: rgba(26, 34, 40, .55); --pop-bg: rgba(32, 42, 50, .9);
+}
+[data-theme="songyan"] {
+  --sky: linear-gradient(180deg, #0E1613 0%, #16231E 55%, #1F3129 100%);
+  --glow: radial-gradient(1100px 560px at 50% -12%, rgba(150, 200, 170, .12), transparent 64%);
+  --stars: .3; --accent: #9DCFB0; --accent-grad: linear-gradient(90deg, #7DBE98, #A9D7A0);
+  --side-bg: rgba(14, 22, 19, .55); --pop-bg: rgba(20, 32, 27, .9);
+}
+
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
-body { margin: 0; font: 15px/1.6 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font: 13px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--t1); background: #0B1320; -webkit-font-smoothing: antialiased; }
+.sky { position: fixed; inset: 0; z-index: -1; background: var(--glow), var(--sky); transition: background 400ms ease; }
+.sky::after { content: ""; position: absolute; inset: 0; opacity: var(--stars); pointer-events: none; transition: opacity 400ms ease;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 64%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 41% 12%, #fff, transparent), radial-gradient(1px 1px at 58% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 69% 82%, #fff, transparent), radial-gradient(1.4px 1.4px at 83% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 91% 57%, #fff, transparent), radial-gradient(1px 1px at 6% 77%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 90%, #fff, transparent), radial-gradient(1.2px 1.2px at 76% 6%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 72%, #fff, transparent), radial-gradient(1px 1px at 18% 44%, #fff, transparent);
+  background-size: 640px 640px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1 { font-size: 24px; line-height: 1.25; margin: 0; font-weight: 650; letter-spacing: -.01em; }
-h2 { font-size: 17px; margin: 0 0 10px; font-weight: 650; }
-h3 { font-size: 15px; margin: 0; font-weight: 650; }
-p { margin: 0 0 8px; }
-small, .small { font-size: 13px; }
-.muted { color: var(--muted); }
-.eyebrow { color: var(--muted); font-size: 13px; margin: 0 0 2px; }
+h1, h2, h3 { margin: 0; color: var(--t1); }
+h2 { font-size: 15px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; }
+p { margin: 0 0 6px; }
+small, .small { font-size: 12px; }
+.t2, .muted { color: var(--t2); } .t3 { color: var(--t3); }
 .ok { color: var(--good); } .err { color: var(--bad); font-weight: 600; }
-.due-late { color: var(--bad); font-weight: 600; } .due-soon { color: var(--warn); font-weight: 600; }
-.due-ok, .due-none { color: var(--muted); }
+.due-late { color: var(--bad); } .due-soon { color: var(--warn); } .due-ok, .due-none { color: var(--t3); }
+.ic { width: 14px; height: 14px; flex: none; vertical-align: -2px; }
 
-/* shell */
-.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; }
-body.work .shell { grid-template-columns: 264px minmax(0, 1fr) 340px; }
-.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column;
-  padding: 16px 12px; gap: 10px; overflow: hidden; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--ink); padding: 4px 8px 6px; }
-.brand:hover { text-decoration: none; }
-.logo { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center;
-  font-size: 14px; font-weight: 700; }
-.side-nav a, .side-foot a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--ink2); }
-.side-nav a:hover, .side-foot a:hover, .side-list a:hover { background: rgba(0,0,0,.04); text-decoration: none; }
-.side-nav a.on, .side-foot a.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
-.side-head { font-size: 12px; color: var(--muted); padding: 6px 10px 0; }
-.side-search { padding: 6px 10px !important; font-size: 13px !important; background: #fff; }
-.side-list { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
-.side-list a { display: block; padding: 8px 10px; border-radius: 9px; color: var(--ink); margin-bottom: 2px; }
-.side-list a.on { background: #fff; box-shadow: var(--shadow); }
-.side-list a.idle { opacity: .6; }
-.s-title { display: block; font-weight: 550; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-.s-sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-sub span:last-child { white-space: nowrap; }
-.side-empty { color: var(--muted); font-size: 13px; padding: 8px 10px; }
-.side-foot { border-top: 1px solid var(--line); padding-top: 8px; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); vertical-align: middle; }
-.dot.warn { background: #e2a400; } .dot.st-在办 { background: var(--accent); } .dot.st-等待 { background: #e2a400; }
-.dot.st-暂停 { background: #b9b9b4; } .dot.st-结项 { background: var(--good); }
+/* glass */
+.card, .composer, .msg.user .bubble, .item, .cluster, .rev, .filecard, .starter {
+  backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow);
+  transition: background 160ms ease, border-color 160ms ease; animation: rise 420ms both; }
+a.card { color: inherit; display: block; }
+a.card:hover { background: var(--card-hover); border-color: var(--line-hi); text-decoration: none; }
+.card-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--t3); margin-bottom: 8px; }
+.card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.card-row .card-label { margin: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.bento > *:nth-child(2) { animation-delay: 30ms; } .bento > *:nth-child(3) { animation-delay: 60ms; }
+.bento > *:nth-child(4) { animation-delay: 90ms; } .bento > *:nth-child(5) { animation-delay: 120ms; }
+.bento > *:nth-child(6) { animation-delay: 150ms; } .bento > *:nth-child(7) { animation-delay: 180ms; }
+.bento > *:nth-child(8) { animation-delay: 210ms; } .bento > *:nth-child(n+9) { animation-delay: 240ms; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; }
+  .card, .msg { animation: fade 200ms both !important; }
+  .steps li.now::before, .spin { animation: none !important; }
+}
 
-/* buttons & inputs */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 9px;
-  border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: inherit; font-weight: 550;
-  cursor: pointer; white-space: nowrap; }
-.btn:hover { border-color: #c4c4be; text-decoration: none; background: #fafaf8; }
-.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btn.primary:hover { background: #2b2d33; }
-.btn.primary:disabled { background: #c9c9c4; border-color: #c9c9c4; cursor: not-allowed; }
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--field-line); background: var(--well); color: var(--t1); font: inherit; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease; }
+.btn:hover { background: var(--card-hover); border-color: var(--line-hi); text-decoration: none; }
+.btn.primary { background: var(--btn); border-color: transparent; color: var(--btn-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.06); background: var(--btn); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.ghost { background: transparent; }
-.btn.small { padding: 4px 12px; font-size: 13px; border-radius: 8px; }
+.btn.small { padding: 4px 11px; font-size: 12px; }
 .btn.block { width: 100%; }
-.btn.ok-btn { border-color: #b7dcc7; color: var(--good); }
-.btn.ok-btn:hover { background: var(--good-soft); }
-button.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+.btn.ok-btn { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--well); color: var(--t2); cursor: pointer; }
+.icon-btn:hover { color: var(--t1); background: var(--card-hover); }
+.icon-btn .ic { width: 16px; height: 16px; }
+button.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
 button.link:hover { text-decoration: underline; }
 input[type=text], input[type=search], input[type=date], input:not([type]), select, textarea {
-  width: 100%; padding: 8px 11px; border: 1px solid var(--line2); border-radius: 9px; font: inherit; font-weight: 400;
-  background: #fff; color: var(--ink); }
-input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, button:focus-visible, a:focus-visible {
-  outline: 2px solid #9db0f2; outline-offset: 1px; }
-.seg { display: inline-flex; background: #ececea; border-radius: 10px; padding: 3px; }
+  width: 100%; padding: 7px 10px; border: 1px solid var(--field-line); border-radius: 10px; font: inherit; font-size: 13px;
+  background: var(--field); color: var(--t1); }
+input::placeholder, textarea::placeholder { color: var(--t3); }
+select option { color: #111; background: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seg { display: inline-flex; background: var(--well); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
 .seg label { position: relative; }
-.seg input { position: absolute; opacity: 0; inset: 0; }
-.seg span { display: block; padding: 5px 14px; border-radius: 8px; cursor: pointer; color: var(--muted); font-weight: 550; }
-.seg input:checked + span { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
-.seg input:focus-visible + span { outline: 2px solid #9db0f2; }
-.seg.small span { padding: 3px 10px; font-size: 13px; }
-.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-.pill.st-在办 { background: var(--accent-soft); color: var(--accent); }
-.pill.st-等待 { background: var(--warn-soft); color: var(--warn); }
-.pill.st-暂停 { background: #eeeeec; color: var(--muted); }
-.pill.st-结项 { background: var(--good-soft); color: var(--good); }
-.badge { font-size: 12.5px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; }
-.badge.cls-L3 { border-color: #f0b8b2; color: var(--bad); background: var(--bad-soft); }
-.badge.cls-L2 { border-color: #f1d9a8; color: var(--warn); background: var(--warn-soft); }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg span { display: block; padding: 4px 12px; border-radius: 999px; color: var(--t2); font-weight: 500; transition: background 150ms; }
+.seg input:checked + span { background: var(--card-sel); color: var(--t1); box-shadow: inset 0 0 0 1px var(--line-hi); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); }
+.seg.small span { padding: 3px 10px; font-size: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 500;
+  white-space: nowrap; background: var(--well); color: var(--t2); border: 1px solid var(--line); }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.st-在办 { color: var(--accent); } .pill.st-等待 { color: var(--warn); } .pill.st-暂停 { color: var(--t3); } .pill.st-结项 { color: var(--good); }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--t3); vertical-align: middle; }
+.dot.warn, .dot.st-等待 { background: var(--warn); } .dot.st-在办 { background: var(--accent); }
+.dot.st-暂停 { background: var(--t3); opacity: .6; } .dot.st-结项 { background: var(--good); }
+.badge { font-size: 11px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--t2); white-space: nowrap; background: var(--well); }
+.badge.cls-L2 { color: var(--warn); } .badge.cls-L3 { color: var(--bad); }
+
+/* shell + frosted sidebar */
+.shell { display: grid; grid-template-columns: 296px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; }
+body.work .shell { grid-template-columns: 296px minmax(0, 1fr) 340px; }
+.side { display: flex; flex-direction: column; gap: 10px; padding: 14px 12px; background: var(--side-bg);
+  border-right: 1px solid var(--line); backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%);
+  overflow: hidden; z-index: 20; transition: transform 350ms cubic-bezier(.32, .72, 0, 1); }
+.side-top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; color: var(--t1); padding: 2px 6px; }
+.brand:hover { text-decoration: none; }
+.logo { width: 24px; height: 24px; border-radius: 8px; background: var(--accent-grad); color: #0B1320; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; }
+.side-close, .side-open, .scrim { display: none; }
+.side-nav a, .side-foot a { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; color: var(--t2); }
+.side-nav a:hover, .side-foot a:hover, .side-list a:hover { background: var(--card-hover); text-decoration: none; }
+.side-nav a.on, .side-foot a.on { background: var(--card-sel); color: var(--t1); }
+.side-head { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--t3); padding: 6px 10px 0; }
+.side-list { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.side-list a { display: block; padding: 8px 10px; border-radius: 12px; color: var(--t1); margin-bottom: 2px; transition: background 150ms; }
+.side-list a.on { background: var(--card-sel); box-shadow: inset 0 0 0 1px var(--line); }
+.side-list a.idle { opacity: .55; }
+.s-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--t3); }
+.s-sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-sub span:last-child { white-space: nowrap; }
+.side-empty { color: var(--t3); padding: 8px 10px; }
+.side-foot { border-top: 1px solid var(--line); padding-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+.side-foot a { flex: 1; }
 
 /* pages */
-.page { overflow-y: auto; padding: 28px 40px 64px; }
-.page > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
-.page.narrow > * { max-width: 760px; }
-.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-.lead { color: var(--ink2); margin-bottom: 16px; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--shadow); }
-.stat .num { display: block; font-size: 30px; font-weight: 650; line-height: 1.1; letter-spacing: -.02em; }
-.stat .lbl { color: var(--muted); font-size: 13px; }
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
-.filters .search { flex: 1; min-width: 220px; width: auto; }
-.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.page { overflow-y: auto; padding: 26px 28px 64px; }
+.page > * { max-width: 1360px; margin-left: auto; margin-right: auto; }
+.page.narrow > * { max-width: 780px; }
+.hero { text-align: center; padding: 18px 0 22px; }
+.hero h1 { font-size: 30px; font-weight: 400; letter-spacing: -.3px; }
+.hero p { color: var(--t2); font-size: 14px; margin: 2px 0 0; }
+.hero .sep { margin: 0 10px; color: var(--t3); }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.span-2 { grid-column: span 2; } .span-4 { grid-column: 1 / -1; } .row-2 { grid-row: span 2; }
+.stat .big { font-size: 38px; font-weight: 300; letter-spacing: -.8px; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 2px 0 14px; }
+.big.due-soon { color: var(--warn); } .big.due-late { color: var(--bad); }
+.foot { color: var(--t2); font-size: 12px; margin: 0; }
+.alert-card { border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.alert-card.warn { border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.alert-card details summary, .notice details summary { color: var(--t3); font-size: 12px; cursor: pointer; }
+pre { white-space: pre-wrap; font-size: 12px; background: var(--well); padding: 8px; border-radius: 10px; color: var(--t2); }
+
+.fc { list-style: none; margin: 0 0 10px; padding: 0; }
+.fc li { display: grid; grid-template-columns: minmax(0, 1.3fr) 64px minmax(0, 1.6fr) 48px; align-items: center; gap: 12px;
+  padding: 9px 0; border-top: 1px solid var(--line); }
+.fc li:first-child { border-top: 0; }
+.fc-name { color: var(--t1); font-weight: 500; overflow: hidden; }
+.fc-name:hover { text-decoration: none; color: var(--accent); }
+.fc-name span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-name small { color: var(--t3); font-weight: 400; }
+.fc-when { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.fc-track { position: relative; height: 5px; border-radius: 999px; background: var(--well); }
+.fc-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent-grad); }
+.fc-bar.due-soon { background: var(--warn-grad); } .fc-bar.due-late { background: var(--bad-grad); }
+.fc-today { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--t1); opacity: .8; }
+.fc-date { color: var(--t2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.fc li.undated { opacity: .6; }
+
+.commission .c-title { font-size: 15px; font-weight: 500; margin: 0 0 10px; line-height: 1.4; }
+.c-dots { display: flex; align-items: center; gap: 5px; margin-bottom: 14px; font-size: 12px; }
+.c-dots .t3 { margin-left: 6px; }
+.commission.idle { opacity: .6; }
+.commission.add { display: grid; place-items: center; align-content: center; gap: 6px; color: var(--t2); border-style: dashed; min-height: 120px; }
+.commission.add .ic { width: 20px; height: 20px; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.filters .search { width: 260px; }
+.table-wrap { overflow-x: auto; }
 table.board { width: 100%; border-collapse: collapse; }
-.board th, .board td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.board th { font-weight: 550; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-.board tr:last-child td { border-bottom: 0; }
-.board td small { display: block; color: var(--muted); }
+.board th, .board td { padding: 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.board th { font-weight: 500; font-size: 11px; color: var(--t3); white-space: nowrap; border-top: 0; }
+.board td small { display: block; color: var(--t3); }
 .board td.due { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.board td.due small.due-late, .board td.due small.due-soon { color: inherit; }
-.board td.due small.due-late { color: var(--bad); } .board td.due small.due-soon { color: var(--warn); }
-.board a.strong { font-weight: 600; color: var(--ink); }
-.board tr.st-暂停 td, .board tr.st-结项 td { color: var(--muted); }
-.empty { background: var(--card); border: 1px dashed var(--line2); border-radius: var(--r); padding: 36px; text-align: center; color: var(--muted); }
-.notice { border-radius: var(--r); padding: 12px 16px; margin-bottom: 16px; border: 1px solid; }
-.notice h2 { font-size: 15px; margin: 2px 0 6px; }
+.board a.strong { font-weight: 500; color: var(--t1); }
+.board tr.st-暂停 td, .board tr.st-结项 td { color: var(--t3); }
+.empty { border: 1px dashed var(--line-hi); border-radius: 14px; padding: 30px; text-align: center; color: var(--t2); }
+
+.notice { border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--card); }
 .notice p { margin: 3px 0; }
-.notice.small { font-size: 13px; padding: 10px 12px; }
-.notice.bad { background: var(--bad-soft); border-color: #f2c6c1; }
-.notice.warn { background: var(--warn-soft); border-color: #f0dcae; }
-.notice-item { padding: 6px 0; border-top: 1px solid rgba(0,0,0,.06); }
-details summary { cursor: pointer; }
-details > summary { list-style: none; }
-details > summary::-webkit-details-marker { display: none; }
-.notice details summary { color: var(--muted); font-size: 13px; }
-pre { white-space: pre-wrap; font-size: 12.5px; background: rgba(255,255,255,.7); padding: 8px; border-radius: 8px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.card-head h2 { margin: 0; }
-.form h2 { margin-top: 8px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 16px; margin: 10px 0 14px; }
-.grid label, .stack label { display: flex; flex-direction: column; gap: 4px; font-weight: 550; font-size: 13.5px; color: var(--ink2); }
+.notice.small { font-size: 12px; }
+.notice.bad { border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.notice.warn { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.notice.good { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.form h2 { margin: 10px 0 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px 14px; margin: 10px 0 12px; }
+.grid label, .stack label { display: flex; flex-direction: column; gap: 4px; font-weight: 500; font-size: 12px; color: var(--t2); }
 .grid label.wide { grid-column: 1 / -1; }
-.grid small { color: var(--muted); font-weight: 400; }
-em { font-style: normal; font-weight: 400; color: var(--bad); font-size: 12px; }
-fieldset.classes { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 16px 12px; margin: 16px 0; }
-legend { font-weight: 600; font-size: 13.5px; padding: 0 4px; }
-label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400; padding: 4px 0; cursor: pointer; }
-.actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.grid small { color: var(--t3); font-weight: 400; }
+em { font-style: normal; font-weight: 400; color: var(--warn); font-size: 11px; }
+fieldset.classes { border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 10px; margin: 14px 0; }
+legend { font-weight: 500; font-size: 12px; color: var(--t2); padding: 0 4px; }
+label.radio { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; cursor: pointer; color: var(--t1); }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 dl.kv { margin: 0 0 10px; display: grid; gap: 6px; }
-dl.kv div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; }
-dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; }
-.path { word-break: break-all; font-size: 13px; }
-.kvtable { width: 100%; border-collapse: collapse; font-size: 14px; }
-.kvtable th, .kvtable td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.kvtable th { color: var(--muted); font-weight: 550; font-size: 12.5px; }
+dl.kv div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; }
+dl.kv dt { color: var(--t3); } dl.kv dd { margin: 0; }
+.path { word-break: break-all; }
+.kvtable { width: 100%; border-collapse: collapse; }
+.kvtable th, .kvtable td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+.kvtable th { color: var(--t3); font-weight: 500; font-size: 11px; border-top: 0; }
+.themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.theme { border: 1px solid var(--line); border-radius: 14px; padding: 0; overflow: hidden; cursor: pointer; background: var(--well);
+  color: var(--t1); font: inherit; text-align: left; }
+.theme i { display: block; height: 56px; }
+.theme span { display: block; padding: 6px 10px; font-size: 12px; }
+.theme[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.page.narrow > .card + .card, .page.narrow > .card + form, .page.narrow > header + .card { margin-top: 14px; }
 
 /* conversation */
-.convo { display: flex; flex-direction: column; height: 100vh; background: var(--card); }
-.convo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 32px 10px; }
-.dtabs { display: flex; gap: 4px; padding: 0 28px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-.dtabs a { padding: 8px 12px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 550; font-size: 14px; }
-.dtabs a:hover { color: var(--ink); text-decoration: none; }
-.dtabs a.on { color: var(--ink); border-bottom-color: var(--ink); }
-.dtabs a .dot { margin-right: 6px; }
-.dtabs a.add { color: var(--accent); }
-.thread { flex: 1; overflow-y: auto; padding: 24px 32px 12px; }
+.convo { display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+.convo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 28px 6px; }
+.convo-title .eyebrow { color: var(--t3); font-size: 12px; margin: 0; }
+.convo-title h1 { font-size: 22px; font-weight: 400; letter-spacing: -.2px; }
+.head-tools { display: flex; align-items: center; gap: 8px; }
+.panel-toggle { display: none; }
+.dtabs { display: flex; gap: 6px; padding: 8px 28px 10px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.dtabs a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; color: var(--t2);
+  border: 1px solid var(--line); background: var(--well); white-space: nowrap; font-size: 12px; }
+.dtabs a:hover { color: var(--t1); text-decoration: none; background: var(--card-hover); }
+.dtabs a.on { color: var(--t1); background: var(--card-sel); border-color: var(--line-hi); }
+.dtabs a.add { color: var(--accent); background: none; border-style: dashed; }
+.thread { flex: 1; overflow-y: auto; padding: 22px 28px 10px; }
 .thread > * { max-width: 780px; margin-left: auto; margin-right: auto; }
-.hello { text-align: center; padding: 6vh 0 12px; }
-.hello h2 { font-size: 22px; }
-.hello > p { color: var(--muted); max-width: 520px; margin: 0 auto 20px; }
+.thread > .wide { max-width: 1000px; }
+.hello { text-align: center; padding: 5vh 0 10px; }
+.hello h2 { font-size: 24px; font-weight: 400; }
+.hello > p { color: var(--t2); max-width: 520px; margin: 6px auto 18px; }
 .starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
-.starter { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; font: inherit;
-  font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; }
-.starter:hover { border-color: var(--line2); background: #fafaf8; }
-.starter small { display: block; color: var(--muted); font-weight: 400; }
-.msg { margin-bottom: 22px; }
+.starter { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font: inherit; color: var(--t1);
+  font-weight: 500; cursor: pointer; text-align: left; transition: background 150ms, border-color 150ms; box-shadow: var(--shadow); }
+.starter:hover { background: var(--card-hover); border-color: var(--line-hi); }
+.starter small { display: block; color: var(--t3); font-weight: 400; margin-top: 2px; }
+.msg { margin-bottom: 20px; animation: rise 320ms both; }
 .msg.user { display: flex; flex-direction: column; align-items: flex-end; }
-.msg.user .bubble { background: #f1f1ee; border-radius: 16px 16px 4px 16px; padding: 10px 14px; max-width: 80%; white-space: pre-wrap; }
+.msg.user .bubble { background: var(--card-sel); border: 1px solid var(--line); border-radius: 18px 18px 6px 18px; padding: 9px 14px;
+  max-width: 80%; white-space: pre-wrap; font-size: 14px; }
 .att-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; justify-content: flex-end; }
-.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 9px; border-radius: 999px;
+  background: var(--well); color: var(--t2); border: 1px solid var(--line); }
+.chip button { background: none; border: 0; color: var(--t3); cursor: pointer; padding: 0 0 0 2px; font-size: 13px; line-height: 1; }
 .msg.note { text-align: center; }
-.msg.note p { display: inline-block; font-size: 13px; color: var(--muted); background: var(--side); padding: 5px 12px; border-radius: 999px; margin: 0; }
-.msg.bot { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
-.avatar { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.msg.note p { display: inline-block; font-size: 12px; color: var(--t2); background: var(--well); border: 1px solid var(--line);
+  padding: 4px 12px; border-radius: 999px; margin: 0; }
+.msg.bot { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.avatar { width: 28px; height: 28px; border-radius: 9px; background: var(--accent-grad); color: #0B1320; display: grid; place-items: center;
+  font-weight: 700; font-size: 13px; }
 .bot-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
-.mode { font-size: 12.5px; font-weight: 650; padding: 1px 9px; border-radius: 6px; }
-.mode-review { background: var(--accent-soft); color: var(--accent); }
-.mode-draft { background: var(--good-soft); color: var(--good); }
-.summary { color: var(--ink2); }
+.mode { font-size: 11px; font-weight: 600; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--well); }
+.mode-review { color: var(--accent); } .mode-draft { color: var(--good); } .mode-blind { color: var(--warn); }
+.summary { color: var(--t1); font-size: 14px; }
 .steps { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 6px; }
-.steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
-.steps li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line2); flex: none; }
-.steps li.done { color: var(--ink2); }
-.steps li.done::before { background: var(--good); border-color: var(--good); box-shadow: inset 0 0 0 2px #fff; }
-.steps li.now { color: var(--ink); font-weight: 600; }
-.steps li.now::before { border-color: var(--accent); border-right-color: transparent; animation: spin .9s linear infinite; }
+.steps li { display: flex; align-items: center; gap: 10px; color: var(--t3); }
+.steps li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-hi); flex: none; }
+.steps li.done { color: var(--t2); }
+.steps li.done::before { background: var(--good); border-color: var(--good); }
+.steps li.now { color: var(--t1); font-weight: 500; }
+.steps li.now::before, .spin { border: 2px solid var(--accent); border-right-color: transparent; animation: spin .9s linear infinite; }
+.spin { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .steps li.now::before { animation: none; } .thread { scroll-behavior: auto; } }
-.fail { background: var(--bad-soft); border: 1px solid #f2c6c1; color: #7a1c16; border-radius: 10px; padding: 10px 12px; }
+.fail { border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--t1); border-radius: 12px; padding: 9px 12px;
+  background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.fail.small { font-size: 12px; padding: 6px 10px; }
 .items { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; counter-reset: it; }
-.item { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: #fff; position: relative; counter-increment: it; }
-.item::before { content: counter(it); position: absolute; left: -26px; top: 12px; font-size: 12px; color: var(--muted); width: 18px; text-align: right; }
-.item.v-采纳 { border-color: #b7dcc7; background: #f8fcf9; }
-.item.v-否决 { background: #fafaf9; }
-.item.v-否决 > *:not(.verdict) { opacity: .55; }
-.it-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
-.sev { font-size: 12px; font-weight: 650; padding: 0 8px; border-radius: 6px; }
-.sev-确定错误 { background: var(--bad-soft); color: var(--bad); }
-.sev-建议 { background: var(--accent-soft); color: var(--accent); }
-.sev-待核 { background: var(--warn-soft); color: var(--warn); }
-.cat { font-size: 12px; color: var(--ink2); background: var(--side); padding: 0 8px; border-radius: 6px; }
-blockquote { margin: 0 0 6px; padding: 4px 10px; border-left: 3px solid var(--line2); color: var(--ink2); background: #fafaf8; border-radius: 0 6px 6px 0; }
-.sugg { color: var(--ink2); }
-.basis { font-size: 12.5px; color: var(--muted); margin: 0; }
-.diff { font-size: 15px; line-height: 1.8; }
-.diff del { background: #fde8e6; color: #8f1d16; text-decoration-color: rgba(143,29,22,.5); padding: 1px 3px; border-radius: 4px; }
-.diff ins { background: #e3f4e9; color: #14532d; text-decoration: none; padding: 1px 3px; border-radius: 4px; }
-.diff .arrow { color: var(--muted); margin: 0 8px; }
+.item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); position: relative;
+  counter-increment: it; transition: background 160ms, border-color 160ms; }
+.item::before { content: counter(it); position: absolute; left: -24px; top: 12px; font-size: 11px; color: var(--t3); width: 16px; text-align: right; }
+.item.v-采纳 { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.item.v-否决 > *:not(.verdict) { opacity: .45; }
+.it-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; color: var(--t3); }
+.sev { font-size: 11px; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); }
+.sev-确定错误 { color: var(--bad); } .sev-建议 { color: var(--accent); } .sev-待核 { color: var(--warn); }
+.cat { font-size: 11px; color: var(--t2); background: var(--well); padding: 0 7px; border-radius: 999px; }
+blockquote { margin: 0 0 6px; padding: 3px 10px; border-left: 2px solid var(--line-hi); color: var(--t2); }
+.sugg { color: var(--t2); }
+.basis { font-size: 11px; color: var(--t3); margin: 0; }
+.diff { font-size: 14px; line-height: 1.9; }
+.diff del { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); text-decoration-color: color-mix(in srgb, var(--bad) 70%, transparent); padding: 1px 4px; border-radius: 6px; }
+.diff ins { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); text-decoration: none; padding: 1px 4px; border-radius: 6px; }
+.diff .arrow { color: var(--t3); margin: 0 8px; }
 .verdict { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.vd { font-size: 13px; font-weight: 650; }
-.vd-采纳 { color: var(--good); } .vd-否决 { color: var(--muted); }
-.bot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.vd { font-size: 12px; font-weight: 600; } .vd-采纳 { color: var(--good); } .vd-否决 { color: var(--t3); }
+.bot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
 .bot-foot .mark { display: flex; gap: 8px; margin-left: auto; }
-.bot-foot .mark select { width: auto; padding: 4px 8px; font-size: 13px; }
+.bot-foot .mark select { width: auto; padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+.bot-foot > .btn.primary:last-child { margin-left: auto; }
 .inline-err:not(:empty) { margin-top: 8px; }
-.inline-err .toast, #composer-msg .toast, #panel-msg .toast { position: static; transform: none; box-shadow: none; animation: none; }
-.filecard { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: #fff; }
-.fc-main { flex: 1; } .fc-main strong { display: block; word-break: break-all; } .fc-main small { color: var(--muted); }
-.ficon { display: inline-grid; place-items: center; min-width: 34px; height: 22px; padding: 0 4px; border-radius: 5px; background: #e8eefc;
-  color: #2c4bb8; font-size: 10px; font-weight: 700; flex: none; }
-.ficon.big { min-width: 46px; height: 46px; border-radius: 10px; font-size: 11px; }
-.ficon.sent { background: var(--good-soft); color: var(--good); }
-.skipped { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 13.5px; }
+.inline-err .toast, #composer-msg .toast, #panel-msg .toast, [id^="err-"] .toast { position: static; transform: none; animation: none; box-shadow: none; }
+.filecard { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
+.fc-main { flex: 1; } .fc-main strong { display: block; word-break: break-all; font-weight: 500; } .fc-main small { color: var(--t3); }
+.ficon { display: inline-grid; place-items: center; min-width: 32px; height: 20px; padding: 0 4px; border-radius: 6px; background: var(--well);
+  border: 1px solid var(--line); color: var(--accent); font-size: 9px; font-weight: 700; flex: none; }
+.ficon.big { min-width: 44px; height: 44px; border-radius: 12px; font-size: 10px; }
+.ficon.sent { color: var(--good); }
+.skipped { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 12px; }
 .sendbox { margin-top: 10px; }
-.sendbox[open] summary { margin-bottom: 8px; }
+.sendbox > summary { list-style: none; } .sendbox > summary::-webkit-details-marker { display: none; }
+.sendbox[open] > summary { margin-bottom: 8px; }
 .stack { display: grid; gap: 10px; }
 .stack.mini { gap: 6px; margin-top: 6px; }
-.stack.mini input { padding: 5px 9px; font-size: 13px; }
 .stack.row { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+details > summary { cursor: pointer; }
+details.inline > summary { list-style: none; } details.inline > summary::-webkit-details-marker { display: none; }
 
-.composer { margin: 0 32px 20px; border: 1px solid var(--line2); border-radius: 16px; background: #fff; box-shadow: 0 2px 12px rgba(20,20,30,.06);
-  padding: 10px 12px 8px; max-width: 780px; width: calc(100% - 64px); align-self: center; }
-.composer textarea { border: 0; padding: 6px 4px; resize: none; font-size: 15px; outline: none; min-height: 52px; }
+/* blind review */
+.revs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0; }
+.rev { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
+.rev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.rev-state { font-size: 12px; color: var(--t2); white-space: nowrap; }
+.rev-done .rev-state { color: var(--good); } .rev-waiting .rev-state { color: var(--warn); } .rev-skipped { opacity: .55; }
+.howto { margin: 4px 0 8px; padding-left: 18px; color: var(--t2); }
+.pkg-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+textarea.pkg { font-size: 11px; height: 120px; margin-bottom: 8px; }
+.paste textarea { font-size: 12px; }
+.paste-bar { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.warns summary { color: var(--warn); } .warns ul { margin: 4px 0 0; padding-left: 18px; color: var(--t2); font-size: 12px; }
+.adj-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 10px; }
+.adj-stats { display: flex; flex-wrap: wrap; gap: 14px; color: var(--t2); font-size: 12px; }
+.adj-stats b { font-size: 20px; font-weight: 300; color: var(--t1); margin-right: 2px; font-variant-numeric: tabular-nums; }
+.clusters { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 12px; }
+.cluster { border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; background: var(--card); }
+.cluster.v-采纳 { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.cluster.v-否决 .cl-cols, .cluster.v-否决 blockquote { opacity: .45; }
+.cl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cl-where { font-weight: 600; }
+.consensus { font-size: 11px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--t2); }
+.consensus.all { color: var(--good); } .consensus.one { color: var(--warn); }
+.cl-cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; margin: 6px 0 8px; }
+.cl-col { background: var(--well); border-radius: 12px; padding: 8px 10px; }
+.cl-col.none { opacity: .55; }
+.cl-name { display: block; font-size: 11px; color: var(--t3); margin-bottom: 4px; }
+.cl-issue { margin-bottom: 4px; }
+.flag { color: var(--warn); }
+.cl-verdict { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cl-verdict input { flex: 1; min-width: 160px; border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+
+/* composer */
+.composer { margin: 0 28px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow);
+  padding: 10px 12px 8px; max-width: 780px; width: calc(100% - 56px); align-self: center; transition: border-color 150ms; }
+.composer:focus-within { border-color: var(--line-hi); }
+.composer textarea { border: 0; background: transparent; padding: 6px 4px; resize: none; font-size: 14px; min-height: 50px; max-height: 40vh; }
 .composer textarea:focus-visible { outline: none; }
-.composer:focus-within { border-color: #aab7e9; }
-.composer-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.composer .hint { font-size: 12.5px; color: var(--muted); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-.composer .send { padding: 6px 16px; }
+.composer-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.composer .hint { font-size: 11px; color: var(--t3); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.composer .send { padding: 6px 14px; }
+.composer.busy .send { opacity: .6; pointer-events: none; }
+.blind-opts { display: none; gap: 6px; flex-basis: 100%; padding: 6px 2px 0; }
+.composer:has(input[name=mode][value=blind]:checked) .blind-opts { display: flex; flex-wrap: wrap; }
+.composer:has(input[name=mode][value=blind]:checked) .att-pick { display: none; }
+label.chk { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--well); cursor: pointer; font-size: 12px; }
+label.chk small { color: var(--t3); margin-left: 4px; }
 .att-chips:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 4px 6px; }
 .att-pick { position: relative; }
-.att-menu { position: absolute; bottom: 36px; left: 0; width: 360px; max-height: 280px; overflow-y: auto; background: #fff; border: 1px solid var(--line2);
-  border-radius: var(--r); box-shadow: 0 8px 28px rgba(20,20,30,.12); padding: 6px; z-index: 5; }
-.att-menu label { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
-.att-menu label:hover { background: var(--side); }
-.att-menu small { grid-column: 2; color: var(--muted); font-size: 12px; }
+.att-pick > summary { list-style: none; } .att-pick > summary::-webkit-details-marker { display: none; }
+.att-menu { position: absolute; bottom: 38px; left: 0; width: 360px; max-height: 300px; overflow-y: auto; background: var(--pop-bg);
+  backdrop-filter: blur(32px) saturate(150%); -webkit-backdrop-filter: blur(32px) saturate(150%); border: 1px solid var(--line-hi);
+  border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.3); padding: 6px; z-index: 5; }
+.att-menu label { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 6px 8px; border-radius: 10px; cursor: pointer; }
+.att-menu label:hover { background: var(--card-hover); }
+.att-menu small { grid-column: 2; color: var(--t3); font-size: 11px; }
 .composer-msg:empty { display: none; }
+.kbd { font-size: 10px; color: var(--t3); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; white-space: nowrap; }
 
 /* right panel */
-.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; }
-.panel .card { padding: 14px 16px; }
-.file-line { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 6px 0; word-break: break-all; }
-.file-line small { display: block; color: var(--muted); font-size: 12px; }
-.meter { height: 6px; background: var(--side); border-radius: 999px; overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--good); border-radius: 999px; }
-.files { list-style: none; padding: 0; margin: 6px 0 0; }
-.files li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.panel { overflow-y: auto; padding: 16px 16px 24px 0; }
+.panel .card { margin-bottom: 12px; }
+.panel .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.panel .card-head h3 { font-size: 12px; font-weight: 500; color: var(--t3); display: flex; align-items: center; gap: 6px; }
+.panel-close { display: none; }
+.lead-num { font-size: 26px; font-weight: 300; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.file-line { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; word-break: break-all; }
+.file-line small { display: block; color: var(--t3); font-size: 11px; }
+.meter { height: 5px; background: var(--well); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.meter span { display: block; height: 100%; background: var(--accent-grad); border-radius: 999px; }
+.files { list-style: none; padding: 0; margin: 4px 0 0; }
+.files li { padding: 8px 0; border-top: 1px solid var(--line); }
 .files li:first-child { border-top: 0; }
 .fname { display: block; word-break: break-all; }
-.fname small { display: block; color: var(--muted); font-size: 12px; }
+.fname small { display: block; color: var(--t3); font-size: 11px; }
 .factions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; align-items: baseline; }
-.factions details.inline { flex-basis: 100%; }
-.factions details.inline:not([open]) { flex-basis: auto; }
-.tag { font-size: 12px; color: var(--good); font-weight: 650; }
+.factions details.inline[open] { flex-basis: 100%; }
+.tag { font-size: 11px; color: var(--good); font-weight: 600; }
+details.inline > summary.link { color: var(--accent); font-size: 12px; }
 .facts dl { margin: 0; display: grid; gap: 8px; }
-.facts dt { font-size: 12px; color: var(--muted); } .facts dd { margin: 0; font-size: 13.5px; }
+.facts dt { font-size: 11px; color: var(--t3); } .facts dd { margin: 0; }
 
-.dlg { border: 0; border-radius: 16px; padding: 22px 24px; width: min(640px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.2); }
-.dlg::backdrop { background: rgba(20,20,30,.35); }
+.dlg { border: 1px solid var(--line-hi); border-radius: 18px; padding: 20px 22px; width: min(640px, 92vw); color: var(--t1);
+  background: var(--pop-bg); backdrop-filter: blur(32px) saturate(150%); -webkit-backdrop-filter: blur(32px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.dlg::backdrop { background: rgba(4, 9, 18, .45); }
+.dlg h2 { margin-bottom: 8px; }
 .toast-slot { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; }
-.toast { background: #fff4f2; color: #7a1c16; border: 1px solid #f2c6c1; border-radius: 10px; padding: 10px 14px; font-weight: 550; font-size: 14px; }
+.toast { background: var(--pop-bg); color: var(--t1); border: 1px solid color-mix(in srgb, var(--bad) 50%, transparent);
+  border-radius: 12px; padding: 9px 14px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,.3);
+  backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); }
+.toast.info { border-color: var(--line-hi); }
 
-@media (max-width: 1180px) {
-  body.work .shell { grid-template-columns: 240px minmax(0, 1fr); }
-  body.work .panel { display: none; }
+/* responsive: sidebar pushes content from 1100px, floats below; the right panel floats below 1400px */
+@media (max-width: 1400px) {
+  body.work .shell { grid-template-columns: 296px minmax(0, 1fr); }
+  body.work .panel { position: fixed; top: 0; right: 0; bottom: 0; width: 340px; padding: 16px; z-index: 25; background: var(--side-bg);
+    backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%); border-left: 1px solid var(--line);
+    transform: translateX(105%); transition: transform 350ms cubic-bezier(.32, .72, 0, 1); }
+  body.panel-open .panel { transform: none; box-shadow: -20px 0 60px rgba(0,0,0,.35); }
+  body.panel-open .scrim { display: block; position: fixed; inset: 0; background: rgba(4, 9, 18, .3); z-index: 18; }
+  .panel-toggle, .panel-close { display: inline-grid; }
 }
-@media (max-width: 760px) {
-  .shell, body.work .shell { grid-template-columns: 1fr; height: auto; }
-  .shell, body.work .shell { grid-template-rows: auto minmax(0, 1fr); }
-  .side { flex-direction: row; align-items: center; padding: 8px 12px; gap: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .side .side-head, .side .side-search, .side .side-list { display: none; }
-  .side .brand { padding: 0; margin-right: auto; }
-  .side .btn.block { width: auto; order: 3; padding: 5px 12px; font-size: 13px; }
-  .side-nav a, .side-foot a { padding: 4px 8px; }
-  .side-nav a.on, .side-foot a.on { box-shadow: none; }
-  .side-foot { border-top: 0; padding-top: 0; }
-  .convo { height: auto; min-height: 0; }
-  .page { padding: 20px 16px 48px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .thread { padding: 16px; } .convo-head { padding: 14px 16px 8px; } .dtabs { padding: 0 12px; }
-  .composer { margin: 0 12px 12px; width: calc(100% - 24px); }
-  .starters { grid-template-columns: 1fr; }
-  .stack.row { grid-template-columns: 1fr; }
-  .composer .hint { display: none; }
+@media (max-width: 1100px) {
+  .shell, body.work .shell { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; top: 0; left: 0; bottom: 0; width: 296px; transform: translateX(-105%); }
+  body.side-open .side { transform: none; box-shadow: 20px 0 60px rgba(0,0,0,.35); }
+  .side-close { display: inline-grid; }
+  .side-open { display: inline-grid; position: fixed; top: 14px; left: 14px; z-index: 15; }
+  body.side-open .scrim { display: block; position: fixed; inset: 0; background: rgba(4, 9, 18, .35); z-index: 18; }
+  .convo-head, .dtabs { padding-left: 60px; }
+  .page { padding-top: 56px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bento > :not(.stat) { grid-column: 1 / -1; } .row-2 { grid-row: auto; }
+  .stat .big { font-size: 32px; margin-bottom: 6px; }
+  .page { padding: 56px 14px 48px; }
+  .convo-head { padding: 14px 14px 6px 58px; } .dtabs { padding: 8px 14px; } .thread { padding: 14px; }
+  .composer { margin: 0 10px 10px; width: calc(100% - 20px); }
+  .starters { grid-template-columns: minmax(0, 1fr); }
+  .stack.row { grid-template-columns: minmax(0, 1fr); }
+  .composer .hint, .kbd { display: none; }
+  .fc li { grid-template-columns: minmax(0, 1fr) 56px 70px; } .fc-date { display: none; }
+  .cl-cols { grid-template-columns: minmax(0, 1fr); }
+  .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters .search { width: 100%; }
+  dl.kv div { grid-template-columns: 1fr; gap: 0; }
+  .item::before { display: none; }
+  body.work .panel { width: 100%; }
+  .att-menu { width: calc(100vw - 40px); }
 }
 
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-.demo-banner { flex: none; background: #17181c; color: #f2f2f0; padding: 7px 20px; font-size: 13px; text-align: center; }
+.demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
 .views { flex: 1; min-height: 0; }
 .view { display: none; height: 100%; } .view.on { display: block; }
 .view .shell { height: 100%; }
-.view.work .shell { grid-template-columns: 264px minmax(0, 1fr) 340px; }
 .view .convo { height: 100%; }
-@media (max-width: 1180px) { .view.work .shell { grid-template-columns: 240px minmax(0, 1fr); } .view.work .panel { display: none; } }
-@media (max-width: 760px) { .view.work .shell, .view .shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .demo-banner { font-size: 12px; padding: 6px 12px; } }
+@media (max-width: 640px) { .demo-banner { font-size: 11px; padding: 5px 12px; } }
 .toast.info { background: #fff; color: #17181c; border-color: #d9d9d4; box-shadow: 0 8px 28px rgba(20,20,30,.15); }
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <div class="demo-banner">预览版 · 所有委托、药名和数据都是虚构示例。可以点击、填写、试着发消息，但不会保存或执行任何操作。正式版在本机运行，资料只留在自己的电脑上。</div>
 <div class="views">
 <div class="view " id="v-home"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" class="on">总览</a>
+      <a href="#home" class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -358,50 +554,156 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="page">
-  <header class="page-head">
-    <div>
-      <p class="eyebrow">2026 年 12 月 14 日</p>
-      <h1>总览</h1>
-    </div>
-    <a class="btn primary" href="#intake">＋ 接新稿</a>
+  <header class="hero">
+    <h1>总览</h1>
+    <p>12 月 14 日<span class="sep">|</span>4 项进行中，1 项已过期</p>
   </header>
 
-  <section class="stats">
-    
-    <div class="stat"><span class="num ">4</span><span class="lbl">进行中</span></div>
-    
-    <div class="stat"><span class="num ">1</span><span class="lbl">等待他人</span></div>
-    
-    <div class="stat"><span class="num due-soon">2</span><span class="lbl">7 天内到期</span></div>
-    
-    <div class="stat"><span class="num due-late">1</span><span class="lbl">已过期</span></div>
-    
-  </section>
-
-  
   
 
-  <form class="filters" action="/">
-    <div class="seg" role="radiogroup" aria-label="按状态筛选">
+  <div class="bento">
+    
+    
+    
+    <section class="card stat">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>进行中</h2>
+      <div class="big ">4</div>
+      <p class="foot">共 4 个委托</p>
+    </section>
+    
+    <section class="card stat">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M5.6 8h.1M8 8h.1M10.4 8h.1"/>
+</svg>等待他人</h2>
+      <div class="big ">1</div>
+      <p class="foot">等客户、专家或对接人回复</p>
+    </section>
+    
+    <section class="card stat">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/>
+</svg>7 天内到期</h2>
+      <div class="big due-soon">2</div>
+      <p class="foot">年会_综述_免疫治疗进展 · 今天到期</p>
+    </section>
+    
+    <section class="card stat">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 13H2z"/><path d="M8 6.4v3"/><path d="M8 11.3v.1"/>
+</svg>已过期</h2>
+      <div class="big due-late">1</div>
+      <p class="foot">学术会议_示例单抗_王教授访谈 · 已过期 2 天</p>
+    </section>
+    
+
+    <section class="card span-2 row-2 forecast">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/>
+</svg>期限预报</h2>
       
-      <label><input type="radio" name="show" value="进行中" checked><span>进行中</span></label>
+      <ul class="fc">
+        
+        <li>
+          <a href="#c-c20261214-01-D02" class="fc-name"><span>学术会议_示例单抗_王教授访谈</span><small>D02 会议纪要 · 等待</small></a>
+          <span class="fc-when due-late">2 天前</span>
+          <span class="fc-track"><i class="fc-bar due-late" style="left: 5.9%; width: 11.8%"></i><i class="fc-today" style="left: 17.6%"></i></span>
+          <span class="fc-date">12-12</span>
+        </li>
+        
+        <li>
+          <a href="#c-c20261214-03-D01" class="fc-name"><span>年会_综述_免疫治疗进展</span><small>D01 综述</small></a>
+          <span class="fc-when due-soon">今天</span>
+          <span class="fc-track"><i class="fc-bar due-soon" style="left: 17.6%; width: 2.5%"></i><i class="fc-today" style="left: 17.6%"></i></span>
+          <span class="fc-date">12-14</span>
+        </li>
+        
+        <li>
+          <a href="#c-c20261214-01-D01" class="fc-name"><span>学术会议_示例单抗_王教授访谈</span><small>D01 媒体推文</small></a>
+          <span class="fc-when due-soon">3 天后</span>
+          <span class="fc-track"><i class="fc-bar due-soon" style="left: 17.6%; width: 17.6%"></i><i class="fc-today" style="left: 17.6%"></i></span>
+          <span class="fc-date">12-17</span>
+        </li>
+        
+        <li>
+          <a href="#c-c20261214-02-D01" class="fc-name"><span>患教_示例降糖药_患者手册</span><small>D01 患者教育材料</small></a>
+          <span class="fc-when due-ok">12 天后</span>
+          <span class="fc-track"><i class="fc-bar due-ok" style="left: 17.6%; width: 70.6%"></i><i class="fc-today" style="left: 17.6%"></i></span>
+          <span class="fc-date">12-26</span>
+        </li>
+        
+        
+      </ul>
+      <p class="foot">竖线是今天。条越长，离期限越远；琥珀色为 7 天内，珊瑚色为已过期。</p>
       
-      <label><input type="radio" name="show" value="暂停" ><span>暂停</span></label>
-      
-      <label><input type="radio" name="show" value="结项" ><span>结项</span></label>
-      
-      <label><input type="radio" name="show" value="全部"><span>全部</span></label>
-      
-    </div>
-    <input class="search" type="search" name="q" value="" placeholder="搜索客户、项目、交付物或检索词" aria-label="搜索">
-    <noscript><button class="btn">筛选</button></noscript>
-  </form>
-  <div id="rows"><div class="empty demo-empty" hidden><p>没有符合条件的交付物。</p></div>
+    </section>
+
+    
+    <a class="card commission " href="#c-c20261214-01">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>示例医学传播</h2>
+      <p class="c-title">学术会议_示例单抗_王教授访谈</p>
+      <div class="c-dots"><span class="dot st-在办" title="D01 媒体推文 · 在办"></span><span class="dot st-等待" title="D02 会议纪要 · 等待"></span>
+        <span class="t3">2 个交付物 · 2 个进行中</span></div>
+      <p class="foot"><span class="due-late">已过期 2 天</span><span class="t3"> · 2 次对话</span></p>
+    </a>
+    
+    <a class="card commission " href="#c-c20261214-03">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>示例学会</h2>
+      <p class="c-title">年会_综述_免疫治疗进展</p>
+      <div class="c-dots"><span class="dot st-在办" title="D01 综述 · 在办"></span>
+        <span class="t3">1 个交付物 · 1 个进行中</span></div>
+      <p class="foot"><span class="due-soon">今天到期</span><span class="t3"> · 1 次对话</span></p>
+    </a>
+    
+    <a class="card commission " href="#c-c20261214-02">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>示例药企医学部</h2>
+      <p class="c-title">患教_示例降糖药_患者手册</p>
+      <div class="c-dots"><span class="dot st-在办" title="D01 患者教育材料 · 在办"></span><span class="dot st-暂停" title="D02 幻灯片 · 暂停"></span>
+        <span class="t3">2 个交付物 · 1 个进行中</span></div>
+      <p class="foot"><span class="due-ok">还有 12 天</span><span class="t3"> · 1 次对话</span></p>
+    </a>
+    
+    <a class="card commission idle" href="#c-c20261214-04">
+      <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>示例医学传播</h2>
+      <p class="c-title">病例讨论_示例单抗_秋季</p>
+      <div class="c-dots"><span class="dot st-结项" title="D01 病例讨论稿 · 结项"></span>
+        <span class="t3">1 个交付物</span></div>
+      <p class="foot"><span class="due-none">已全部结项</span></p>
+    </a>
+    
+    <a class="card commission add" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg><span>接新稿</span></a>
+
+    <section class="card span-4 board-card">
+      <div class="card-row">
+        <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>全部交付物</h2>
+        <form class="filters" action="/">
+          <div class="seg" role="radiogroup" aria-label="按状态筛选">
+            
+            <label><input type="radio" name="show" value="进行中" checked><span>进行中</span></label>
+            
+            <label><input type="radio" name="show" value="暂停" ><span>暂停</span></label>
+            
+            <label><input type="radio" name="show" value="结项" ><span>结项</span></label>
+            
+            <label><input type="radio" name="show" value="全部"><span>全部</span></label>
+            
+          </div>
+          <input class="search" type="search" name="q" value="" placeholder="搜索客户、项目、交付物或检索词" aria-label="搜索">
+          <noscript><button class="btn">筛选</button></noscript>
+        </form>
+      </div>
+      <div id="rows"><div class="empty demo-empty" hidden><p>没有符合条件的交付物。</p></div>
 
 <div class="table-wrap">
 <table class="board">
@@ -467,16 +769,25 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div>
 
 </div>
+    </section>
+  </div>
 </main>
 
 </div></div><div class="view " id="v-intake"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -510,13 +821,16 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="page narrow">
-  <header class="page-head"><div><p class="eyebrow">新委托</p><h1>接新稿</h1></div></header>
-  <p class="lead">填好后会自动建好委托文件夹（含 01–04 编号子文件夹）和续作单，然后直接进入这个委托的对话。</p>
+  <header class="hero"><h1>接新稿</h1><p>填好后自动建好委托文件夹（含 01–04 编号子文件夹）和续作单，然后直接进入对话</p></header>
   <form class="card form" method="post" action="/intake">
     
     <h2>委托</h2>
@@ -580,13 +894,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </main>
 
 </div></div><div class="view " id="v-settings"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -620,15 +941,39 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" class="on">设置</a>
+      <a href="#settings" class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="page narrow">
-  <header class="page-head"><div><p class="eyebrow">MedEditor</p><h1>设置</h1></div></header>
+  <header class="hero"><h1>设置</h1><p>工具、外观和存放位置</p></header>
 
   <section class="card">
-    <div class="card-head"><h2>Codex</h2>
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>外观</h2>
+    <div class="themes" role="group" aria-label="主题">
+      
+      <button type="button" class="theme" data-theme-set="jingye" aria-pressed="false"><i style="background: linear-gradient(180deg,#0B1320,#182740)"></i><span>静夜</span></button>
+      
+      <button type="button" class="theme" data-theme-set="qingchuan" aria-pressed="false"><i style="background: linear-gradient(180deg,#CFE0F2,#EDF3FA)"></i><span>晴川</span></button>
+      
+      <button type="button" class="theme" data-theme-set="liuxia" aria-pressed="false"><i style="background: linear-gradient(180deg,#1B1530,#5A3046)"></i><span>流霞</span></button>
+      
+      <button type="button" class="theme" data-theme-set="yanyu" aria-pressed="false"><i style="background: linear-gradient(180deg,#1A2228,#34434D)"></i><span>烟雨</span></button>
+      
+      <button type="button" class="theme" data-theme-set="songyan" aria-pressed="false"><i style="background: linear-gradient(180deg,#0E1613,#1F3129)"></i><span>松烟</span></button>
+      
+    </div>
+    <p class="t3 small" style="margin-top:8px">选择会记在这台电脑的浏览器里。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-row"><h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>Codex</h2>
       <span class="pill st-暂停">预览版不检测</span></div>
     <dl class="kv">
       <div><dt>版本</dt><dd>正式版在这里显示本机 Codex 的版本</dd></div>
@@ -641,7 +986,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </section>
 
   <section class="card">
-    <div class="card-head"><h2>工具登记</h2></div>
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><path d="M2.2 13c.4-2.2 2-3.3 3.8-3.3s3.4 1.1 3.8 3.3"/><circle cx="11.4" cy="6.4" r="1.8"/><path d="M11 9.8c1.4 0 2.6.9 2.9 2.7"/>
+</svg>工具登记</h2>
     <table class="kvtable">
       <thead><tr><th>工具</th><th>方式</th><th>用途</th></tr></thead>
       <tbody><tr><td><strong>Codex</strong></td><td>自动</td><td>首审、按指令返修（在本机运行，材料先复制到临时目录）</td></tr><tr><td><strong>Antigravity</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr><tr><td><strong>Claude</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr></tbody>
@@ -649,23 +995,31 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </section>
 
   <section class="card">
-    <div class="card-head"><h2>存放位置</h2></div>
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>存放位置</h2>
     <dl class="kv">
-      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpmailxsmv/ws</dd></div>
-      <div><dt>对话记录与运行记录</dt><dd class="path">/tmp/tmpmailxsmv/data</dd></div>
+      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpfzua8jzi/ws</dd></div>
+      <div><dt>对话记录与运行记录</dt><dd class="path">/tmp/tmpfzua8jzi/data</dd></div>
     </dl>
     <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态。</p>
   </section>
 </main>
 
 </div></div><div class="view work" id="v-c-c20261214-01-D01" data-alias="c-c20261214-01"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -699,9 +1053,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -709,7 +1067,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例医学传播</p>
       <h1>学术会议_示例单抗_王教授访谈</h1>
     </div>
-    <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+    <div class="head-tools">
+      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -729,16 +1091,16 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-d8088b0e910b"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-8c9e9797da62"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-12b537ecb6ea">
+<div class="msg user" id="m-d695e9435020">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
 </div>
 
 
-<div class="msg bot" id="m-126e1652d70a" >
+<div class="msg bot" id="m-5bcb4795cff1" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -811,18 +1173,18 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-126e1652d70a" class="inline-err"></div>
+    <div id="err-5bcb4795cff1" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-6d9933a97012">
+<div class="msg user" id="m-71292668d16c">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
 </div>
 
 
-<div class="msg bot" id="m-ae78d4ce6526" >
+<div class="msg bot" id="m-57fd64ac5c02" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -888,12 +1250,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-ae78d4ce6526" class="inline-err"></div>
+    <div id="err-57fd64ac5c02" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-212c6645273f">
+<div class="msg bot" id="m-7ac010804e78">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
@@ -904,7 +1266,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </div>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-212c6645273f" class="small"></span>
+    <span id="open-7ac010804e78" class="small"></span>
+    
     
     
     <details class="sendbox"><summary class="btn small">登记为已发…</summary>
@@ -916,7 +1279,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-212c6645273f" class="inline-err"></div>
+    <div id="err-7ac010804e78" class="inline-err"></div>
   </div>
 </div>
 
@@ -946,20 +1309,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
+      </div>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
       </div>
       <span class="hint">底稿：王教授访谈_推文_r01.docx</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D01 媒体推文</h3><span class="pill st-在办">在办</span></div>
-    <p class="muted small">专业媒体 · 受众：专科医生</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D01 交付物</h3><span class="pill st-在办">在办</span></div>
+    <p class="lead-num">还有 3 天</p>
+    <p class="t2 small">媒体推文 · 专业媒体 · 受众：专科医生</p>
     <form class="stack" method="post" action="/c/c20261214-01/d/D01">
       <label>状态
         <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
@@ -969,43 +1346,47 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
         <label>期限<input type="date" name="due" value="2026-12-17"></label>
       </div>
-      <p class="small"><span class="due-soon">还有 3 天</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
     <p class="file-line"><span class="ficon">DOCX</span><span>王教授访谈_推文_r01.docx<small>2026-12-14 由本人指定 · 已记下文件指纹</small></span></p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
     
-    <p class="small">2 次处理 · 共 6 条意见，已裁决 6 条</p>
+    <p class="lead-num">6<span class="t3 small"> / 6 已裁决</span></p>
+    <p class="t2 small">2 次处理 · 共 6 条意见，已裁决 6 条</p>
     <div class="meter"><span style="width: 100%"></span></div>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:04</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1025,7 +1406,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:04</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -1043,7 +1424,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:04</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1063,7 +1444,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:04</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1123,13 +1504,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </dialog>
 
 </div></div><div class="view work" id="v-c-c20261214-01-D02"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -1163,9 +1551,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -1173,7 +1565,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例医学传播</p>
       <h1>学术会议_示例单抗_王教授访谈</h1>
     </div>
-    <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+    <div class="head-tools">
+      <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -1198,7 +1594,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
         <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
         <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
-        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+        <button type="button" class="starter" data-fill="重点看数据和结论强度" data-mode="blind">发起盲审<small>Codex 自动审，另给 Antigravity、Claude 出任务包，互不可见</small></button>
       </div>
     </div>
     
@@ -1229,20 +1625,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
+      </div>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
       </div>
       <span class="hint">底稿：未指定</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D02 会议纪要</h3><span class="pill st-等待">等待</span></div>
-    <p class="muted small">学术会议 · 受众：专科医生</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D02 交付物</h3><span class="pill st-等待">等待</span></div>
+    <p class="lead-num">已过期 2 天</p>
+    <p class="t2 small">会议纪要 · 学术会议 · 受众：专科医生</p>
     <form class="stack" method="post" action="/c/c20261214-01/d/D02">
       <label>状态
         <select name="status"><option >在办</option><option selected>等待</option><option >暂停</option><option >结项</option></select>
@@ -1252,42 +1662,45 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="专家" list="owners"></label>
         <label>期限<input type="date" name="due" value="2026-12-12"></label>
       </div>
-      <p class="small"><span class="due-late">已过期 2 天</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
     <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
     
     <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:04</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1307,7 +1720,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:04</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1327,7 +1740,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:04</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1347,7 +1760,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:04</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:19</small></span>
         
         <span class="factions">
           
@@ -1407,13 +1820,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </dialog>
 
 </div></div><div class="view work" id="v-c-c20261214-04-D01" data-alias="c-c20261214-04"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -1447,9 +1867,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -1457,7 +1881,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例医学传播</p>
       <h1>病例讨论_示例单抗_秋季</h1>
     </div>
-    <span class="badge cls-L3" title="受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）">L3 · 受限</span>
+    <div class="head-tools">
+      <span class="badge cls-L3" title="受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）">L3 · 受限</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -1478,7 +1906,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
         <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
         <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
-        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+        <button type="button" class="starter" data-fill="重点看数据和结论强度" data-mode="blind">发起盲审<small>Codex 自动审，另给 Antigravity、Claude 出任务包，互不可见</small></button>
       </div>
     </div>
     
@@ -1503,20 +1931,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
+      </div>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
       </div>
       <span class="hint">底稿：未指定</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D01 病例讨论稿</h3><span class="pill st-结项">结项</span></div>
-    <p class="muted small">学术会议 · 受众：专科医生</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D01 交付物</h3><span class="pill st-结项">结项</span></div>
+    <p class="lead-num">结项</p>
+    <p class="t2 small">病例讨论稿 · 学术会议 · 受众：专科医生</p>
     <form class="stack" method="post" action="/c/c20261214-04/d/D01">
       <label>状态
         <select name="status"><option >在办</option><option >等待</option><option >暂停</option><option selected>结项</option></select>
@@ -1526,35 +1968,38 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
         <label>期限<input type="date" name="due" value=""></label>
       </div>
-      <p class="small"><span class="due-none">未给期限</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
     <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
     
     <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
@@ -1603,13 +2048,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </dialog>
 
 </div></div><div class="view work" id="v-c-c20261214-03-D01" data-alias="c-c20261214-03"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -1643,9 +2095,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -1653,7 +2109,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例学会</p>
       <h1>年会_综述_免疫治疗进展</h1>
     </div>
-    <span class="badge cls-L0" title="公开资料（已公开发表、可随意引用）">L0 · 公开资料</span>
+    <div class="head-tools">
+      <span class="badge cls-L0" title="公开资料（已公开发表、可随意引用）">L0 · 公开资料</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -1667,18 +2127,344 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <div class="thread" id="thread">
     
     
-    <div class="hello">
-      <h2>想让我做什么？</h2>
-      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
-      <div class="starters">
-        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
-        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
-        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
-        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
-      </div>
+    
+
+<div class="msg note" id="m-73c0f042aa33"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+
+
+<div class="msg user" id="m-1718bc4a2bc5">
+  <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
+  
+</div>
+
+
+
+
+<div class="msg bot wide" id="m-677e460f4cbb" >
+  <div class="avatar" aria-hidden="true">M</div>
+  <div class="bot-body">
+    <div class="bot-head">
+      <span class="mode mode-blind">盲审</span>
+      <span class="muted small">免疫治疗综述_r01.docx · 底稿已锁定 · 重点：重点看结论强度和数据表述</span>
     </div>
     
     
+    
+    
+    <div class="adj-bar">
+      <div class="adj-stats">
+        <span><b>6</b> 处意见</span>
+        <span><b>2</b> 处多人提到</span>
+        <span><b>4</b> 处仅一人提到</span>
+        <span><b>2</b> / 6 已裁决</span>
+      </div>
+      <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
+        <label><input type="radio" name="f-677e460f4cbb" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-677e460f4cbb" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-677e460f4cbb" value="single"><span>仅一人提到</span></label>
+      </div>
+    </div>
+    
+    <ol class="clusters">
+      
+      <li class="cluster v-open" data-shared="0" data-undecided="1">
+        <div class="cl-head">
+          <span class="cl-where">第 1 段</span>
+          <span class="sev sev-待核">待核</span>
+          <span class="consensus one">
+            1/3 位提到
+          </span>
+        </div>
+        <blockquote>多种实体瘤</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Codex</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="cl-issue"><span class="cat">引用</span> 没有说明是哪些瘤种，也没有文献</p>
+            <p class="sugg small">建议：列出瘤种并补引用</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Claude</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <input name="note" placeholder="裁决备注（可不填）" aria-label="裁决备注">
+          <button class="btn small ok-btn" name="v" value="采纳">采纳</button>
+          <button class="btn small ghost" name="v" value="否决">否决</button>
+          
+        </form>
+      </li>
+      
+      <li class="cluster v-采纳" data-shared="1" data-undecided="0">
+        <div class="cl-head">
+          <span class="cl-where">第 2 段</span>
+          <span class="sev sev-建议">建议</span>
+          <span class="consensus some">
+            2/3 位提到
+          </span>
+        </div>
+        <blockquote>6.2 月</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Codex</span>
+            
+            <p class="cl-issue"><span class="cat">格式</span> 时间单位写法不规范。</p>
+            <p class="sugg small">建议：改为“6.2 个月”。</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="cl-issue"><span class="cat">格式</span> 单位不规范</p>
+            <p class="sugg small">建议：6.2 个月</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Claude</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <span class="vd vd-采纳">已采纳</span>
+          <button class="link" name="v" value="撤销">撤销</button>
+          
+        </form>
+      </li>
+      
+      <li class="cluster v-open" data-shared="0" data-undecided="1">
+        <div class="cl-head">
+          <span class="cl-where">第 2 段</span>
+          <span class="sev sev-待核">待核</span>
+          <span class="consensus one">
+            1/3 位提到
+          </span>
+        </div>
+        <blockquote>客观缓解率为 35%</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Codex</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Claude</span>
+            
+            <p class="cl-issue"><span class="cat">数据</span> 缺少置信区间</p>
+            <p class="sugg small">建议：补充 95% CI</p>
+            <p class="flag small">严重程度“风格”不在规定范围，暂记为“待核”</p>
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <input name="note" placeholder="裁决备注（可不填）" aria-label="裁决备注">
+          <button class="btn small ok-btn" name="v" value="采纳">采纳</button>
+          <button class="btn small ghost" name="v" value="否决">否决</button>
+          
+        </form>
+      </li>
+      
+      <li class="cluster v-open" data-shared="0" data-undecided="1">
+        <div class="cl-head">
+          <span class="cl-where">第 3 段</span>
+          <span class="sev sev-建议">建议</span>
+          <span class="consensus one">
+            1/3 位提到
+          </span>
+        </div>
+        <blockquote>1~2 级</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Codex</span>
+            
+            <p class="cl-issue"><span class="cat">格式</span> 范围符号应用全角波浪号或“至”。</p>
+            <p class="sugg small">建议：改为“1～2 级”。</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Claude</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <input name="note" placeholder="裁决备注（可不填）" aria-label="裁决备注">
+          <button class="btn small ok-btn" name="v" value="采纳">采纳</button>
+          <button class="btn small ghost" name="v" value="否决">否决</button>
+          
+        </form>
+      </li>
+      
+      <li class="cluster v-open" data-shared="0" data-undecided="1">
+        <div class="cl-head">
+          <span class="cl-where">第 3 段</span>
+          <span class="sev sev-建议">建议</span>
+          <span class="consensus one">
+            1/3 位提到
+          </span>
+        </div>
+        <blockquote>可通过激素控制</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Codex</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col none">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="muted small">没有提到这里</p>
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Claude</span>
+            
+            <p class="cl-issue"><span class="cat">事实</span> 表述绝对，部分不良反应需停药或其他处理</p>
+            <p class="sugg small">建议：改为“多数可通过激素控制”</p>
+            
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <input name="note" placeholder="裁决备注（可不填）" aria-label="裁决备注">
+          <button class="btn small ok-btn" name="v" value="采纳">采纳</button>
+          <button class="btn small ghost" name="v" value="否决">否决</button>
+          
+        </form>
+      </li>
+      
+      <li class="cluster v-采纳" data-shared="1" data-undecided="0">
+        <div class="cl-head">
+          <span class="cl-where">第 4 段</span>
+          <span class="sev sev-确定错误">确定错误</span>
+          <span class="consensus all">
+            3/3 位提到
+          </span>
+        </div>
+        <blockquote>应作为一线标准治疗推荐给所有患者</blockquote>
+        <div class="cl-cols" style="--n: 3">
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Codex</span>
+            
+            <p class="cl-issue"><span class="cat">逻辑</span> II 期研究不能支持一线标准治疗的推荐。</p>
+            <p class="sugg small">建议：改为“值得在后续 III 期研究中进一步评估”。</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Antigravity</span>
+            
+            <p class="cl-issue"><span class="cat">逻辑</span> 结论超出 II 期研究证据，且“所有患者”过于绝对</p>
+            <p class="sugg small">建议：删去推荐，改为后续研究方向</p>
+            
+            
+          </div>
+          
+          
+          <div class="cl-col ">
+            <span class="cl-name">Claude</span>
+            
+            <p class="cl-issue"><span class="cat">合规</span> 涉及推荐地位，材料没有依据，存在合规风险</p>
+            <p class="sugg small">建议：删除该句</p>
+            
+            
+          </div>
+          
+        </div>
+        <form class="cl-verdict">
+          
+          <span class="vd vd-采纳">已采纳</span><span class="muted small">备注：三位一致，按 Codex 的改法</span>
+          <button class="link" name="v" value="撤销">撤销</button>
+          
+        </form>
+      </li>
+      
+    </ol>
+    <div class="bot-foot">
+      
+      <span class="muted small">裁决会记在这次对话里，并计入右侧“复核记录”。</span>
+      <button type="button" data-demo="正式版会把采纳的意见交给 Codex，生成一份修改清单。" class="btn primary small"
+              >按采纳的 2 处让 Codex 出修改清单</button>
+    </div>
+    
+    <div id="err-677e460f4cbb" class="inline-err"></div>
+  </div>
+</div>
+
   </div>
 
   <form class="composer" id="composer">
@@ -1691,7 +2477,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <summary class="btn ghost small">＋ 附加文件</summary>
         <div class="att-menu">
           
-          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          <label><input type="checkbox" name="att" value="01_原始资料/免疫治疗综述_r01.docx"><span>免疫治疗综述_r01.docx</span><small>01_原始资料</small></label>
           
         </div>
       </details>
@@ -1699,20 +2485,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
       </div>
-      <span class="hint">底稿：未指定</span>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
+      </div>
+      <span class="hint">底稿：免疫治疗综述_r01.docx</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D01 综述</h3><span class="pill st-在办">在办</span></div>
-    <p class="muted small">期刊 · 受众：全科医生</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D01 交付物</h3><span class="pill st-在办">在办</span></div>
+    <p class="lead-num">今天到期</p>
+    <p class="t2 small">综述 · 期刊 · 受众：全科医生</p>
     <form class="stack" method="post" action="/c/c20261214-03/d/D01">
       <label>状态
         <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
@@ -1722,41 +2522,62 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
         <label>期限<input type="date" name="due" value="2026-12-14"></label>
       </div>
-      <p class="small"><span class="due-soon">今天到期</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
-    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
-    
-  </section>
-
-  <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
-    
-    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    <p class="file-line"><span class="ficon">DOCX</span><span>免疫治疗综述_r01.docx<small>2026-12-14 由本人指定 · 已记下文件指纹</small></span></p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
+    
+    <p class="lead-num">2<span class="t3 small"> / 6 已裁决</span></p>
+    <p class="t2 small">1 次处理 · 共 6 条意见，已裁决 2 条</p>
+    <div class="meter"><span style="width: 33%"></span></div>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
     <ul class="files">
       
-      <li class="muted small">文件夹里还没有文件。</li>
+      <li>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
+        
+        <span class="factions">
+          <span class="tag">底稿</span>
+          <button class="link" type="button" data-attach="01_原始资料/免疫治疗综述_r01.docx">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/免疫治疗综述_r01.docx">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
       
     </ul>
   </section>
@@ -1799,13 +2620,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </dialog>
 
 </div></div><div class="view work" id="v-c-c20261214-02-D01" data-alias="c-c20261214-02"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -1839,9 +2667,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -1849,7 +2681,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例药企医学部</p>
       <h1>患教_示例降糖药_患者手册</h1>
     </div>
-    <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+    <div class="head-tools">
+      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -1867,18 +2703,200 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <div class="thread" id="thread">
     
     
-    <div class="hello">
-      <h2>想让我做什么？</h2>
-      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
-      <div class="starters">
-        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
-        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
-        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
-        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
-      </div>
+    
+
+<div class="msg note" id="m-af4caf1d33c3"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+
+
+<div class="msg user" id="m-607447c3c638">
+  <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
+  
+</div>
+
+
+
+
+<div class="msg bot wide" id="m-973b29bcbd0e" >
+  <div class="avatar" aria-hidden="true">M</div>
+  <div class="bot-body">
+    <div class="bot-head">
+      <span class="mode mode-blind">盲审</span>
+      <span class="muted small">降糖药患者手册_r01.md · 底稿已锁定 · 重点：患者能不能看懂，有没有不安全的说法</span>
     </div>
     
+    <p class="summary">3 位审阅者各自独立审同一份底稿。揭晓之前，谁的结果都不显示，避免互相影响。</p>
+    <div class="revs">
+      
+      <div class="rev rev-done">
+        <div class="rev-head">
+          <strong>Codex</strong>
+          <span class="rev-state">
+            ✓ 已交回 3 条
+            
+          </span>
+        </div>
+        <p class="t3 small">揭晓前不显示内容 · 09:19 交回</p>
+        
+        
+        
+        
+        <div id="err-973b29bcbd0e-codex" class="inline-err"></div>
+      </div>
+      
+      <div class="rev rev-waiting">
+        <div class="rev-head">
+          <strong>Antigravity</strong>
+          <span class="rev-state">
+            等你粘回结果
+            
+          </span>
+        </div>
+        
+        
+        
+        
+        
+        <ol class="howto small">
+          <li>复制任务包，粘贴到 Antigravity 里发送。</li>
+          <li>把它回复的整张表格复制回来，粘到下面。</li>
+        </ol>
+        <div class="pkg-actions">
+          <button class="btn small" type="button" data-copy="#pkg-973b29bcbd0e-antigravity">复制任务包</button>
+          <button class="btn ghost small">在访达中显示</button>
+          <span id="pkgmsg-973b29bcbd0e-antigravity" class="small"></span>
+        </div>
+        <textarea class="pkg" id="pkg-973b29bcbd0e-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+
+你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
+
+## 稿件信息
+- 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
+- 本次重点：患者能不能看懂，有没有不安全的说法
+
+## 规则
+你在一个临时目录中工作。`in/` 是本次唯一可用材料，`out/` 是唯一可写位置（只读任务不写文件）。
+
+- 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
+- 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益或普遍推荐。
+- 区分适应证、研究探索和个案方案。无法从材料确认的药名、数字、研究状态、审批状态不得补全，标为“待核”。
+- 基础审校只改确定错误；可改可不改的表达保留原文。
+- 保留专家口吻；患者语言符合患者身份。
+- 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- 输出只用要求的 JSON 结构，使用简体中文。
+
+## 输出格式（必须严格遵守）
+只输出一张表格，不要输出表格以外的任何文字。表头固定为：
+
+| 段落 | 原文 | 问题 | 建议 | 类别 | 严重程度 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+- 段落：填稿件中的段落编号数字，如 12；不针对某一段时填“无”。
+- 原文：从稿件中逐字复制有问题的那几个字，不要改写。
+- 类别：只能填 事实、数据、术语、逻辑、引用、语言、格式、合规 之一。
+- 严重程度：只能填 确定错误、建议、待核 之一。没有依据时填“待核”。
+- 依据：写明依据在稿件哪一段，没有依据写“无依据”。
+- 单元格里不要出现竖线符号 |。
+
+## 稿件（每段前面是段落编号）
+[P0] 示例降糖药患者手册（虚构示例）
+[P2] 每天早餐前服用一次，每次一片。
+[P4] 如果出现低血糖，请立即吃糖并马上停药。
+[P6] 本药可以根治糖尿病。
+</textarea>
+        <form class="paste">
+          <textarea name="raw" rows="3" placeholder="把 Antigravity 回复的表格粘到这里"></textarea>
+          <div class="paste-bar">
+            <button class="btn primary small">交回结果</button>
+            <button class="link" name="empty" value="1" formnovalidate>Antigravity认为没有问题</button>
+          </div>
+        </form>
+        
+        <div id="err-973b29bcbd0e-antigravity" class="inline-err"></div>
+      </div>
+      
+      <div class="rev rev-waiting">
+        <div class="rev-head">
+          <strong>Claude</strong>
+          <span class="rev-state">
+            等你粘回结果
+            
+          </span>
+        </div>
+        
+        
+        
+        
+        
+        <ol class="howto small">
+          <li>复制任务包，粘贴到 Claude 里发送。</li>
+          <li>把它回复的整张表格复制回来，粘到下面。</li>
+        </ol>
+        <div class="pkg-actions">
+          <button class="btn small" type="button" data-copy="#pkg-973b29bcbd0e-claude">复制任务包</button>
+          <button class="btn ghost small">在访达中显示</button>
+          <span id="pkgmsg-973b29bcbd0e-claude" class="small"></span>
+        </div>
+        <textarea class="pkg" id="pkg-973b29bcbd0e-claude" readonly hidden># 审阅任务（审阅者：Claude）
+
+你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
+
+## 稿件信息
+- 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
+- 本次重点：患者能不能看懂，有没有不安全的说法
+
+## 规则
+你在一个临时目录中工作。`in/` 是本次唯一可用材料，`out/` 是唯一可写位置（只读任务不写文件）。
+
+- 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
+- 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益或普遍推荐。
+- 区分适应证、研究探索和个案方案。无法从材料确认的药名、数字、研究状态、审批状态不得补全，标为“待核”。
+- 基础审校只改确定错误；可改可不改的表达保留原文。
+- 保留专家口吻；患者语言符合患者身份。
+- 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- 输出只用要求的 JSON 结构，使用简体中文。
+
+## 输出格式（必须严格遵守）
+只输出一张表格，不要输出表格以外的任何文字。表头固定为：
+
+| 段落 | 原文 | 问题 | 建议 | 类别 | 严重程度 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+- 段落：填稿件中的段落编号数字，如 12；不针对某一段时填“无”。
+- 原文：从稿件中逐字复制有问题的那几个字，不要改写。
+- 类别：只能填 事实、数据、术语、逻辑、引用、语言、格式、合规 之一。
+- 严重程度：只能填 确定错误、建议、待核 之一。没有依据时填“待核”。
+- 依据：写明依据在稿件哪一段，没有依据写“无依据”。
+- 单元格里不要出现竖线符号 |。
+
+## 稿件（每段前面是段落编号）
+[P0] 示例降糖药患者手册（虚构示例）
+[P2] 每天早餐前服用一次，每次一片。
+[P4] 如果出现低血糖，请立即吃糖并马上停药。
+[P6] 本药可以根治糖尿病。
+</textarea>
+        <form class="paste">
+          <textarea name="raw" rows="3" placeholder="把 Claude 回复的表格粘到这里"></textarea>
+          <div class="paste-bar">
+            <button class="btn primary small">交回结果</button>
+            <button class="link" name="empty" value="1" formnovalidate>Claude认为没有问题</button>
+          </div>
+        </form>
+        
+        <div id="err-973b29bcbd0e-claude" class="inline-err"></div>
+      </div>
+      
+    </div>
+    <div class="bot-foot">
+      
+      <button type="button" data-demo="正式版会在这里揭晓各位审阅者的结果，并按位置聚类供你裁决。" class="btn ghost small"
+              >不等了，现在揭晓</button>
+      
+    </div>
     
+    <div id="err-973b29bcbd0e" class="inline-err"></div>
+  </div>
+</div>
+
   </div>
 
   <form class="composer" id="composer">
@@ -1891,7 +2909,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <summary class="btn ghost small">＋ 附加文件</summary>
         <div class="att-menu">
           
-          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          <label><input type="checkbox" name="att" value="01_原始资料/降糖药患者手册_r01.md"><span>降糖药患者手册_r01.md</span><small>01_原始资料</small></label>
           
         </div>
       </details>
@@ -1899,20 +2917,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
       </div>
-      <span class="hint">底稿：未指定</span>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
+      </div>
+      <span class="hint">底稿：降糖药患者手册_r01.md</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D01 患者教育材料</h3><span class="pill st-在办">在办</span></div>
-    <p class="muted small">患者手册 · 受众：患者及家属</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D01 交付物</h3><span class="pill st-在办">在办</span></div>
+    <p class="lead-num">还有 12 天</p>
+    <p class="t2 small">患者教育材料 · 患者手册 · 受众：患者及家属</p>
     <form class="stack" method="post" action="/c/c20261214-02/d/D01">
       <label>状态
         <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
@@ -1922,41 +2954,60 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
         <label>期限<input type="date" name="due" value="2026-12-26"></label>
       </div>
-      <p class="small"><span class="due-ok">还有 12 天</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
-    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    <p class="file-line"><span class="ficon">MD</span><span>降糖药患者手册_r01.md<small>2026-12-14 由本人指定 · 已记下文件指纹</small></span></p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
     
     <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
     <ul class="files">
       
-      <li class="muted small">文件夹里还没有文件。</li>
+      <li>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        
+        <span class="factions">
+          <span class="tag">底稿</span>
+          <button class="link" type="button" data-attach="01_原始资料/降糖药患者手册_r01.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/降糖药患者手册_r01.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
       
     </ul>
   </section>
@@ -1999,13 +3050,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </dialog>
 
 </div></div><div class="view work" id="v-c-c20261214-02-D02"><div class="shell">
-  <aside class="side" aria-label="委托列表">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
-    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+  <aside class="side" id="side" aria-label="委托列表">
+    <div class="side-top">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+      <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
+    </div>
+    <a class="btn primary block" href="#intake"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8h10"/>
+</svg>接新稿</a>
     <nav class="side-nav">
-      <a href="#home" >总览</a>
+      <a href="#home" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+</svg>总览</a>
     </nav>
-    <div class="side-head">委托</div>
+    <div class="side-head"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>委托</div>
     <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
     <div class="side-list">
       
@@ -2039,9 +3097,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" >设置</a>
+      <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+</svg>设置</a>
     </nav>
   </aside>
+  <div class="scrim" data-side="close"></div>
+  <button class="icon-btn side-open" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
+</svg></button>
   
 <main class="convo">
   <header class="convo-head">
@@ -2049,7 +3111,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="eyebrow">示例药企医学部</p>
       <h1>患教_示例降糖药_患者手册</h1>
     </div>
-    <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+    <div class="head-tools">
+      <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+      <button class="icon-btn panel-toggle" type="button" data-panel="open" aria-label="交付物信息"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5.2v.1"/>
+</svg></button>
+    </div>
   </header>
   <nav class="dtabs" aria-label="交付物">
     
@@ -2074,7 +3140,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
         <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
         <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
-        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+        <button type="button" class="starter" data-fill="重点看数据和结论强度" data-mode="blind">发起盲审<small>Codex 自动审，另给 Antigravity、Claude 出任务包，互不可见</small></button>
       </div>
     </div>
     
@@ -2091,7 +3157,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <summary class="btn ghost small">＋ 附加文件</summary>
         <div class="att-menu">
           
-          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          <label><input type="checkbox" name="att" value="01_原始资料/降糖药患者手册_r01.md"><span>降糖药患者手册_r01.md</span><small>01_原始资料</small></label>
           
         </div>
       </details>
@@ -2099,20 +3165,34 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
         <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
         <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+        <label><input type="radio" name="mode" value="blind"><span>盲审</span></label>
+      </div>
+      <div class="blind-opts" role="group" aria-label="盲审审阅者">
+        
+        <label class="chk"><input type="checkbox" name="rev" value="codex" checked><span>Codex<small>自动</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="antigravity" checked><span>Antigravity<small>任务包</small></span></label>
+        
+        <label class="chk"><input type="checkbox" name="rev" value="claude" checked><span>Claude<small>任务包</small></span></label>
+        
       </div>
       <span class="hint">底稿：未指定</span>
+      <span class="kbd" title="回车发送，Shift+回车换行">↵ 发送</span>
       <button class="btn primary send" aria-label="发送">发送</button>
     </div>
   </form>
 </main>
 
 <aside class="panel" aria-label="交付物信息">
+  <div class="card-row panel-close-row"><span></span><button class="icon-btn panel-close" type="button" data-panel="close" aria-label="关闭">×</button></div>
   <div id="panel-msg"></div>
   
 
   <section class="card">
-    <div class="card-head"><h3>D02 幻灯片</h3><span class="pill st-暂停">暂停</span></div>
-    <p class="muted small">院内培训 · 受众：患者及家属</p>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2.5 6 3-6 3-6-3z"/><path d="m2 8.5 6 3 6-3"/>
+</svg>D02 交付物</h3><span class="pill st-暂停">暂停</span></div>
+    <p class="lead-num">暂停</p>
+    <p class="t2 small">幻灯片 · 院内培训 · 受众：患者及家属</p>
     <form class="stack" method="post" action="/c/c20261214-02/d/D02">
       <label>状态
         <select name="status"><option >在办</option><option >等待</option><option selected>暂停</option><option >结项</option></select>
@@ -2122,41 +3202,62 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
         <label>期限<input type="date" name="due" value=""></label>
       </div>
-      <p class="small"><span class="due-none">未给期限</span></p>
       <button class="btn small">保存</button>
     </form>
     <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>底稿</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
+</svg>底稿</h3></div>
     
     <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>复核记录</h3></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.6"/>
+</svg>复核记录</h3></div>
     
     <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>已发</h3><span class="t3 small">0 次</span></div>
     
     <p class="muted small">还没有登记。</p>
     
   </section>
 
   <section class="card">
-    <div class="card-head"><h3>文件</h3>
+    <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
+</svg>文件</h3>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
     <ul class="files">
       
-      <li class="muted small">文件夹里还没有文件。</li>
+      <li>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="01_原始资料/降糖药患者手册_r01.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/降糖药患者手册_r01.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
       
     </ul>
   </section>
@@ -2217,7 +3318,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     document.querySelectorAll('#composer input[name=att]:checked').forEach(c => {
       const s = document.createElement('span'); s.className = 'chip';
       s.textContent = c.closest('label').querySelector('span').textContent;
-      box.append(s);
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '移除');
+      x.addEventListener('click', () => { c.checked = false; syncChips(); });
+      s.append(x); box.append(s);
     });
   };
   document.addEventListener('change', e => { if (e.target.matches('#composer input[name=att]')) syncChips(); });
@@ -2248,6 +3351,77 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     const d = $('dialog[data-autopen]'); if (d) d.showModal();
   });
 }
+{
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const src = document.querySelector(b.dataset.copy);
+    try { await navigator.clipboard.writeText(src.value); b.textContent = '已复制'; }
+    catch { src.hidden = false; src.select(); b.textContent = '请按 ⌘C 复制'; }
+    setTimeout(() => { b.textContent = '复制任务包'; }, 2500);
+  });
+  document.addEventListener('change', e => {
+    const r = e.target.closest('.adj-filter input');
+    if (!r) return;
+    const box = r.closest('.bot-body');
+    box.querySelectorAll('.cluster').forEach(li => {
+      li.hidden = (r.value === 'open' && li.dataset.undecided !== '1') || (r.value === 'single' && li.dataset.shared !== '0');
+    });
+  });
+  document.addEventListener('click', e => {
+    const s = e.target.closest('.starter[data-mode]');
+    if (!s) return;
+    const r = document.querySelector(`#composer input[name=mode][value=${s.dataset.mode}]`);
+    if (r) r.checked = true;
+  });
+}
+{
+  const body = document.body;
+  const root = document.documentElement;
+  // sidebar / panel overlays (narrow windows)
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-side]');
+    if (s) body.classList.toggle('side-open', s.dataset.side === 'open');
+    const p = e.target.closest('[data-panel]');
+    if (p) body.classList.toggle('panel-open', p.dataset.panel === 'open');
+    if (e.target.matches('.scrim')) body.classList.remove('side-open', 'panel-open');
+  });
+  // themes
+  const mark = () => document.querySelectorAll('[data-theme-set]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.themeSet === (root.dataset.theme || 'jingye'))));
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-theme-set]');
+    if (!b) return;
+    root.dataset.theme = b.dataset.themeSet;
+    try { localStorage.setItem('medkit-theme', b.dataset.themeSet); } catch (err) {}
+    mark();
+  });
+  document.addEventListener('DOMContentLoaded', mark);
+  // keyboard: "/" to write, Esc to close overlays
+  document.addEventListener('keydown', e => {
+    const typing = e.target.closest('input, textarea, select, [contenteditable]');
+    if (e.key === 'Escape') {
+      body.classList.remove('side-open', 'panel-open');
+      document.querySelectorAll('details[open].att-pick').forEach(d => d.removeAttribute('open'));
+    }
+    if (e.key === '/' && !typing) {
+      const t = document.querySelector('#composer textarea') || document.querySelector('.filters .search, .side-search');
+      if (t) { e.preventDefault(); t.focus(); }
+    }
+  });
+  // composer: grow with text, show busy state while sending
+  document.addEventListener('input', e => {
+    if (!e.target.matches('#composer textarea')) return;
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(e.target.scrollHeight, innerHeight * 0.4) + 'px';
+  });
+  document.addEventListener('htmx:beforeRequest', e => { if (e.target.id === 'composer') e.target.classList.add('busy'); });
+  document.addEventListener('htmx:afterRequest', e => { if (e.target.id === 'composer') e.target.classList.remove('busy'); });
+  // close the attachment menu when clicking elsewhere
+  document.addEventListener('click', e => {
+    document.querySelectorAll('details[open].att-pick').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+}
 </script>
 <script>
 {
@@ -2257,6 +3431,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     const id = location.hash.slice(1) || 'home';
     const v = views.find(x => x.id === 'v-' + id) || views.find(x => x.dataset.alias === id) || views[0];
     views.forEach(x => x.classList.toggle('on', x === v));
+    document.body.classList.toggle('work', v.classList.contains('work'));
+    document.body.classList.remove('side-open', 'panel-open');
     const t = v.querySelector('.thread'); if (t) t.scrollTop = t.scrollHeight;
   };
   addEventListener('hashchange', show);
@@ -2276,7 +3452,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       const st = f.querySelector('input[name=show]:checked').value;
       const want = {'进行中': ['在办', '等待'], '暂停': ['暂停'], '结项': ['结项']}[st];
       const words = f.querySelector('input[name=q]').value.trim().split(/\s+/).filter(Boolean);
-      const box = f.parentElement;
+      const box = f.closest('.card');
       let n = 0;
       box.querySelectorAll('tbody tr').forEach(tr => {
         const ok = (!want || want.includes(tr.dataset.status)) && words.every(w => tr.textContent.includes(w));
@@ -2323,6 +3499,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     const chips = f.querySelector('.att-chips'); if (chips) chips.innerHTML = '';
   }));
 
+  // blind-review verdicts toggle on the page only
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('form.cl-verdict');
+    if (!f) return;
+    e.preventDefault();
+    const v = e.submitter && e.submitter.value;
+    if (!v || v === '撤销') return;
+    const li = f.closest('.cluster');
+    li.className = 'cluster v-' + v; li.dataset.undecided = '0';
+    const note = (f.querySelector('input[name=note]') || {}).value || '';
+    const s = document.createElement('span'); s.className = 'vd vd-' + v; s.textContent = '已' + v;
+    const extra = document.createElement('span'); extra.className = 'muted small'; extra.textContent = note ? '备注：' + note : '';
+    f.replaceChildren(s, extra);
+  });
+
   // every other action
   document.addEventListener('submit', e => {
     if (e.defaultPrevented) return;
@@ -2331,7 +3522,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-demo]');
-    if (b) { e.preventDefault(); toast(b.dataset.demo); }
+    if (b) { e.preventDefault(); toast(b.dataset.demo); return; }
+    const plain = e.target.closest('button:not([type=submit]):not([data-v]):not([data-copy]):not([data-fill]):not([data-attach]):not([data-open]):not([data-close]):not([data-side]):not([data-panel]):not([data-theme-set]):not([data-demo])');
+    if (plain && !plain.form) toast('预览版不会执行这个操作。');
   });
 }
 </script>
