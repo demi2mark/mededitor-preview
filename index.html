@@ -798,6 +798,14 @@ ul.checklist { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
 .ck-bad { color: var(--t1); }
 .doc .dpage:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 
+/* version and updates */
+.side-foot { flex-wrap: wrap; }
+.side-foot .update-pill { color: var(--accent); font-weight: 600; flex-basis: 100%; }
+.release-notes { white-space: pre-wrap; font: inherit; font-size: 12px; color: var(--t2); max-height: 220px; overflow: auto;
+  margin: 6px 0 10px; padding: 8px 10px; border-radius: 10px; background: var(--well, transparent); border: 1px solid var(--line); }
+.inline-check label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--t2); }
+.actions .inline-check { margin: 0; }
+
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
 .views { flex: 1; min-height: 0; }
@@ -872,6 +880,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -901,6 +911,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </ul>
     
   </section>
+  
   
   
   <div class="bento">
@@ -1252,6 +1263,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -1449,6 +1462,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -1586,8 +1601,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <section class="card" id="rules">
     <div class="card-row"><h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/>
 </svg>Agent 执行规则</h2>
-      <span class="pill st-结项">v2026.12.1</span></div>
-    <p class="muted small">每次交给 Codex、以及复制给其他审阅者的任务包，都会附上这 8 条精简规则（指纹 acd9cb2a7d）。每次运行记录里都写明用的是哪一版。</p>
+      <span class="pill st-结项">v2026.12.2</span></div>
+    <p class="muted small">每次交给 Codex、以及复制给其他审阅者的任务包，都会附上这 15 条精简规则（指纹 10254950de）。每次运行记录里都写明用的是哪一版。</p>
     
     <ol class="rules-list">
       
@@ -1595,31 +1610,59 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <p class="small"><span class="t3">执行：</span>只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。</p>
         <p class="small t2">Codex 每次只在一个临时文件夹里工作，看不到 MedEditor 文件夹和客户的其他资料。这样即使提示词写得不严，也不会把别的委托的内容带进来。需要文献核对时，请把文献放进委托的“03_参考文献”并附上，或者引用研究卡。</p></details></li>
       
-      <li><details><summary><b>R2</b> 结论强度与证据等级相符</summary>
-        <p class="small"><span class="t3">执行：</span>医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益或普遍推荐。</p>
-        <p class="small t2">这是医学稿件里最常见、后果最重的问题。例如单臂 II 期研究的客观缓解率，只能说“提示具有抗肿瘤活性”，不能说“证实延长生存”。</p></details></li>
+      <li><details><summary><b>R2</b> 先认清读者和任务边界</summary>
+        <p class="small"><span class="t3">执行：</span>客户是第一读者，临床医生和专科专家是默认第二读者；任务说明另有规定时以任务说明为准。 按任务说明里的受众、渠道和交付形式判断；资料范围、受众或交付形式不清楚时，把它列为待核项，不要自行假定。</p>
+        <p class="small t2">同一句话，给专科医生看和给患者看，标准完全不同。开工前要确认客户、最终受众、渠道、资料范围和交付形式；MedEditor 在接新稿时就要求填写这些，并在每次任务里一并发给模型。复杂任务（例如病例路径、研究解读）应先和本人确认标题、问题、结构或病例路径，再写正文；简单任务或本人明确要求时可以跳过。</p></details></li>
       
-      <li><details><summary><b>R3</b> 不补全未知信息</summary>
-        <p class="small"><span class="t3">执行：</span>区分适应证、研究探索和个案方案。无法从材料确认的药名、数字、研究状态、审批状态不得补全，标为“待核”。</p>
-        <p class="small t2">宁可留一个“待核”让编辑去问，也不要让模型凭印象补一个看起来合理的数字。超适应证用药要明确写出是研究性或个案方案。</p></details></li>
+      <li><details><summary><b>R3</b> 结论强度与证据等级相符</summary>
+        <p class="small"><span class="t3">执行：</span>医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益、随机对照证据或普遍推荐。 分清已获批的适应证、研究探索和个案方案，不能混写。</p>
+        <p class="small t2">这是医学稿件里最常见、后果最重的问题。例如单臂 II 期研究的客观缓解率，只能说“提示具有抗肿瘤活性”，不能说“证实延长生存”。超适应证用药要明确写出是研究性或个案方案。</p></details></li>
       
-      <li><details><summary><b>R4</b> 基础审校不过度修改</summary>
-        <p class="small"><span class="t3">执行：</span>基础审校只改确定错误；可改可不改的表达保留原文。</p>
-        <p class="small t2">客户和专家最反感“改得面目全非”。基础审校只处理错别字、标点、术语统一、数字和单位格式。</p></details></li>
+      <li><details><summary><b>R4</b> 不补全未知信息</summary>
+        <p class="small"><span class="t3">执行：</span>无法从材料确认的药名、数字、研究状态、审批状态、病例关系、字幕、附件内容不得补全，标为“待核”。</p>
+        <p class="small t2">宁可留一个“待核”让编辑去问，也不要让模型凭印象补一个看起来合理的数字。</p></details></li>
       
-      <li><details><summary><b>R5</b> 保留说话人的口吻</summary>
+      <li><details><summary><b>R5</b> 分清信息来源</summary>
+        <p class="small"><span class="t3">执行：</span>区分原始研究、指南、会议材料、病例事实、专家观点、客户或医生批注、编辑判断和待确认内容，不要混为一谈。 复杂医学问题按“来源—主张—证据—限制条件”逐条梳理；不确定的内容保留不确定性，列为待核项，不推测填空。</p>
+        <p class="small t2">一句“指南推荐”和一句“专家认为”分量不同；客户批注是要求，不是证据。把来源分开写，编辑核对时才知道该去翻哪份材料、该问谁。</p></details></li>
+      
+      <li><details><summary><b>R6</b> 基础审校只改确定错误</summary>
+        <p class="small"><span class="t3">执行：</span>基础审校只改确定错误；可改可不改的表达保留原文。 其他改写可以按任务说明优化表达，但不得改变事实或证据边界。</p>
+        <p class="small t2">客户和专家最反感“改得面目全非”。基础审校只处理错别字、标点、术语统一、数字和单位格式；“只改确定错误”这条只用于基础审校。</p></details></li>
+      
+      <li><details><summary><b>R7</b> 保留说话人的口吻</summary>
         <p class="small"><span class="t3">执行：</span>保留专家口吻；患者语言符合患者身份。</p>
-        <p class="small t2">署名文章和访谈稿是专家的话，不要改成编辑的话；患教材料要让患者读得懂，不要写成给医生看的术语。</p></details></li>
+        <p class="small t2">署名文章、采访稿和视频字幕是专家的话，不要改成编辑的话；患者说的话要像患者说的，患教材料要让患者读得懂。</p></details></li>
       
-      <li><details><summary><b>R6</b> 每条意见都有依据</summary>
+      <li><details><summary><b>R8</b> 关键主张有来源，文献按出现顺序</summary>
+        <p class="small"><span class="t3">执行：</span>关键医学主张必须有来源；缺少来源时作为问题提出。参考文献按正文首次出现的顺序编号，顺序不对时指出。</p>
+        <p class="small t2">编号顺序错是最容易被期刊和客户挑出来的硬伤之一，也最适合交给工具先查一遍。</p></details></li>
+      
+      <li><details><summary><b>R9</b> 项目资料不跨项目</summary>
+        <p class="small"><span class="t3">执行：</span>客户、产品、专家、渠道、颜色、字数、宣传语、模板、适应证、医保、审批、会议数据和发布日期只属于本项目和本次日期，不得套用到其他项目。 医院版、媒体版、企业版、会场版按各自渠道核对，不能互换。</p>
+        <p class="small t2">上一个项目的宣传语、上一次会议的数据，放到这次稿件里就可能是错的。MedEditor 每次只把本委托的资料交给模型，就是为了守住这条边界。</p></details></li>
+      
+      <li><details><summary><b>R10</b> 改动可追溯，不覆盖原有标记</summary>
+        <p class="small"><span class="t3">执行：</span>修改清单只提出能在原文里唯一定位的替换，不整段重写；保留原文、原有颜色和批注的含义，不覆盖已有的待确认项。</p>
+        <p class="small t2">MedEditor 生成标记版时，原稿一个字不动，另存一份新文件；修订还是高亮、用什么颜色、修订署名写谁，按本项目的约定来（委托页右栏“本项目标记方式”），没有通用的固定颜色。改动处原来已有颜色标记或批注时：高亮方式不改它，留给编辑手动处理；修订方式会保留原样并提醒逐条核对。原稿已用过同一种高亮颜色时也会提醒。</p></details></li>
+      
+      <li><details><summary><b>R11</b> 每条意见都有依据</summary>
         <p class="small"><span class="t3">执行：</span>每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。</p>
         <p class="small t2">编辑裁决时要能马上翻到原文核对。没有依据的意见不是不能提，但要明确标出来，由编辑判断。</p></details></li>
       
-      <li><details><summary><b>R7</b> 研究卡优先</summary>
+      <li><details><summary><b>R12</b> 研究卡优先</summary>
         <p class="small"><span class="t3">执行：</span>提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。</p>
         <p class="small t2">研究卡是编辑核对过的数字和页码，比稿件里的转述更可靠。稿件与研究卡不一致时，应当作为问题提出。</p></details></li>
       
-      <li><details><summary><b>R8</b> 输出格式</summary>
+      <li><details><summary><b>R13</b> 直接指出问题</summary>
+        <p class="small"><span class="t3">执行：</span>严格检查假设、证据和推理；发现证据不足、概念混淆、越界或结论过强时直接指出，并说明依据。</p>
+        <p class="small t2">模型的价值在于挑毛病，不在于附和。宁可多提一条由编辑否决，也不要把问题藏起来。</p></details></li>
+      
+      <li><details><summary><b>R14</b> 说明做过哪些检查</summary>
+        <p class="small"><span class="t3">执行：</span>在总结里说明本次查了哪些方面（数字、术语、逻辑、引用、标记），以及哪些没能检查、有什么风险。</p>
+        <p class="small t2">自动检查不能代替医学核对。交付前编辑仍要亲自核对数字、术语、逻辑和引用，并在 Word 或 PowerPoint 里打开复核版式；会场播放的幻灯片要实际放映一遍。</p></details></li>
+      
+      <li><details><summary><b>R15</b> 输出格式</summary>
         <p class="small"><span class="t3">执行：</span>输出只用任务要求的结构，不加额外解释，使用简体中文。</p>
         <p class="small t2">MedEditor 按固定结构读取结果。多写一句解释，整次运行就可能读不出来。</p></details></li>
       
@@ -1646,14 +1689,44 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <p class="muted small">底稿里原有的批注和修订都会原样保留；落在原有修订里的改动不会自动写入，会列为“需手动”。</p>
   </section>
 
+  
+  <section class="card" id="update">
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/>
+</svg>版本与更新</h2>
+    <dl class="kv">
+      <div><dt>当前版本</dt><dd>0.1.0</dd></div>
+      <div><dt>上次检查</dt><dd>还没有检查过</dd></div>
+      
+    </dl>
+    
+    
+    <div class="actions">
+      <form method="post" action="/updates/check"><button class="btn small">检查更新</button></form>
+      <form method="post" action="/settings/updates" class="inline-check">
+        <label><input type="checkbox" name="auto" value="1" checked onchange="this.form.requestSubmit()"> 每天自动检查一次</label>
+        <noscript><button class="btn ghost small">保存</button></noscript>
+      </form>
+    </div>
+    <p class="t3 small">检查时只向 GitHub 询问最新版本号，不发送任何资料；MedEditor 不会自动下载或安装。</p>
+  </section>
+
+  <section class="card" id="support">
+    <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/>
+</svg>遇到问题时</h2>
+    <p class="t2 small">导出一个诊断包发给开发者：里面只有版本、设置、统计数字和运行日志，<strong>不含任何稿件、续作单内容、对话或客户名称</strong>；日志里的文件夹路径、委托名称、邮箱和电话都已隐去。</p>
+    
+    
+    <form method="post" action="/diagnostics" class="actions"><button class="btn small">导出诊断包</button></form>
+  </section>
+
   <section class="card">
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
 </svg>存放位置</h2>
     <dl class="kv">
-      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpto64fof5/ws</dd></div>
-      <div><dt>研究卡</dt><dd class="path">/tmp/tmpto64fof5/ws/02-长期资料/研究卡</dd></div>
-      <div><dt>对话记录</dt><dd class="path">/tmp/tmpto64fof5/data</dd></div>
-      <div><dt>运行记录</dt><dd class="path">/tmp/tmpto64fof5/runs</dd></div>
+      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmppc0w9_n3/ws</dd></div>
+      <div><dt>研究卡</dt><dd class="path">/tmp/tmppc0w9_n3/ws/02-长期资料/研究卡</dd></div>
+      <div><dt>对话记录</dt><dd class="path">/tmp/tmppc0w9_n3/data</dd></div>
+      <div><dt>运行记录</dt><dd class="path">/tmp/tmppc0w9_n3/runs</dd></div>
     </dl>
     <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态，但“本周效率”的数字来自它。对话记录不在工作文件夹里：时间机器会备份它，云端硬盘不会。</p>
     
@@ -1719,6 +1792,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -1798,6 +1873,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -1946,6 +2023,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2080,6 +2159,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2190,6 +2271,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2300,6 +2383,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2410,6 +2495,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2520,6 +2607,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2629,6 +2718,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2735,6 +2826,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2868,6 +2961,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -2887,7 +2982,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </svg>基本信息</h2>
       <a class="btn small" href="#" data-demo="正式版可以在这里修改研究卡。">编辑</a></div>
     <dl class="kv">
-      <div><dt>DOI</dt><dd><a href="https://doi.org/10.5555/demo.dm301.2025" target="_blank" rel="noopener">10.5555/demo.dm301.2025</a></dd></div>
+      <div><dt>DOI</dt><dd><span title="演示数据，不是真实文献">10.5555/demo.dm301.2025（演示）</span></dd></div>
       <div><dt>研究人群</dt><dd>二甲双胍控制不佳的 2 型糖尿病成人，n=612</dd></div>
       <div><dt>数据截止</dt><dd>2025-09-30</dd></div>
       <div><dt>出处</dt><dd>期刊全文（虚构示例）</dd></div>
@@ -2987,6 +3082,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3006,7 +3103,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </svg>基本信息</h2>
       <a class="btn small" href="#" data-demo="正式版可以在这里修改研究卡。">编辑</a></div>
     <dl class="kv">
-      <div><dt>DOI</dt><dd><a href="https://doi.org/10.5555/demo.zx101.2026" target="_blank" rel="noopener">10.5555/demo.zx101.2026</a></dd></div>
+      <div><dt>DOI</dt><dd><span title="演示数据，不是真实文献">10.5555/demo.zx101.2026（演示）</span></dd></div>
       <div><dt>研究人群</dt><dd>既往治疗失败的晚期肺癌患者，n=120</dd></div>
       <div><dt>数据截止</dt><dd>2026-03-31</dd></div>
       <div><dt>出处</dt><dd>2026 年学术会议摘要（虚构示例）</dd></div>
@@ -3113,6 +3210,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3178,14 +3277,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01 底稿设为“<mark>王教授</mark>访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 10:44</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01_<mark>王教授</mark>访谈_推文_r02_标记版.docx</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 10:44</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
@@ -3253,6 +3352,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3375,6 +3476,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3476,7 +3579,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">…给的数据表 〔研究 r20261214-01：<mark>ZX-101</mark> 示例单抗 II 期单…〕</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 10:44</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
@@ -3544,6 +3647,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3650,14 +3755,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">D01 底稿设为“降糖药<mark>患者</mark>手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 10:44</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起盲审：<mark>患者</mark>能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 10:44</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
@@ -3725,6 +3830,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3750,14 +3857,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-03-D01">
           <span class="r-main">发起<mark>盲审</mark>：重点看结论强度和数据表述</span>
-          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 10:44</small>
+          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起<mark>盲审</mark>：患者能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 10:44</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 11:01</small>
         </a>
       </li>
       
@@ -3825,6 +3932,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -3867,17 +3976,17 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-c65f440b8f02"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-f9ebac7569de"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-2d1e144673d4">
+<div class="msg user" id="m-fd697d34db0e">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
   
 </div>
 
 
-<div class="msg bot" id="m-66fa28fc0592" >
+<div class="msg bot" id="m-2178ce9943ce" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -3909,7 +4018,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/66fa28fc0592/i/0/cite" data-cite-msg="m-66fa28fc0592">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/0/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -3928,7 +4037,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/66fa28fc0592/i/1/cite" data-cite-msg="m-66fa28fc0592">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/1/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
   </div>
 </li><li class="item v-否决">
   
@@ -3947,7 +4056,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-否决">已否决</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/66fa28fc0592/i/2/cite" data-cite-msg="m-66fa28fc0592">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/2178ce9943ce/i/2/cite" data-cite-msg="m-2178ce9943ce">引用研究</button>
   </div>
 </li>
     </ol>
@@ -3957,19 +4066,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-66fa28fc0592" class="inline-err"></div>
+    <div id="err-2178ce9943ce" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-1a7dfb0254d0">
+<div class="msg user" id="m-fb5582525d15">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-567a67298bb7" >
+<div class="msg bot" id="m-e8c63b34a813" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -3997,7 +4106,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/567a67298bb7/i/0/cite" data-cite-msg="m-567a67298bb7">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/0/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4012,7 +4121,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/567a67298bb7/i/1/cite" data-cite-msg="m-567a67298bb7">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/1/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -4027,11 +4136,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/567a67298bb7/i/2/cite" data-cite-msg="m-567a67298bb7">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/e8c63b34a813/i/2/cite" data-cite-msg="m-e8c63b34a813">引用研究</button>
   </div>
 </li>
     </ol>
     <div class="bot-foot">
+      
       
       
       <form class="mark">
@@ -4043,24 +4153,25 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-567a67298bb7" class="inline-err"></div>
+    <div id="err-e8c63b34a813" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-7aa15b0a5aae">
+<div class="msg bot" id="m-c03b2c29fe41">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
       <span class="ficon big">DOCX</span>
       <div class="fc-main">
         <strong>D01_王教授访谈_推文_r02_标记版.docx</strong>
-        <small>04_作业交付 · 写入 3 处修改 · Word 修订，署名“MedEditor” · 原稿未改动</small>
+        <small>04_作业交付 · 写入 3 处修改 · Word 修订，署名“MedEditor”（默认设置） · 原稿未改动</small>
       </div>
       <a class="btn ghost small" href="#doc-11">对照底稿</a>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-7aa15b0a5aae" class="small"></span>
+    <span id="open-c03b2c29fe41" class="small"></span>
+    
     
     
     
@@ -4075,19 +4186,19 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-7aa15b0a5aae" class="inline-err"></div>
+    <div id="err-c03b2c29fe41" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-c89836c4598d">
+<div class="msg user" id="m-589260946344">
   <div class="bubble">核对一下客户给的数据表 <a class="cite" href="#lib-r20261214-01">〔研究 r20261214-01：ZX-101 示例单抗 II 期单…〕</a></div>
   <div class="att-row"><span class="chip">ZX-101_数据表.xlsx</span></div>
   
 </div>
 
 
-<div class="msg bot" id="m-39a0aad40998" >
+<div class="msg bot" id="m-7fb3849e5c20" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -4141,7 +4252,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/39a0aad40998/i/0/cite" data-cite-msg="m-39a0aad40998">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/0/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4160,7 +4271,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/39a0aad40998/i/1/cite" data-cite-msg="m-39a0aad40998">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/1/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -4179,7 +4290,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/39a0aad40998/i/2/cite" data-cite-msg="m-39a0aad40998">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261214-01/m/7fb3849e5c20/i/2/cite" data-cite-msg="m-7fb3849e5c20">引用研究</button>
   </div>
 </li>
     </ol>
@@ -4192,7 +4303,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-39a0aad40998" class="inline-err"></div>
+    <div id="err-7fb3849e5c20" class="inline-err"></div>
   </div>
 </div>
 
@@ -4338,6 +4449,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </section>
   
 
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-01/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>底稿</h3></div>
@@ -4386,7 +4512,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4409,7 +4535,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -4430,7 +4556,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 10:44</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4453,7 +4579,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 10:44</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4476,7 +4602,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 10:44</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4677,6 +4803,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -4828,6 +4956,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   
   
 
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-01/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>底稿</h3></div>
@@ -4874,7 +5017,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4897,7 +5040,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4920,7 +5063,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 10:44</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4943,7 +5086,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 10:44</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -4966,7 +5109,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 10:44</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -5167,6 +5310,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -5355,6 +5500,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="bot-foot">
       
       
+      
       <form class="mark">
         <select name="style" aria-label="标记方式" data-mark-style><option value="track" selected>Word 修订</option><option value="highlight" >高亮标记</option></select>
         <select name="color" aria-label="高亮颜色" hidden><option value="YELLOW" selected>黄色高亮</option><option value="BRIGHT_GREEN" >亮绿高亮</option><option value="TURQUOISE" >青色高亮</option><option value="PINK" >粉色高亮</option></select>
@@ -5461,6 +5607,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="checklist small"><li>患者信息已去标识化（姓名、住院号、照片等）</li><li>检查数值和单位与病历一致</li><li>治疗方案标明是否为超适应证或研究性用药</li><li>个案疗效没有被推广为普遍结论</li><li>讨论部分有文献支持</li></ul>
   </section>
   
+
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-04/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
 
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
@@ -5690,6 +5851,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -5728,10 +5891,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-ebb05ee71753"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-fedd6885e920"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-5704e0489def">
+<div class="msg user" id="m-bba11aac7014">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
   
@@ -5740,7 +5903,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-24c080574765" >
+<div class="msg bot wide" id="m-aef4c234e43e" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -5759,9 +5922,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-24c080574765" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-24c080574765" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-24c080574765" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-aef4c234e43e" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-aef4c234e43e" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-aef4c234e43e" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -6061,7 +6224,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让 Codex 出修改清单</button>
     </div>
     
-    <div id="err-24c080574765" class="inline-err"></div>
+    <div id="err-aef4c234e43e" class="inline-err"></div>
   </div>
 </div>
 
@@ -6159,6 +6322,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </section>
   
 
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-03/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>底稿</h3></div>
@@ -6207,7 +6385,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -6406,6 +6584,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -6448,10 +6628,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-def252b413b6"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-0f0598e5dd71"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-b50c69e2855c">
+<div class="msg user" id="m-2d3d54e9d51b">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
   
@@ -6460,7 +6640,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-83e2d1d106ec" >
+<div class="msg bot wide" id="m-817c1a2170ed" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6479,12 +6659,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 10:44 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 11:01 交回</p>
         
         
         
         
-        <div id="err-83e2d1d106ec-codex" class="inline-err"></div>
+        <div id="err-817c1a2170ed-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -6505,11 +6685,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-83e2d1d106ec-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-817c1a2170ed-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-83e2d1d106ec-antigravity" class="small"></span>
+          <span id="pkgmsg-817c1a2170ed-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-83e2d1d106ec-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-817c1a2170ed-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -6517,15 +6697,27 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
 - 本次重点：患者能不能看懂，有没有不安全的说法
 
-## 规则（Agent 执行规则 v2026.12.1）
+## 规则（Agent 执行规则 v2026.12.2）
 - [R1] 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
-- [R2] 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益或普遍推荐。
-- [R3] 区分适应证、研究探索和个案方案。无法从材料确认的药名、数字、研究状态、审批状态不得补全，标为“待核”。
-- [R4] 基础审校只改确定错误；可改可不改的表达保留原文。
-- [R5] 保留专家口吻；患者语言符合患者身份。
-- [R6] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
-- [R7] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
-- [R8] 输出只用任务要求的结构，不加额外解释，使用简体中文。
+- [R2] 客户是第一读者，临床医生和专科专家是默认第二读者；任务说明另有规定时以任务说明为准。
+- [R2] 按任务说明里的受众、渠道和交付形式判断；资料范围、受众或交付形式不清楚时，把它列为待核项，不要自行假定。
+- [R3] 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益、随机对照证据或普遍推荐。
+- [R3] 分清已获批的适应证、研究探索和个案方案，不能混写。
+- [R4] 无法从材料确认的药名、数字、研究状态、审批状态、病例关系、字幕、附件内容不得补全，标为“待核”。
+- [R5] 区分原始研究、指南、会议材料、病例事实、专家观点、客户或医生批注、编辑判断和待确认内容，不要混为一谈。
+- [R5] 复杂医学问题按“来源—主张—证据—限制条件”逐条梳理；不确定的内容保留不确定性，列为待核项，不推测填空。
+- [R6] 基础审校只改确定错误；可改可不改的表达保留原文。
+- [R6] 其他改写可以按任务说明优化表达，但不得改变事实或证据边界。
+- [R7] 保留专家口吻；患者语言符合患者身份。
+- [R8] 关键医学主张必须有来源；缺少来源时作为问题提出。参考文献按正文首次出现的顺序编号，顺序不对时指出。
+- [R9] 客户、产品、专家、渠道、颜色、字数、宣传语、模板、适应证、医保、审批、会议数据和发布日期只属于本项目和本次日期，不得套用到其他项目。
+- [R9] 医院版、媒体版、企业版、会场版按各自渠道核对，不能互换。
+- [R10] 修改清单只提出能在原文里唯一定位的替换，不整段重写；保留原文、原有颜色和批注的含义，不覆盖已有的待确认项。
+- [R11] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- [R12] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
+- [R13] 严格检查假设、证据和推理；发现证据不足、概念混淆、越界或结论过强时直接指出，并说明依据。
+- [R14] 在总结里说明本次查了哪些方面（数字、术语、逻辑、引用、标记），以及哪些没能检查、有什么风险。
+- [R15] 输出只用任务要求的结构，不加额外解释，使用简体中文。
 
 ## 输出格式（必须严格遵守）
 只输出一张表格，不要输出表格以外的任何文字。表头固定为：
@@ -6554,7 +6746,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-83e2d1d106ec-antigravity" class="inline-err"></div>
+        <div id="err-817c1a2170ed-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -6575,11 +6767,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-83e2d1d106ec-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-817c1a2170ed-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-83e2d1d106ec-claude" class="small"></span>
+          <span id="pkgmsg-817c1a2170ed-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-83e2d1d106ec-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-817c1a2170ed-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -6587,15 +6779,27 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 - 类型：患者教育材料；渠道：患者手册；最终受众：患者及家属
 - 本次重点：患者能不能看懂，有没有不安全的说法
 
-## 规则（Agent 执行规则 v2026.12.1）
+## 规则（Agent 执行规则 v2026.12.2）
 - [R1] 只依据 `in/` 中的材料判断。不要联网，不要读取临时目录以外的任何路径。
-- [R2] 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益或普遍推荐。
-- [R3] 区分适应证、研究探索和个案方案。无法从材料确认的药名、数字、研究状态、审批状态不得补全，标为“待核”。
-- [R4] 基础审校只改确定错误；可改可不改的表达保留原文。
-- [R5] 保留专家口吻；患者语言符合患者身份。
-- [R6] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
-- [R7] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
-- [R8] 输出只用任务要求的结构，不加额外解释，使用简体中文。
+- [R2] 客户是第一读者，临床医生和专科专家是默认第二读者；任务说明另有规定时以任务说明为准。
+- [R2] 按任务说明里的受众、渠道和交付形式判断；资料范围、受众或交付形式不清楚时，把它列为待核项，不要自行假定。
+- [R3] 医学表述必须与研究设计和证据层级相匹配。不得把探索性结果、单臂研究、观察性结果或个案反应写成确证获益、随机对照证据或普遍推荐。
+- [R3] 分清已获批的适应证、研究探索和个案方案，不能混写。
+- [R4] 无法从材料确认的药名、数字、研究状态、审批状态、病例关系、字幕、附件内容不得补全，标为“待核”。
+- [R5] 区分原始研究、指南、会议材料、病例事实、专家观点、客户或医生批注、编辑判断和待确认内容，不要混为一谈。
+- [R5] 复杂医学问题按“来源—主张—证据—限制条件”逐条梳理；不确定的内容保留不确定性，列为待核项，不推测填空。
+- [R6] 基础审校只改确定错误；可改可不改的表达保留原文。
+- [R6] 其他改写可以按任务说明优化表达，但不得改变事实或证据边界。
+- [R7] 保留专家口吻；患者语言符合患者身份。
+- [R8] 关键医学主张必须有来源；缺少来源时作为问题提出。参考文献按正文首次出现的顺序编号，顺序不对时指出。
+- [R9] 客户、产品、专家、渠道、颜色、字数、宣传语、模板、适应证、医保、审批、会议数据和发布日期只属于本项目和本次日期，不得套用到其他项目。
+- [R9] 医院版、媒体版、企业版、会场版按各自渠道核对，不能互换。
+- [R10] 修改清单只提出能在原文里唯一定位的替换，不整段重写；保留原文、原有颜色和批注的含义，不覆盖已有的待确认项。
+- [R11] 每条意见写明依据所在文件和段落编号 [P数字]。没有依据时写“无依据”，并把严重程度标为“待核”。
+- [R12] 提示里附有“引用的研究资料”时，核对数字以研究卡为准，写依据时注明“研究 编号 #N”。
+- [R13] 严格检查假设、证据和推理；发现证据不足、概念混淆、越界或结论过强时直接指出，并说明依据。
+- [R14] 在总结里说明本次查了哪些方面（数字、术语、逻辑、引用、标记），以及哪些没能检查、有什么风险。
+- [R15] 输出只用任务要求的结构，不加额外解释，使用简体中文。
 
 ## 输出格式（必须严格遵守）
 只输出一张表格，不要输出表格以外的任何文字。表头固定为：
@@ -6624,7 +6828,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-83e2d1d106ec-claude" class="inline-err"></div>
+        <div id="err-817c1a2170ed-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -6635,7 +6839,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-83e2d1d106ec" class="inline-err"></div>
+    <div id="err-817c1a2170ed" class="inline-err"></div>
   </div>
 </div>
 
@@ -6728,6 +6932,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   
   
 
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-02/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>底稿</h3></div>
@@ -6774,7 +6993,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -6795,7 +7014,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -6996,6 +7215,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7148,6 +7369,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </section>
   
 
+  
+  <section class="card" id="mark-rule">
+    <details>
+      <summary class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="5.8" cy="6.4" r=".7"/><circle cx="9.6" cy="5.6" r=".7"/><circle cx="11" cy="8.8" r=".7"/><path d="M7.4 13.8c-.6-1 .1-2.2 1.3-2.2h1.6"/>
+</svg>本项目标记方式</h3><span class="t3 small">跟随默认设置</span></summary>
+      <p class="t3 small">颜色、修订还是高亮、修订署名，按这个项目的约定来；没有通用的固定颜色。只对本项目生效。</p>
+      <form method="post" action="/c/c20261214-02/mark-rule" class="grid">
+        <label>标记方式<select name="style" data-mark-style><option value="" selected>跟随默认设置</option><option value="track" >Word 修订</option><option value="highlight" >高亮标记</option></select></label>
+        <label>高亮颜色<select name="color"><option value="YELLOW" selected>黄色</option><option value="BRIGHT_GREEN" >亮绿</option><option value="TURQUOISE" >青色</option><option value="PINK" >粉色</option></select></label>
+        <label>修订署名<input type="text" name="author" maxlength="60" value="" placeholder="MedEditor"></label>
+        <button class="btn small">保存</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card">
     <div class="card-head"><h3><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>
 </svg>底稿</h3></div>
@@ -7194,7 +7430,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -7217,7 +7453,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 10:44</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-14 11:01</small></span>
         
         <span class="factions">
           
@@ -7418,6 +7654,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7527,6 +7765,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7653,6 +7893,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7750,6 +7992,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7856,6 +8100,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -7962,6 +8208,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8071,6 +8319,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8180,6 +8430,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8289,6 +8541,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8398,6 +8652,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8507,6 +8763,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8633,6 +8891,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8739,6 +8999,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8848,6 +9110,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -8945,6 +9209,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9051,6 +9317,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9177,6 +9445,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9283,6 +9553,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9389,6 +9661,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9498,6 +9772,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9595,6 +9871,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9701,6 +9979,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9810,6 +10090,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -9902,6 +10184,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10011,6 +10295,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10120,6 +10406,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10229,6 +10517,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10338,6 +10628,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10447,6 +10739,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10556,6 +10850,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10662,6 +10958,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10768,6 +11066,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10886,6 +11186,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -10992,6 +11294,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -11098,6 +11402,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
+      
+      
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
@@ -11177,6 +11483,24 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <div class="actions"><button class="btn primary" type="button" data-close>知道了</button></div>
 </dialog>
 <script>// Small progressive enhancements. Every action still works as a plain form or link.
+{
+  // Every change request carries this run's token (see medkit/web/guard.py): htmx sends it as a header,
+  // plain forms get it added to their address just before they are sent.
+  const meta = document.querySelector('meta[name=mededitor-token]');
+  const token = meta ? meta.content : '';
+  const stamp = f => {
+    if (!token || !f || (f.method || '').toLowerCase() !== 'post') return;
+    const u = new URL(f.getAttribute('action') || location.href, location.href);
+    if (u.searchParams.get('_t') === token) return;
+    u.searchParams.set('_t', token);
+    f.setAttribute('action', u.pathname + u.search + u.hash);
+  };
+  const stampAll = (root = document) => root.querySelectorAll && root.querySelectorAll('form').forEach(stamp);
+  document.addEventListener('DOMContentLoaded', () => stampAll());
+  document.addEventListener('submit', e => stamp(e.target), true);
+  document.addEventListener('htmx:load', e => stampAll(e.target));
+  document.addEventListener('htmx:configRequest', e => { if (token) e.detail.headers['X-MedEditor-Token'] = token; });
+}
 {
   const $ = (s, r = document) => r.querySelector(s);
   window.composerReset = (f) => {
