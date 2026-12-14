@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedEditor 工作空间预览</title>
+<meta name="claude:search" content="MedEditor 医学编辑工作空间的可点击预览，使用虚构示例数据。可以查看看板上各交付物的期限、状态和下一步，按状态筛选和搜索，打开委托详情，并试填接稿表单；预览不保存任何内容。界面为简洁的浅色办公应用风格。">
+<style>:root { color-scheme: light; }
+:root {
+  --ink: #1d2433; --muted: #5d6677; --line: #dde2ea; --bg: #f6f7f9; --card: #fff;
+  --accent: #1f5fbf; --good: #1f7a46; --warn: #9a6200; --bad: #b42318;
+  --late-bg: #fdecea; --soon-bg: #fff4dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.top { display: flex; align-items: center; gap: 32px; padding: 12px 32px; background: var(--card);
+  border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 18px; color: var(--ink); }
+.top nav { display: flex; gap: 8px; }
+.top nav a { padding: 6px 14px; border-radius: 8px; color: var(--muted); }
+.top nav a.on { background: #e8effb; color: var(--accent); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 32px 64px; }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 28px 0 12px; }
+h3 { font-size: 17px; margin: 0; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.lead, .meta, small { color: var(--muted); }
+.crumb { margin: 0 0 8px; }
+.btn { display: inline-block; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.btn:hover { border-color: #b9c2d0; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.small { padding: 2px 10px; font-size: 14px; margin-left: 8px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 8px 0 16px; }
+.tabs { display: flex; background: #e9ecf1; border-radius: 10px; padding: 3px; }
+.tab input { position: absolute; opacity: 0; }
+.tab span { display: block; padding: 5px 16px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.tab input:checked + span { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.tab input:focus-visible + span { outline: 2px solid var(--accent); }
+.search { flex: 1; min-width: 240px; }
+input[type=text], input[type=search], input[type=date], select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
+input:focus, select:focus { outline: 2px solid #9dbbec; border-color: var(--accent); }
+table.board { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden; }
+.board th, .board td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.board th { background: #f0f2f6; font-weight: 600; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.board tr:last-child td { border-bottom: 0; }
+.board td.due { white-space: nowrap; }
+.board td.due small { display: block; }
+.board tr.st-暂停, .board tr.st-结项 { color: var(--muted); }
+.due-late { color: var(--bad); font-weight: 600; }
+.due-soon { color: var(--warn); font-weight: 600; }
+.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.pill.st-在办 { background: #e6f0ff; color: var(--accent); }
+.pill.st-等待 { background: var(--soon-bg); color: var(--warn); }
+.pill.st-暂停 { background: #eceef2; color: var(--muted); }
+.pill.st-结项 { background: #e5f4ea; color: var(--good); }
+.empty { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 32px; text-align: center; color: var(--muted); }
+.notice { border-radius: 10px; padding: 12px 18px; margin: 0 0 16px; border: 1px solid; }
+.notice h2 { margin: 4px 0 8px; font-size: 17px; }
+.notice p { margin: 4px 0; }
+.notice.bad { background: var(--late-bg); border-color: #f3c3bd; }
+.notice.warn { background: var(--soon-bg); border-color: #f0d9a6; }
+.notice.good { background: #e8f5ec; border-color: #bfe2cb; }
+.notice-item { padding: 6px 0; border-top: 1px solid rgba(0,0,0,.06); }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+pre { white-space: pre-wrap; font-size: 13px; background: rgba(255,255,255,.6); padding: 8px; border-radius: 6px; }
+.card, .dcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+.dcard.st-结项, .dcard.st-暂停 { opacity: .8; }
+.dhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.did { color: var(--muted); font-weight: 400; margin-right: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 18px; margin: 12px 0; }
+.grid label, fieldset { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 15px; }
+.grid label.wide { grid-column: 1 / -1; }
+em { font-style: normal; font-weight: 400; color: var(--bad); font-size: 13px; }
+fieldset.classes { border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px 14px; margin: 18px 0; }
+label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400; padding: 4px 0; cursor: pointer; }
+.actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.err { color: var(--bad); font-weight: 600; }
+.ok { color: var(--good); }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; margin: 0 0 16px; }
+.facts dt { font-size: 14px; color: var(--muted); }
+.facts dd { margin: 0; }
+.facts div:last-child { grid-column: 1 / -1; }
+
+.demo-banner { background: #1d2433; color: #fff; padding: 8px 32px; font-size: 14px; }
+.view { display: none; } .view.on { display: block; }
+.scroll { overflow-x: auto; }
+.demo-msg { color: #9a6200; font-weight: 600; }
+@media (max-width: 700px) { main { padding: 16px; } .top { padding: 10px 16px; gap: 16px; }
+  .demo-banner { padding: 8px 16px; } .board th:nth-child(3), .board td:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<div class="demo-banner">预览版：页面内容均为虚构示例。可以点击和填写，但不会保存任何内容。正式版在本机运行，资料只存在自己电脑上。</div>
+<header class="top">
+  <a class="brand" href="#board">MedEditor</a>
+  <nav>
+    <a href="#board">看板</a>
+    <a href="#intake" >接稿</a>
+  </nav>
+</header>
+<main>
+<section class="view" id="v-board" data-nav="board">
+
+<div class="head-row">
+  <h1>看板</h1>
+  <a class="btn primary" href="#intake">＋ 接新稿</a>
+</div>
+
+
+
+
+
+<form class="filters">
+  <div class="tabs" role="radiogroup" aria-label="按状态筛选">
+    
+    <label class="tab"><input type="radio" name="show" value="进行中" checked><span>进行中</span></label>
+    
+    <label class="tab"><input type="radio" name="show" value="暂停" ><span>暂停</span></label>
+    
+    <label class="tab"><input type="radio" name="show" value="结项" ><span>结项</span></label>
+    
+    <label class="tab"><input type="radio" name="show" value="全部"><span>全部</span></label>
+    
+  </div>
+  <input class="search" type="search" name="q" value="" placeholder="搜索客户、项目、交付物或检索词" aria-label="搜索">
+  <noscript><button class="btn">筛选</button></noscript>
+</form>
+
+<div id="rows">
+
+<div class="scroll"><table class="board">
+  <thead><tr><th>期限</th><th>委托与交付物</th><th>渠道</th><th>状态</th><th>下一步</th><th>谁行动</th></tr></thead>
+  <tbody>
+  
+  <tr class="st-在办" data-status="在办">
+    <td class="due"><span class="due-soon">2026-12-14</span><small class="due-soon">今天到期</small></td>
+    <td><a href="#c-c20261214-03--D01">示例学会 · 年会综述 · 综述</a></td>
+    <td>期刊</td>
+    <td><span class="pill st-在办">在办</span></td>
+    <td>按审稿意见改第三节</td>
+    <td>我</td>
+  </tr>
+  
+  <tr class="st-在办" data-status="在办">
+    <td class="due"><span class="due-soon">2026-12-17</span><small class="due-soon">还有 3 天</small></td>
+    <td><a href="#c-c20261214-01--D01">示例医学传播 · 春季专家访谈 · 媒体推文</a></td>
+    <td>专业媒体</td>
+    <td><span class="pill st-在办">在办</span></td>
+    <td>核对第二问的数据出处</td>
+    <td>我</td>
+  </tr>
+  
+  <tr class="st-在办" data-status="在办">
+    <td class="due"><span class="due-ok">2026-12-26</span><small class="due-ok">还有 12 天</small></td>
+    <td><a href="#c-c20261214-02--D01">示例药企医学部 · 糖尿病患者手册 · 患者教育材料</a></td>
+    <td>患者手册</td>
+    <td><span class="pill st-在办">在办</span></td>
+    <td>通读来稿，确认要求</td>
+    <td>我</td>
+  </tr>
+  
+  <tr class="st-等待" data-status="等待">
+    <td class="due"><span class="due-late">2026-12-12</span><small class="due-late">已过期 2 天</small></td>
+    <td><a href="#c-c20261214-01--D02">示例医学传播 · 春季专家访谈 · 会议纪要</a></td>
+    <td>学术会议</td>
+    <td><span class="pill st-等待">等待</span></td>
+    <td>等专家确认修改</td>
+    <td>专家</td>
+  </tr>
+  
+  <tr class="st-暂停" data-status="暂停">
+    <td class="due"><span class="due-none">—</span><small class="due-none"></small></td>
+    <td><a href="#c-c20261214-02--D02">示例药企医学部 · 糖尿病患者手册 · 幻灯片</a></td>
+    <td>院内培训</td>
+    <td><span class="pill st-暂停">暂停</span></td>
+    <td>通读来稿，确认要求</td>
+    <td>我</td>
+  </tr>
+  
+  <tr class="st-结项" data-status="结项">
+    <td class="due"><span class="due-none">—</span><small class="due-none"></small></td>
+    <td><a href="#c-c20261214-04--D01">示例医学传播 · 秋季病例讨论 · 病例讨论稿</a></td>
+    <td>学术会议</td>
+    <td><span class="pill st-结项">结项</span></td>
+    <td>已交付</td>
+    <td>我</td>
+  </tr>
+  
+  </tbody>
+</table></div><div class="empty demo-empty" hidden><p>没有符合条件的交付物。</p></div>
+
+</div>
+
+</section><section class="view" id="v-intake" data-nav="intake">
+
+<h1>接新稿</h1>
+<p class="lead">填好后，应用会自动建好委托文件夹（含 01–04 编号子文件夹）和续作单。</p>
+<form class="card" method="post" action="/intake">
+  
+  <h2>委托</h2>
+  <div class="grid">
+    <label><span>客户名称 <em>必填</em></span>
+      <input type="text" name="client" value="" required maxlength="60" placeholder="例如：某某医学传播公司">
+    </label>
+    <label><span>项目名称 <em>必填</em></span>
+      <input type="text" name="title" value="" required maxlength="60" placeholder="例如：会议_产品名_春季访谈">
+    </label>
+    <label>最终受众
+      <input type="text" name="audience" value="" list="audiences" placeholder="不清楚就留空，之后再补">
+    </label>
+    <label>检索词
+      <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 乙教授">
+    </label>
+  </div>
+  <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
+
+  <fieldset class="classes">
+    <legend>资料保密级别 <em>必填</em></legend>
+    
+    <label class="radio"><input type="radio" name="data_class" value="L0"  required>
+      <span><strong>L0</strong>　公开资料（已公开发表、可随意引用）</span></label>
+    
+    <label class="radio"><input type="radio" name="data_class" value="L1"  required>
+      <span><strong>L1</strong>　内部一般（不涉及客户机密）</span></label>
+    
+    <label class="radio"><input type="radio" name="data_class" value="L2" checked required>
+      <span><strong>L2</strong>　客户保密（大多数委托属于这一级）</span></label>
+    
+    <label class="radio"><input type="radio" name="data_class" value="L3"  required>
+      <span><strong>L3</strong>　受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</span></label>
+    
+  </fieldset>
+
+  <h2>第一个交付物</h2>
+  <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+  <div class="actions"><button class="btn primary">建好委托</button> <a href="#board">取消</a></div>
+</form>
+
+</section><section class="view" id="v-c-c20261214-01" data-nav="board">
+
+<p class="crumb"><a href="#board">← 看板</a></p>
+
+<div class="head-row">
+  <h1>示例医学传播 · 春季专家访谈</h1>
+</div>
+<dl class="facts">
+  <div><dt>受众</dt><dd>专科医生</dd></div>
+  <div><dt>保密级别</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
+  <div><dt>检索词</dt><dd>春季　王教授　访谈</dd></div>
+  <div><dt>文件夹</dt><dd>01-医学作业/示例医学传播/春季专家访谈
+    
+    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
+    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
+    <span class="demo-open ok"></span>
+    
+  </dd></div>
+</dl>
+
+
+
+<h2>交付物</h2>
+<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+
+
+<form class="dcard st-在办" id="v-c-c20261214-01-D01" method="post" action="/c/c20261214-01/d/D01">
+  <div class="dhead">
+    <h3><span class="did">D01</span> 示例医学传播 · 春季专家访谈 · 媒体推文</h3>
+    <span class="pill st-在办">在办</span>
+  </div>
+  <p class="meta">渠道：专业媒体　·　类型：媒体推文
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="2026-12-17">
+      <small class="due-soon">还有 3 天</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="核对第二问的数据出处" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<form class="dcard st-等待" id="v-c-c20261214-01-D02" method="post" action="/c/c20261214-01/d/D02">
+  <div class="dhead">
+    <h3><span class="did">D02</span> 示例医学传播 · 春季专家访谈 · 会议纪要</h3>
+    <span class="pill st-等待">等待</span>
+  </div>
+  <p class="meta">渠道：学术会议　·　类型：会议纪要
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option >在办</option><option selected>等待</option><option >暂停</option><option >结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="2026-12-12">
+      <small class="due-late">已过期 2 天</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="等专家确认修改" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="专家" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<h2 id="add">添加交付物</h2>
+<form class="card" method="post" action="/c/c20261214-01/add">
+  
+  <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+  <div class="actions"><button class="btn primary">添加</button></div>
+</form>
+
+</section><section class="view" id="v-c-c20261214-02" data-nav="board">
+
+<p class="crumb"><a href="#board">← 看板</a></p>
+
+<div class="head-row">
+  <h1>示例药企医学部 · 糖尿病患者手册</h1>
+</div>
+<dl class="facts">
+  <div><dt>受众</dt><dd>患者及家属</dd></div>
+  <div><dt>保密级别</dt><dd>内部一般（不涉及客户机密）</dd></div>
+  <div><dt>检索词</dt><dd>糖尿病　患教</dd></div>
+  <div><dt>文件夹</dt><dd>01-医学作业/示例药企医学部/糖尿病患者手册
+    
+    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
+    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
+    <span class="demo-open ok"></span>
+    
+  </dd></div>
+</dl>
+
+
+
+<h2>交付物</h2>
+<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+
+
+<form class="dcard st-在办" id="v-c-c20261214-02-D01" method="post" action="/c/c20261214-02/d/D01">
+  <div class="dhead">
+    <h3><span class="did">D01</span> 示例药企医学部 · 糖尿病患者手册 · 患者教育材料</h3>
+    <span class="pill st-在办">在办</span>
+  </div>
+  <p class="meta">渠道：患者手册　·　类型：患者教育材料
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="2026-12-26">
+      <small class="due-ok">还有 12 天</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<form class="dcard st-暂停" id="v-c-c20261214-02-D02" method="post" action="/c/c20261214-02/d/D02">
+  <div class="dhead">
+    <h3><span class="did">D02</span> 示例药企医学部 · 糖尿病患者手册 · 幻灯片</h3>
+    <span class="pill st-暂停">暂停</span>
+  </div>
+  <p class="meta">渠道：院内培训　·　类型：幻灯片
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option >在办</option><option >等待</option><option selected>暂停</option><option >结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="">
+      <small class="due-none">未给期限</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<h2 id="add">添加交付物</h2>
+<form class="card" method="post" action="/c/c20261214-02/add">
+  
+  <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+  <div class="actions"><button class="btn primary">添加</button></div>
+</form>
+
+</section><section class="view" id="v-c-c20261214-03" data-nav="board">
+
+<p class="crumb"><a href="#board">← 看板</a></p>
+
+<div class="head-row">
+  <h1>示例学会 · 年会综述</h1>
+</div>
+<dl class="facts">
+  <div><dt>受众</dt><dd>全科医生</dd></div>
+  <div><dt>保密级别</dt><dd>公开资料（已公开发表、可随意引用）</dd></div>
+  <div><dt>检索词</dt><dd>年会　综述</dd></div>
+  <div><dt>文件夹</dt><dd>01-医学作业/示例学会/年会综述
+    
+    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
+    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
+    <span class="demo-open ok"></span>
+    
+  </dd></div>
+</dl>
+
+
+
+<h2>交付物</h2>
+<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+
+
+<form class="dcard st-在办" id="v-c-c20261214-03-D01" method="post" action="/c/c20261214-03/d/D01">
+  <div class="dhead">
+    <h3><span class="did">D01</span> 示例学会 · 年会综述 · 综述</h3>
+    <span class="pill st-在办">在办</span>
+  </div>
+  <p class="meta">渠道：期刊　·　类型：综述
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="2026-12-14">
+      <small class="due-soon">今天到期</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="按审稿意见改第三节" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<h2 id="add">添加交付物</h2>
+<form class="card" method="post" action="/c/c20261214-03/add">
+  
+  <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+  <div class="actions"><button class="btn primary">添加</button></div>
+</form>
+
+</section><section class="view" id="v-c-c20261214-04" data-nav="board">
+
+<p class="crumb"><a href="#board">← 看板</a></p>
+
+<div class="head-row">
+  <h1>示例医学传播 · 秋季病例讨论</h1>
+</div>
+<dl class="facts">
+  <div><dt>受众</dt><dd>专科医生</dd></div>
+  <div><dt>保密级别</dt><dd>受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</dd></div>
+  <div><dt>检索词</dt><dd>病例</dd></div>
+  <div><dt>文件夹</dt><dd>01-医学作业/示例医学传播/秋季病例讨论
+    
+    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
+    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
+    <span class="demo-open ok"></span>
+    
+  </dd></div>
+</dl>
+
+
+
+<h2>交付物</h2>
+<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+
+
+<form class="dcard st-结项" id="v-c-c20261214-04-D01" method="post" action="/c/c20261214-04/d/D01">
+  <div class="dhead">
+    <h3><span class="did">D01</span> 示例医学传播 · 秋季病例讨论 · 病例讨论稿</h3>
+    <span class="pill st-结项">结项</span>
+  </div>
+  <p class="meta">渠道：学术会议　·　类型：病例讨论稿
+    　·　底稿：尚未指定
+    　·　已发登记：0 次</p>
+  <div class="grid">
+    <label>状态
+      <select name="status">
+        <option >在办</option><option >等待</option><option >暂停</option><option selected>结项</option>
+      </select>
+    </label>
+    <label>期限
+      <input type="date" name="due" value="">
+      <small class="due-none">未给期限</small>
+    </label>
+    <label class="wide">下一步
+      <input type="text" name="next" value="已交付" placeholder="例如：等客户确认第二问">
+    </label>
+    <label>谁行动
+      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
+    </label>
+  </div>
+  <div class="actions">
+    <button class="btn">保存</button>
+    
+  </div>
+</form>
+
+
+
+<h2 id="add">添加交付物</h2>
+<form class="card" method="post" action="/c/c20261214-04/add">
+  
+  <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+  <div class="actions"><button class="btn primary">添加</button></div>
+</form>
+
+</section>
+</main>
+<script>
+{
+  const views = [...document.querySelectorAll('.view')];
+  const show = () => {
+    const [id, sub] = (location.hash.slice(1) || 'board').split('--');
+    const v = views.find(x => x.id === 'v-' + id) || views[0];
+    views.forEach(x => x.classList.toggle('on', x === v));
+    document.querySelectorAll('.top nav a').forEach(a =>
+      a.classList.toggle('on', a.getAttribute('href') === '#' + (v.dataset.nav || '')));
+    const anchor = sub ? document.getElementById(v.id + '-' + sub) : null;
+    (anchor || document.body).scrollIntoView();
+  };
+  addEventListener('hashchange', show);
+  show();
+
+  const board = document.getElementById('v-board');
+  const filter = () => {
+    const st = board.querySelector('input[name=show]:checked').value;
+    const want = {'进行中': ['在办', '等待'], '暂停': ['暂停'], '结项': ['结项']}[st];
+    const words = board.querySelector('input[name=q]').value.trim().split(/\s+/).filter(Boolean);
+    let n = 0;
+    board.querySelectorAll('tbody tr').forEach(tr => {
+      const ok = (!want || want.includes(tr.dataset.status)) && words.every(w => tr.textContent.includes(w));
+      tr.hidden = !ok; n += ok;
+    });
+    board.querySelector('table').hidden = !n;
+    board.querySelector('.demo-empty').hidden = !!n;
+  };
+  board.querySelector('form.filters').addEventListener('input', filter);
+  board.querySelector('form.filters').addEventListener('submit', e => e.preventDefault());
+  filter();
+
+  document.querySelectorAll('form:not(.filters)').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    let m = f.querySelector('.demo-msg');
+    if (!m) { m = document.createElement('span'); m.className = 'demo-msg'; f.querySelector('.actions').append(m); }
+    m.textContent = '预览版不会保存。正式版会在这里保存并更新看板。';
+  }));
+  document.querySelectorAll('[data-demo-open]').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelector('.demo-open').textContent = '正式版会在访达中打开这个文件夹。';
+  }));
+}
+</script>
+</body>
+</html>
