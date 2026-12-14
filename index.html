@@ -266,7 +266,8 @@ dl.kv dt { color: var(--t3); } dl.kv dd { margin: 0; }
 .convo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 28px 6px; }
 .convo-title .eyebrow { color: var(--t3); font-size: 12px; margin: 0; }
 .convo-title h1 { font-size: 22px; font-weight: 400; letter-spacing: -.2px; }
-.head-tools { display: flex; align-items: center; gap: 8px; }
+.convo-title { min-width: 0; }
+.head-tools { display: flex; align-items: center; gap: 8px; flex: none; }
 .panel-toggle { display: none; }
 .dtabs { display: flex; gap: 6px; padding: 8px 28px 10px; overflow-x: auto; border-bottom: 1px solid var(--line); }
 .dtabs a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; color: var(--t2);
@@ -477,7 +478,7 @@ details.inline > summary.link { color: var(--accent); font-size: 12px; }
   .bento > :not(.stat) { grid-column: 1 / -1; } .row-2 { grid-row: auto; }
   .stat .big { font-size: 32px; margin-bottom: 6px; }
   .page { padding: 56px 14px 48px; }
-  .convo-head { padding: 14px 14px 6px 58px; } .dtabs { padding: 8px 14px; } .thread { padding: 14px; }
+  .convo-head { padding: 14px 14px 6px 58px; align-items: flex-start; } .head-tools .badge { font-size: 11px; } .dtabs { padding: 8px 14px; } .thread { padding: 14px; }
   .composer { margin: 0 10px 10px; width: calc(100% - 20px); }
   .starters { grid-template-columns: minmax(0, 1fr); }
   .stack.row { grid-template-columns: minmax(0, 1fr); }
@@ -492,11 +493,67 @@ details.inline > summary.link { color: var(--accent); font-size: 12px; }
   .att-menu { width: calc(100vw - 40px); }
 }
 
+/* intake wizard */
+.wiz-steps { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 14px; counter-reset: s; }
+.wiz-steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--t3); font-size: 12px; cursor: pointer; transition: background 200ms, color 200ms; }
+.wiz-steps li b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  border: 1px solid currentColor; font-size: 11px; font-weight: 500; }
+.wiz-steps li.on { color: var(--t1); background: var(--card-sel); border-color: var(--line-hi); }
+.wiz-steps li.done { color: var(--t2); }
+.wiz-steps li.done b { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #0B1320); }
+.wizard:not(.js) .wiz-steps { display: none; }
+.wizard.js .step { display: none; }
+.wizard.js[data-step="1"] .step[data-step-no="1"], .wizard.js[data-step="2"] .step[data-step-no="2"],
+.wizard.js[data-step="3"] .step[data-step-no="3"] { display: block; animation: rise 300ms ease both; }
+.wizard:not(.js) .step [data-next], .wizard:not(.js) .step [data-prev] { display: none; }
+.where { font-size: 12px; color: var(--t3); margin: -2px 0 10px; }
+.where code { font-family: inherit; color: var(--t2); }
+.summary { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 4px 0 10px; font-size: 12px; }
+.summary p { margin: 3px 0; }
+/* drop zones */
+.drop { position: relative; display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center;
+  text-align: center; padding: 18px 14px; border: 1.5px dashed var(--line-hi); border-radius: 14px; cursor: pointer;
+  color: var(--t2); transition: background 200ms, border-color 200ms; }
+.drop:hover, .drop.over { background: var(--card-hover); border-color: var(--accent); }
+.drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.drop small { color: var(--t3); }
+.drop.small { padding: 10px; font-size: 12px; flex-direction: row; }
+.drop-list { list-style: none; padding: 0; margin: 4px 0 0; font-size: 12px; color: var(--t1); }
+.drop-list:empty { display: none; }
+form.upload { display: grid; gap: 6px; margin: 8px 0 6px; }
+.up-to { display: flex; align-items: center; gap: 8px; color: var(--t3); }
+.up-to select { flex: 1; }
+.empty-hint { color: var(--t2); padding: 8px 2px; line-height: 1.6; }
+@media (max-width: 640px) { .wiz-steps li { font-size: 0; justify-content: center; } .wiz-steps li b { font-size: 11px; } }
+
+/* keyboard */
+kbd { display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--line-hi);
+  font-family: inherit; font-size: 11px; font-weight: 500; line-height: 1.4; text-align: center; color: var(--t1); background: var(--well); }
+.dlg.keys { width: min(420px, 92vw); }
+.keys dl { display: grid; gap: 8px; margin: 10px 0 14px; }
+.keys dl div { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+.keys dd { margin: 0; color: var(--t2); }
+.keys-link { margin-top: 6px; font-size: 12px; color: var(--t3); }
+.item.kb, .cluster.kb { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nowrap { white-space: nowrap; }
+.sub-label { font-size: 12px; font-weight: 500; color: var(--t2); margin: 14px 0 6px; }
+.kvtable.runs td { padding-top: 5px; padding-bottom: 5px; }
+.welcome { max-width: 720px; padding: 26px 28px; }
+.welcome h2 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+.welcome-steps { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.welcome-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.welcome-steps b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--card-sel); border: 1px solid var(--line-hi); font-weight: 500; }
+.welcome-steps span { display: flex; flex-direction: column; gap: 2px; }
+.welcome-steps small { color: var(--t2); }
+
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
 .views { flex: 1; min-height: 0; }
 .view { display: none; height: 100%; } .view.on { display: block; }
 .view .shell { height: 100%; }
+.view { position: relative; transform: translateZ(0); } /* fixed overlays stay below the banner */
 .view .convo { height: 100%; }
 @media (max-width: 640px) { .demo-banner { font-size: 11px; padding: 5px 12px; } }
 .toast.info { background: #fff; color: #17181c; border-color: #d9d9d4; box-shadow: 0 8px 28px rgba(20,20,30,.15); }
@@ -556,6 +613,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -570,6 +628,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
   
 
+  
   <div class="bento">
     
     
@@ -771,6 +830,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div>
     </section>
   </div>
+  
 </main>
 
 </div></div><div class="view " id="v-intake"><div class="shell">
@@ -823,6 +883,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -830,46 +891,71 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </svg></button>
   
 <main class="page narrow">
-  <header class="hero"><h1>接新稿</h1><p>填好后自动建好委托文件夹（含 01–04 编号子文件夹）和续作单，然后直接进入对话</p></header>
-  <form class="card form" method="post" action="/intake">
+  <header class="hero"><h1>接新稿</h1><p>三步填完，自动建好委托文件夹和续作单，然后直接进入对话</p></header>
+  <form class="card form wizard" method="post" action="/intake" enctype="multipart/form-data" data-step="1" novalidate>
+    <ol class="wiz-steps" aria-label="步骤">
+      <li data-go="1"><b>1</b>委托和资料</li>
+      <li data-go="2"><b>2</b>保密级别</li>
+      <li data-go="3"><b>3</b>第一个交付物</li>
+    </ol>
     
-    <h2>委托</h2>
-    <div class="grid">
-      <label><span>客户名称 <em>必填</em></span>
-        <input type="text" name="client" value="" required maxlength="60" placeholder="例如：某某医学传播公司">
-      </label>
-      <label><span>项目名称 <em>必填</em></span>
-        <input type="text" name="title" value="" required maxlength="60" placeholder="例如：会议_产品名_春季访谈">
-      </label>
-      <label>最终受众
-        <input type="text" name="audience" value="" list="audiences" placeholder="不清楚就留空，之后再补">
-      </label>
-      <label>检索词
-        <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 王教授">
-      </label>
-    </div>
-    <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
 
-    <fieldset class="classes">
-      <legend>资料保密级别 <em>必填</em></legend>
-      
-      <label class="radio"><input type="radio" name="data_class" value="L0"  required>
-        <span><strong>L0</strong>　公开资料（已公开发表、可随意引用）</span></label>
-      
-      <label class="radio"><input type="radio" name="data_class" value="L1"  required>
-        <span><strong>L1</strong>　内部一般（不涉及客户机密）</span></label>
-      
-      <label class="radio"><input type="radio" name="data_class" value="L2" checked required>
-        <span><strong>L2</strong>　客户保密（大多数委托属于这一级）</span></label>
-      
-      <label class="radio"><input type="radio" name="data_class" value="L3"  required>
-        <span><strong>L3</strong>　受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</span></label>
-      
-    </fieldset>
+    <section class="step" data-step-no="1">
+      <h2>委托</h2>
+      <div class="grid">
+        <label><span>客户名称 <em>必填</em></span>
+          <input type="text" name="client" value="" required maxlength="60" list="clients" placeholder="例如：某某医学传播公司" autocomplete="off">
+          <small>老客户可以直接从下拉里选</small>
+        </label>
+        <label><span>项目名称 <em>必填</em></span>
+          <input type="text" name="title" value="" required maxlength="60" placeholder="例如：会议_产品名_春季访谈">
+        </label>
+        <label>最终受众
+          <input type="text" name="audience" value="" list="audiences" placeholder="不清楚就留空，之后再补">
+        </label>
+        <label>检索词
+          <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 王教授">
+        </label>
+      </div>
+      <p class="where" data-where>将建在　<code>01-医学作业 / <span data-w="client">客户</span> / <span data-w="title">项目</span></code></p>
+      <datalist id="clients"><option>示例医学传播</option><option>示例学会</option><option>示例药企医学部</option></datalist>
+      <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
 
-    <h2>第一个交付物</h2>
-    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-    <div class="grid">
+      <h2>来稿资料 <small class="muted">可选</small></h2>
+      <label class="drop">
+        <input type="file" name="files" multiple>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.8 5.2 6.2 9.8a1.3 1.3 0 0 0 1.8 1.8l5-5a2.6 2.6 0 0 0-3.7-3.7l-5 5a3.9 3.9 0 0 0 5.5 5.5l4.2-4.2"/>
+</svg> 把客户发来的文件拖到这里，或点击选择</span>
+        <small>会放进“01_原始资料”，原文件不动；也可以之后再放</small>
+        <ul class="drop-list" data-drop-list></ul>
+      </label>
+      <div class="actions"><button type="button" class="btn primary" data-next>下一步</button> <a class="btn ghost" href="#home">取消</a></div>
+    </section>
+
+    <section class="step" data-step-no="2">
+      <fieldset class="classes">
+        <legend>资料保密级别 <em>必填</em></legend>
+        
+        <label class="radio"><input type="radio" name="data_class" value="L0"  required>
+          <span><strong>L0</strong>　公开资料（已公开发表、可随意引用）</span></label>
+        
+        <label class="radio"><input type="radio" name="data_class" value="L1"  required>
+          <span><strong>L1</strong>　内部一般（不涉及客户机密）</span></label>
+        
+        <label class="radio"><input type="radio" name="data_class" value="L2" checked required>
+          <span><strong>L2</strong>　客户保密（大多数委托属于这一级）</span></label>
+        
+        <label class="radio"><input type="radio" name="data_class" value="L3"  required>
+          <span><strong>L3</strong>　受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</span></label>
+        
+      </fieldset>
+      <p class="muted small">级别决定哪些资料可以交给 Codex 审阅。拿不准时选“客户保密”，之后可以在续作单里改。</p>
+      <div class="actions"><button type="button" class="btn ghost" data-prev>上一步</button> <button type="button" class="btn primary" data-next>下一步</button></div>
+    </section>
+
+    <section class="step" data-step-no="3">
+      <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+      <div class="grid">
   <label><span>交付物类型 <em>必填</em></span>
     <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
   </label>
@@ -889,7 +975,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div>
 <datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
 <datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-    <div class="actions"><button class="btn primary">建好委托</button> <a class="btn ghost" href="#home">取消</a></div>
+      <div class="summary" data-summary hidden></div>
+      <div class="actions"><button type="button" class="btn ghost" data-prev>上一步</button> <button class="btn primary">建好委托</button></div>
+    </section>
   </form>
 </main>
 
@@ -943,6 +1031,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -983,14 +1072,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
     
     <p class="muted small">每次交给 Codex 前，材料会转成文字、换成匿名文件名，复制到一个临时文件夹；Codex 看不到你的 MedEditor 文件夹。每次运行都会留下记录。</p>
+    <h3 class="sub-label">最近运行</h3>
+    
+    <table class="kvtable runs">
+      <thead><tr><th>时间</th><th>做什么</th><th>结果</th><th>用时</th></tr></thead>
+      <tbody><tr title="20261214T101544-draft.json"><td class="nowrap">12-14 10:15</td><td>修改</td>
+        <td class="ok">完成</td><td class="nowrap">61.0 秒</td></tr><tr title="20261214T093012-review.json"><td class="nowrap">12-14 09:30</td><td>审阅</td>
+        <td class="ok">完成</td><td class="nowrap">48.2 秒</td></tr><tr title="20261213T162210-review.json"><td class="nowrap">12-13 16:22</td><td>审阅</td>
+        <td class="due-soon">被拦截：资料级别高于设置</td><td class="nowrap">—</td></tr><tr title="20261213T150301-review.json"><td class="nowrap">12-13 15:03</td><td>审阅</td>
+        <td class="due-late">没有成功</td><td class="nowrap">12.4 秒</td></tr></tbody>
+    </table>
+    
   </section>
 
   <section class="card">
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><path d="M2.2 13c.4-2.2 2-3.3 3.8-3.3s3.4 1.1 3.8 3.3"/><circle cx="11.4" cy="6.4" r="1.8"/><path d="M11 9.8c1.4 0 2.6.9 2.9 2.7"/>
 </svg>工具登记</h2>
     <table class="kvtable">
-      <thead><tr><th>工具</th><th>方式</th><th>用途</th></tr></thead>
-      <tbody><tr><td><strong>Codex</strong></td><td>自动</td><td>首审、按指令返修（在本机运行，材料先复制到临时目录）</td></tr><tr><td><strong>Antigravity</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr><tr><td><strong>Claude</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr></tbody>
+      <thead><tr><th>工具</th><th>方式</th><th>用途</th><th>用过</th></tr></thead>
+      <tbody><tr><td><strong>Codex</strong></td><td>自动</td><td>首审、按指令返修（在本机运行，材料先复制到临时目录）</td>
+        <td class="nowrap">4 次<small class="t3"> · 最近 12-14</small></td></tr><tr><td><strong>Antigravity</strong></td><td>半手动</td><td>盲审：复制任务包贴进 Antigravity，把它给出的表格粘回来</td>
+        <td class="nowrap">1 次<small class="t3"> · 最近 12-14</small></td></tr><tr><td><strong>Claude</strong></td><td>半手动</td><td>盲审：复制任务包贴进 Claude，把它给出的表格粘回来</td>
+        <td class="nowrap">1 次<small class="t3"> · 最近 12-14</small></td></tr></tbody>
     </table>
   </section>
 
@@ -998,8 +1101,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
 </svg>存放位置</h2>
     <dl class="kv">
-      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpfzua8jzi/ws</dd></div>
-      <div><dt>对话记录与运行记录</dt><dd class="path">/tmp/tmpfzua8jzi/data</dd></div>
+      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpufnlg37d/ws</dd></div>
+      <div><dt>对话记录</dt><dd class="path">/tmp/tmpufnlg37d/data</dd></div>
+      <div><dt>运行记录</dt><dd class="path">/tmp/tmpufnlg37d/runs</dd></div>
     </dl>
     <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态。</p>
   </section>
@@ -1055,6 +1159,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -1091,16 +1196,16 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-8c9e9797da62"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-c805db57248c"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-d695e9435020">
+<div class="msg user" id="m-6dff8f74450a">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
 </div>
 
 
-<div class="msg bot" id="m-5bcb4795cff1" >
+<div class="msg bot" id="m-4fee0bb1fa0c" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -1173,18 +1278,18 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-5bcb4795cff1" class="inline-err"></div>
+    <div id="err-4fee0bb1fa0c" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-71292668d16c">
+<div class="msg user" id="m-a58bf56aca25">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
 </div>
 
 
-<div class="msg bot" id="m-57fd64ac5c02" >
+<div class="msg bot" id="m-4342ff8cd4e7" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -1250,12 +1355,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-57fd64ac5c02" class="inline-err"></div>
+    <div id="err-4342ff8cd4e7" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-7ac010804e78">
+<div class="msg bot" id="m-c1427e7b71f1">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
@@ -1266,20 +1371,22 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </div>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-7ac010804e78" class="small"></span>
+    <span id="open-c1427e7b71f1" class="small"></span>
     
     
     
     <details class="sendbox"><summary class="btn small">登记为已发…</summary>
       <form class="stack mini row">
-        <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-        <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+        <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
         <button class="btn primary small">确认登记</button>
       </form>
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-7ac010804e78" class="inline-err"></div>
+    <div id="err-c1427e7b71f1" class="inline-err"></div>
   </div>
 </div>
 
@@ -1383,10 +1490,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D01">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1396,8 +1516,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/客户反馈_r01.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1406,7 +1528,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -1414,8 +1536,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/王教授访谈_推文_r01.docx">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1424,7 +1548,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:19</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1434,8 +1558,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="03_参考文献/ZX-101_会议摘要.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1444,7 +1570,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:19</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1454,8 +1580,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1474,6 +1602,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-01-D01" class="dlg" >
   <form method="post" action="/c/c20261214-01/add">
@@ -1553,6 +1684,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -1697,10 +1829,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D02">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1710,8 +1855,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/客户反馈_r01.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1720,7 +1867,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1730,8 +1877,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/王教授访谈_推文_r01.docx">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1740,7 +1889,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:19</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1750,8 +1899,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="03_参考文献/ZX-101_会议摘要.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1760,7 +1911,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:19</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -1770,8 +1921,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -1790,6 +1943,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-01-D02" class="dlg" >
   <form method="post" action="/c/c20261214-01/add">
@@ -1869,6 +2025,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -1923,7 +2080,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <summary class="btn ghost small">＋ 附加文件</summary>
         <div class="att-menu">
           
-          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          <p class="muted">委托文件夹里还没有能读的文件（Word、PDF、文本）。下一步：在右栏“文件”把稿子拖进来。</p>
           
         </div>
       </details>
@@ -2003,9 +2160,22 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D01">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
-      <li class="muted small">文件夹里还没有文件。</li>
+      <li class="empty-hint small">文件夹里还没有文件。把客户发来的稿子拖到上面的虚线框，再点“设为底稿”，就可以开始审阅了。</li>
       
     </ul>
   </section>
@@ -2018,6 +2188,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-04-D01" class="dlg" >
   <form method="post" action="/c/c20261214-04/add">
@@ -2097,6 +2270,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -2129,10 +2303,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-73c0f042aa33"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-4b9e444069fb"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-1718bc4a2bc5">
+<div class="msg user" id="m-eb09eb105cfa">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
 </div>
@@ -2140,7 +2314,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-677e460f4cbb" >
+<div class="msg bot wide" id="m-048b885c129e" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -2159,9 +2333,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-677e460f4cbb" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-677e460f4cbb" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-677e460f4cbb" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-048b885c129e" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-048b885c129e" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-048b885c129e" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -2461,7 +2635,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让 Codex 出修改清单</button>
     </div>
     
-    <div id="err-677e460f4cbb" class="inline-err"></div>
+    <div id="err-048b885c129e" class="inline-err"></div>
   </div>
 </div>
 
@@ -2559,10 +2733,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D01">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -2570,8 +2757,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/免疫治疗综述_r01.docx">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -2590,6 +2779,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-03-D01" class="dlg" >
   <form method="post" action="/c/c20261214-03/add">
@@ -2669,6 +2861,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -2705,10 +2898,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
     
 
-<div class="msg note" id="m-af4caf1d33c3"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-d4f7d5596c28"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-607447c3c638">
+<div class="msg user" id="m-26526075dedd">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
 </div>
@@ -2716,7 +2909,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-973b29bcbd0e" >
+<div class="msg bot wide" id="m-e4c3d1b35509" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -2735,12 +2928,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 09:19 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 09:28 交回</p>
         
         
         
         
-        <div id="err-973b29bcbd0e-codex" class="inline-err"></div>
+        <div id="err-e4c3d1b35509-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -2761,11 +2954,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-973b29bcbd0e-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-e4c3d1b35509-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-973b29bcbd0e-antigravity" class="small"></span>
+          <span id="pkgmsg-e4c3d1b35509-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-973b29bcbd0e-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-e4c3d1b35509-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -2811,7 +3004,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-973b29bcbd0e-antigravity" class="inline-err"></div>
+        <div id="err-e4c3d1b35509-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -2832,11 +3025,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-973b29bcbd0e-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-e4c3d1b35509-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-973b29bcbd0e-claude" class="small"></span>
+          <span id="pkgmsg-e4c3d1b35509-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-973b29bcbd0e-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-e4c3d1b35509-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -2882,7 +3075,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-973b29bcbd0e-claude" class="inline-err"></div>
+        <div id="err-e4c3d1b35509-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -2893,7 +3086,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-973b29bcbd0e" class="inline-err"></div>
+    <div id="err-e4c3d1b35509" class="inline-err"></div>
   </div>
 </div>
 
@@ -2989,10 +3182,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D01">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -3000,8 +3206,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/降糖药患者手册_r01.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -3020,6 +3228,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-02-D01" class="dlg" >
   <form method="post" action="/c/c20261214-02/add">
@@ -3099,6 +3310,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <nav class="side-foot">
       <a href="#settings" ><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
+      <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
   </aside>
   <div class="scrim" data-side="close"></div>
@@ -3237,10 +3449,23 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
     </div>
     <span id="open-msg" class="small"></span>
+    <form class="upload">
+      <input type="hidden" name="d" value="D02">
+      <label class="drop small">
+        <input type="file" name="files" multiple data-autosubmit>
+        <span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="m5 5.6 3-3 3 3"/><path d="M2.8 10v3.2h10.4V10"/>
+</svg> 拖文件到这里，或点击选择</span>
+      </label>
+      <label class="up-to small">放进
+        <select name="sub">
+          <option selected>01_原始资料</option><option >02_产品资料</option><option >03_参考文献</option><option >04_作业交付</option>
+        </select>
+      </label>
+    </form>
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:19</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:28</small></span>
         
         <span class="factions">
           
@@ -3250,8 +3475,10 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <details class="inline"><summary class="link">登记已发</summary>
             <form class="stack mini">
               <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/降糖药患者手册_r01.md">
-              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
-              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <input name="to" placeholder="发给谁" required list="recipients" autocomplete="off">
+<input name="via" placeholder="怎么发的" required list="vias" autocomplete="off">
+<input name="evidence" placeholder="凭据，如：邮件 12-14 10:05 主题“二稿”" required>
+<label class="chk small"><input type="checkbox" name="wait" value="1" checked><span>发出后改为“等待”对方反馈</span></label>
               <button class="btn small">登记</button>
             </form>
           </details>
@@ -3270,6 +3497,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </dl>
   </section>
 </aside>
+
+<datalist id="recipients"><option>客户</option><option>专家</option></datalist>
+<datalist id="vias"><option>邮件</option><option>微信</option><option>企业微信</option><option>网盘链接</option><option>当面</option></datalist>
 
 <dialog id="add-dlg-c-c20261214-02-D02" class="dlg" >
   <form method="post" action="/c/c20261214-02/add">
@@ -3302,6 +3532,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div>
 </div>
 <div id="toast" class="toast-slot" aria-live="polite"></div>
+<dialog id="keys-dlg" class="dlg keys">
+  <h2>键盘快捷键</h2>
+  <dl>
+    <div><dt><kbd>/</kbd></dt><dd>写指令（总览页是搜索）</dd></div>
+    <div><dt><kbd>↵</kbd></dt><dd>发送；<kbd>Shift</kbd>+<kbd>↵</kbd> 换行</dd></div>
+    <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>在意见之间上下移动</dd></div>
+    <div><dt><kbd>A</kbd></dt><dd>采纳当前意见</dd></div>
+    <div><dt><kbd>X</kbd></dt><dd>否决当前意见</dd></div>
+    <div><dt><kbd>U</kbd></dt><dd>撤销裁决</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>关闭侧栏、浮层和对话框</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>显示这张表</dd></div>
+  </dl>
+  <div class="actions"><button class="btn primary" type="button" data-close>知道了</button></div>
+</dialog>
 <script>// Small progressive enhancements. Every action still works as a plain form or link.
 {
   const $ = (s, r = document) => r.querySelector(s);
@@ -3422,6 +3666,111 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     document.querySelectorAll('details[open].att-pick').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
 }
+{
+  // intake wizard: one form, shown a step at a time. Without JS every step is visible.
+  const wiz = document.querySelector('form.wizard');
+  if (wiz) {
+    wiz.classList.add('js');
+    const go = (n) => {
+      wiz.dataset.step = n;
+      wiz.querySelectorAll('.wiz-steps li').forEach(li => {
+        li.classList.toggle('on', +li.dataset.go === n); li.classList.toggle('done', +li.dataset.go < n);
+      });
+      const first = wiz.querySelector(`.step[data-step-no="${n}"] input:not([type=hidden]):not([type=file])`);
+      if (first && !first.value) first.focus();
+      if (n === 3) summary();
+    };
+    const valid = (n) => {
+      for (const el of wiz.querySelectorAll(`.step[data-step-no="${n}"] [required]`)) {
+        if (!el.checkValidity()) { el.reportValidity(); return false; }
+      }
+      return true;
+    };
+    const summary = () => {
+      const f = new FormData(wiz), box = wiz.querySelector('[data-summary]');
+      const cls = wiz.querySelector('input[name=data_class]:checked');
+      const files = wiz.querySelector('input[type=file]').files.length;
+      box.textContent = '';
+      [['委托', `${f.get('client') || '—'} / ${f.get('title') || '—'}`],
+       ['保密级别', cls ? cls.closest('label').textContent.trim().replace(/\s+/g, ' ') : '未选'],
+       ['来稿资料', files ? `${files} 个文件` : '暂不放']].forEach(([k, v]) => {
+        const p = document.createElement('p'); const b = document.createElement('span');
+        b.className = 't3'; b.textContent = k + '　'; p.append(b, v); box.append(p);
+      });
+      box.hidden = false;
+    };
+    wiz.addEventListener('click', e => {
+      const cur = +wiz.dataset.step;
+      if (e.target.closest('[data-next]') && valid(cur)) go(cur + 1);
+      if (e.target.closest('[data-prev]')) go(cur - 1);
+      const li = e.target.closest('.wiz-steps li');
+      if (li) { const n = +li.dataset.go; if (n < cur || [...Array(n - cur).keys()].every(i => valid(cur + i))) go(n); }
+    });
+    wiz.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.matches('input:not([type=submit])') && +wiz.dataset.step < 3) {
+        e.preventDefault(); if (valid(+wiz.dataset.step)) go(+wiz.dataset.step + 1);
+      }
+    });
+    wiz.addEventListener('submit', e => {
+      for (let n = 1; n <= 3; n++) if (!valid(n)) { e.preventDefault(); go(n); valid(n); return; }
+    });
+    const where = () => wiz.querySelectorAll('[data-w]').forEach(s => {
+      const v = wiz.elements[s.dataset.w].value.trim(); s.textContent = v || (s.dataset.w === 'client' ? '客户' : '项目');
+    });
+    wiz.addEventListener('input', where); where();
+    go(+wiz.dataset.step || 1);
+  }
+  // drop zones: list chosen files, highlight while dragging, optional auto-submit
+  document.addEventListener('change', e => {
+    const inp = e.target.closest('.drop input[type=file]'); if (!inp) return;
+    const list = inp.closest('.drop').querySelector('[data-drop-list]');
+    if (list) {
+      list.textContent = '';
+      [...inp.files].forEach(f => { const li = document.createElement('li'); li.textContent = f.name; list.append(li); });
+    }
+    if (inp.matches('[data-autosubmit]') && inp.files.length) inp.form.requestSubmit();
+  });
+  ['dragenter', 'dragover'].forEach(t => document.addEventListener(t, e => {
+    const d = e.target.closest && e.target.closest('.drop'); if (d) d.classList.add('over');
+  }));
+  ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => {
+    const d = e.target.closest && e.target.closest('.drop'); if (d) d.classList.remove('over');
+  }));
+}
+{
+  // keyboard adjudication: J/K move between findings, A adopt, X reject, U undo, ? shows the shortcuts
+  let pos = -1;
+  const items = () => [...document.querySelectorAll('#thread .item, #thread .cluster')].filter(el => !el.hidden && el.offsetParent);
+  const show = (i) => {
+    const all = items(); if (!all.length) return;
+    pos = Math.max(0, Math.min(i, all.length - 1));
+    all.forEach(el => el.classList.remove('kb'));
+    all[pos].classList.add('kb');
+    all[pos].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const press = (label) => {
+    const el = items()[pos]; if (!el) return;
+    const b = [...el.querySelectorAll('button')].find(x => x.textContent.trim() === label);
+    if (b) b.click();
+  };
+  document.addEventListener('htmx:afterSwap', () => {
+    if (pos < 0) return;
+    const all = items();
+    const next = all.findIndex((el, i) => i >= pos && el.matches('.v-open'));
+    show(next >= 0 ? next : pos);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    if (k === '?' || (k === '/' && e.shiftKey)) { const d = document.getElementById('keys-dlg'); if (d) { e.preventDefault(); d.showModal(); } return; }
+    if (!document.querySelector('#thread')) return;
+    if (k === 'j') { e.preventDefault(); show(pos + 1); }
+    else if (k === 'k') { e.preventDefault(); show(pos - 1); }
+    else if (pos >= 0 && k === 'a') { e.preventDefault(); press('采纳'); }
+    else if (pos >= 0 && k === 'x') { e.preventDefault(); press('否决'); }
+    else if (pos >= 0 && k === 'u') { e.preventDefault(); press('撤销'); }
+  });
+}
 </script>
 <script>
 {
@@ -3517,6 +3866,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   // every other action
   document.addEventListener('submit', e => {
     if (e.defaultPrevented) return;
+    if (e.target.matches('form.upload')) { e.preventDefault(); toast('正式版会把选中的文件放进所选文件夹，同名文件不会被覆盖。'); return; }
+    if (e.target.matches('form.wizard')) { e.preventDefault(); toast('正式版会建好委托文件夹和续作单，把资料放进去，然后直接进入对话。'); return; }
     e.preventDefault();
     toast('预览版不会保存。正式版会在这里保存，并更新续作单。');
   });
