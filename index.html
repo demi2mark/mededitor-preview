@@ -8,10 +8,11 @@
 <script>try{var t=localStorage.getItem('medkit-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>/* MedEditor · night-sky glass theme. Five themes share one set of variables. */
 :root, [data-theme="jingye"] {
+  --base: #111D30;
   --sky: linear-gradient(180deg, #0B1320 0%, #111D30 52%, #182740 100%);
   --glow: radial-gradient(1100px 560px at 50% -12%, rgba(120, 158, 210, .14), transparent 64%);
   --stars: .55;
-  --t1: rgba(255, 255, 255, .92); --t2: rgba(255, 255, 255, .64); --t3: rgba(255, 255, 255, .52);
+  --t1: rgba(255, 255, 255, .92); --t2: rgba(255, 255, 255, .64); --t3: rgba(255, 255, 255, .57);
   --card: rgba(255, 255, 255, .07); --card-hover: rgba(255, 255, 255, .105); --card-sel: rgba(255, 255, 255, .14);
   --line: rgba(255, 255, 255, .085); --line-hi: rgba(255, 255, 255, .24); --well: rgba(255, 255, 255, .06);
   --field: rgba(255, 255, 255, .07); --field-line: rgba(255, 255, 255, .12);
@@ -25,10 +26,11 @@
   color-scheme: dark;
 }
 [data-theme="qingchuan"] {
+  --base: #E1ECF8;
   --sky: linear-gradient(180deg, #CFE0F2 0%, #E1ECF8 52%, #EDF3FA 100%);
   --glow: radial-gradient(1100px 560px at 50% -12%, rgba(255, 255, 255, .55), transparent 64%);
   --stars: 0;
-  --t1: rgba(12, 24, 42, .92); --t2: rgba(12, 24, 42, .7); --t3: rgba(12, 24, 42, .6);
+  --t1: rgba(12, 24, 42, .92); --t2: rgba(12, 24, 42, .72); --t3: rgba(12, 24, 42, .64);
   --card: rgba(255, 255, 255, .55); --card-hover: rgba(255, 255, 255, .7); --card-sel: rgba(255, 255, 255, .88);
   --line: rgba(20, 44, 78, .1); --line-hi: rgba(20, 44, 78, .24); --well: rgba(20, 44, 78, .06);
   --field: rgba(255, 255, 255, .72); --field-line: rgba(20, 44, 78, .16);
@@ -42,20 +44,26 @@
   color-scheme: light;
 }
 [data-theme="liuxia"] {
+  --base: #34213F;
   --sky: linear-gradient(180deg, #1B1530 0%, #34213F 55%, #5A3046 100%);
   --glow: radial-gradient(1100px 560px at 50% 112%, rgba(240, 150, 120, .22), transparent 64%);
+  --t2: rgba(255, 255, 255, .72); --t3: rgba(255, 255, 255, .64); --warn: #EEC57A; --bad: #F4AAA0;
   --stars: .35; --accent: #E9B0C4; --accent-grad: linear-gradient(90deg, #C99BE0, #EDA6B8);
   --side-bg: rgba(30, 20, 44, .55); --pop-bg: rgba(40, 26, 54, .97);
 }
 [data-theme="yanyu"] {
+  --base: #25313A;
   --sky: linear-gradient(180deg, #1A2228 0%, #25313A 55%, #34434D 100%);
   --glow: radial-gradient(1100px 560px at 50% -12%, rgba(200, 215, 225, .12), transparent 64%);
-  --stars: 0; --accent: #A9C6D6; --accent-grad: linear-gradient(90deg, #8FB3C7, #A9D0CB);
+  --t2: rgba(255, 255, 255, .72); --t3: rgba(255, 255, 255, .64); --warn: #EFCB84; --bad: #F5ADA4; --good: #A6DCBB;
+  --stars: 0; --accent: #B3CEDC; --accent-grad: linear-gradient(90deg, #8FB3C7, #A9D0CB);
   --side-bg: rgba(26, 34, 40, .55); --pop-bg: rgba(32, 42, 50, .97);
 }
 [data-theme="songyan"] {
+  --base: #16231E;
   --sky: linear-gradient(180deg, #0E1613 0%, #16231E 55%, #1F3129 100%);
   --glow: radial-gradient(1100px 560px at 50% -12%, rgba(150, 200, 170, .12), transparent 64%);
+  --t3: rgba(255, 255, 255, .58); --bad: #EFA197;
   --stars: .3; --accent: #9DCFB0; --accent-grad: linear-gradient(90deg, #7DBE98, #A9D7A0);
   --side-bg: rgba(14, 22, 19, .55); --pop-bg: rgba(20, 32, 27, .97);
 }
@@ -63,7 +71,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
 body { margin: 0; font: 13px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  color: var(--t1); background: #0B1320; -webkit-font-smoothing: antialiased; }
+  color: var(--t1); background: var(--base); -webkit-font-smoothing: antialiased; }
 .sky { position: fixed; inset: 0; z-index: -1; background: var(--glow), var(--sky); transition: background 400ms ease; }
 .sky::after { content: ""; position: absolute; inset: 0; opacity: var(--stars); pointer-events: none; transition: opacity 400ms ease;
   background-image:
@@ -168,7 +176,7 @@ body.work .shell { grid-template-columns: 296px minmax(0, 1fr) 340px; }
 .side-list { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
 .side-list a { display: block; padding: 8px 10px; border-radius: 12px; color: var(--t1); margin-bottom: 2px; transition: background 150ms; }
 .side-list a.on { background: var(--card-sel); box-shadow: inset 0 0 0 1px var(--line); }
-.side-list a.idle { opacity: .55; }
+.side-list a.idle .s-title { color: var(--t2); }
 .s-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--t3); }
 .s-sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -209,12 +217,12 @@ pre { white-space: pre-wrap; font-size: 12px; background: var(--well); padding: 
 .fc-bar.due-soon { background: var(--warn-grad); } .fc-bar.due-late { background: var(--bad-grad); }
 .fc-today { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--t1); opacity: .8; }
 .fc-date { color: var(--t2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.fc li.undated { opacity: .6; }
+.fc li.undated .fc-name span { color: var(--t2); }
 
 .commission .c-title { font-size: 15px; font-weight: 500; margin: 0 0 10px; line-height: 1.4; }
 .c-dots { display: flex; align-items: center; gap: 5px; margin-bottom: 14px; font-size: 12px; }
 .c-dots .t3 { margin-left: 6px; }
-.commission.idle { opacity: .6; }
+.commission.idle { background: transparent; box-shadow: none; } .commission.idle .c-title { color: var(--t2); }
 .commission.add { display: grid; place-items: center; align-content: center; gap: 6px; color: var(--t2); border-style: dashed; min-height: 120px; }
 .commission.add .ic { width: 20px; height: 20px; }
 
@@ -321,7 +329,7 @@ dl.kv dt { color: var(--t3); } dl.kv dd { margin: 0; }
   counter-increment: it; transition: background 160ms, border-color 160ms; }
 .item::before { content: counter(it); position: absolute; left: -24px; top: 12px; font-size: 11px; color: var(--t3); width: 16px; text-align: right; }
 .item.v-采纳 { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
-.item.v-否决 > *:not(.verdict) { opacity: .45; }
+.item.v-否决 > *:not(.verdict) { color: var(--t3); filter: saturate(.4); } .item.v-否决 del, .item.v-否决 ins { filter: saturate(.3); }
 .it-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; color: var(--t3); }
 .sev { font-size: 11px; font-weight: 600; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); }
 .sev-确定错误 { color: var(--bad); } .sev-建议 { color: var(--accent); } .sev-待核 { color: var(--warn); }
@@ -330,7 +338,7 @@ blockquote { margin: 0 0 6px; padding: 3px 10px; border-left: 2px solid var(--li
 .sugg { color: var(--t2); }
 .basis { font-size: 11px; color: var(--t3); margin: 0; }
 .diff { font-size: 14px; line-height: 1.9; }
-.diff del { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); text-decoration-color: color-mix(in srgb, var(--bad) 70%, transparent); padding: 1px 4px; border-radius: 6px; }
+.diff del { color: var(--bad); background: color-mix(in srgb, var(--bad) 9%, transparent); text-decoration-color: color-mix(in srgb, var(--bad) 70%, transparent); padding: 1px 4px; border-radius: 6px; }
 .diff ins { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); text-decoration: none; padding: 1px 4px; border-radius: 6px; }
 .diff .arrow { color: var(--t3); margin: 0 8px; }
 .verdict { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -363,7 +371,7 @@ details.inline > summary { list-style: none; } details.inline > summary::-webkit
 .rev { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
 .rev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .rev-state { font-size: 12px; color: var(--t2); white-space: nowrap; }
-.rev-done .rev-state { color: var(--good); } .rev-waiting .rev-state { color: var(--warn); } .rev-skipped { opacity: .55; }
+.rev-done .rev-state { color: var(--good); } .rev-waiting .rev-state { color: var(--warn); } .rev-skipped { color: var(--t3); background: transparent; }
 .howto { margin: 4px 0 8px; padding-left: 18px; color: var(--t2); }
 .pkg-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
 textarea.pkg { font-size: 11px; height: 120px; margin-bottom: 8px; }
@@ -376,14 +384,14 @@ textarea.pkg { font-size: 11px; height: 120px; margin-bottom: 8px; }
 .clusters { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 12px; }
 .cluster { border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; background: var(--card); }
 .cluster.v-采纳 { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
-.cluster.v-否决 .cl-cols, .cluster.v-否决 blockquote { opacity: .45; }
+.cluster.v-否决 .cl-cols, .cluster.v-否决 blockquote { color: var(--t3); filter: saturate(.4); }
 .cl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
 .cl-where { font-weight: 600; }
 .consensus { font-size: 11px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--t2); }
 .consensus.all { color: var(--good); } .consensus.one { color: var(--warn); }
 .cl-cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; margin: 6px 0 8px; }
 .cl-col { background: var(--well); border-radius: 12px; padding: 8px 10px; }
-.cl-col.none { opacity: .55; }
+.cl-col.none { background: transparent; border: 1px dashed var(--line-hi); }
 .cl-name { display: block; font-size: 11px; color: var(--t3); margin-bottom: 4px; }
 .cl-issue { margin-bottom: 4px; }
 .flag { color: var(--warn); }
@@ -634,9 +642,38 @@ a.plink { color: var(--accent); }
 .results li a { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; color: var(--t1); }
 .results li a:hover, .results li a:focus-visible { background: var(--card-hover); text-decoration: none; }
 .results small { color: var(--t3); }
-.results mark, .r-main mark { background: color-mix(in srgb, var(--warn) 40%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.results mark, .r-main mark { background: color-mix(in srgb, var(--warn) 26%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 .empty-card { text-align: center; padding: 24px; }
 .msg:target { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 16px; }
+
+/* accessibility */
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 8px 14px; border-radius: 10px; background: var(--btn);
+  color: var(--btn-ink); font-weight: 600; transition: top 150ms; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.btn:focus-visible, .icon-btn:focus-visible, .starter:focus-visible { outline-offset: 3px; }
+.composer:focus-within { box-shadow: var(--shadow), 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+.side-list a:focus-visible, .side-nav a:focus-visible { outline-offset: -2px; }
+.item:focus, .cluster:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* loading skeleton */
+.skeleton .bot-body { display: grid; gap: 8px; padding-top: 6px; width: min(520px, 70%); }
+.skeleton i { display: block; height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--well) 0%, var(--card-sel) 50%, var(--well) 100%); background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite; }
+.skeleton i.short { width: 60%; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton i { animation: none; }
+  .skip { transition: none; }
+  html { scroll-behavior: auto !important; }
+  .wizard.js .step { animation: fade 200ms both !important; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.setup-body { overflow: auto; }
+.setup .hero .logo.big { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; font-size: 24px; margin-bottom: 10px; }
+.setup .card + .card, .setup .card + form, .setup form + .card { margin-top: 14px; }
+.setup h2 { font-size: 15px; font-weight: 500; margin: 0 0 6px; }
 
 body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .demo-banner { flex: none; background: rgba(4, 9, 18, .72); color: #f2f2f0; backdrop-filter: blur(20px); padding: 7px 20px; font-size: 13px; text-align: center; }
@@ -667,7 +704,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </form>
     
     <nav class="side-nav">
-      <a href="#home" class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
+      <a href="#home" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>
 </svg>总览
         <span class="nbadge late" title="2 项已过期或两天内到期">2</span></a>
     </nav>
@@ -677,28 +714,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -715,7 +752,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page">
+<main id="main" tabindex="-1" class="page">
   <header class="hero">
     <h1>总览</h1>
     <p>12 月 14 日<span class="sep">|</span>4 项进行中，1 项已过期</p>
@@ -967,28 +1004,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1005,7 +1042,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>接新稿</h1><p>三步填完，自动建好委托文件夹和续作单，然后直接进入对话</p></header>
   <form class="card form wizard" method="post" action="/intake" enctype="multipart/form-data" data-step="1" novalidate>
     <ol class="wiz-steps" aria-label="步骤">
@@ -1120,28 +1157,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1149,7 +1186,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     <nav class="side-foot">
-      <a href="#settings" class="on"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
+      <a href="#settings" class="on" aria-current="page"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/>
 </svg>设置</a>
       <button type="button" class="link keys-link" data-open="keys-dlg">快捷键 <kbd>?</kbd></button>
     </nav>
@@ -1158,7 +1195,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>设置</h1><p>工具、外观和存放位置</p></header>
 
   <section class="card">
@@ -1269,11 +1306,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <h2 class="card-label"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2h4l1.4 1.5H14v6.6H2z"/>
 </svg>存放位置</h2>
     <dl class="kv">
-      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmphbxvap3o/ws</dd></div>
-      <div><dt>对话记录</dt><dd class="path">/tmp/tmphbxvap3o/data</dd></div>
-      <div><dt>运行记录</dt><dd class="path">/tmp/tmphbxvap3o/runs</dd></div>
+      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpo_9ra736/ws</dd></div>
+      <div><dt>对话记录</dt><dd class="path">/tmp/tmpo_9ra736/data</dd></div>
+      <div><dt>运行记录</dt><dd class="path">/tmp/tmpo_9ra736/runs</dd></div>
     </dl>
     <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态。</p>
+    
   </section>
 </main>
 
@@ -1301,28 +1339,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1339,7 +1377,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>在所有委托的名称、文件、审阅意见和对话里找</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1374,28 +1412,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1412,7 +1450,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>“王教授”找到 5 条</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1468,14 +1506,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01 底稿设为“<mark>王教授</mark>访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 09:39</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-01-D01">
           <span class="r-main">D01_<mark>王教授</mark>访谈_推文_r02_标记版.docx</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 09:39</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
@@ -1508,28 +1546,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1546,7 +1584,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>“不良反应”找到 2 条</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1602,28 +1640,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1640,7 +1678,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>“ZX-101”找到 3 条</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1720,28 +1758,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1758,7 +1796,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>“患者”找到 7 条</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1833,14 +1871,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">D01 底稿设为“降糖药<mark>患者</mark>手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:39</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起盲审：<mark>患者</mark>能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:39</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
@@ -1873,28 +1911,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -1911,7 +1949,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page narrow">
+<main id="main" tabindex="-1" class="page narrow">
   <header class="hero"><h1>搜索</h1>
     <p>“盲审”找到 2 条</p></header>
   <form class="card search-box" action="/search" method="get" role="search">
@@ -1927,14 +1965,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261214-03-D01">
           <span class="r-main">发起<mark>盲审</mark>：重点看结论强度和数据表述</span>
-          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 09:39</small>
+          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261214-02-D01">
           <span class="r-main">发起<mark>盲审</mark>：患者能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:39</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-14 09:49</small>
         </a>
       </li>
       
@@ -1967,28 +2005,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -2005,7 +2043,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例医学传播</p>
@@ -2021,11 +2059,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-01-D01" class="on">
+    <a href="#c-c20261214-01-D01" class="on" aria-current="page">
       <span class="dot st-在办"></span>D01 媒体推文
     </a>
     
-    <a href="#c-c20261214-01-D02" class="">
+    <a href="#c-c20261214-01-D02" class="" >
       <span class="dot st-等待"></span>D02 会议纪要
     </a>
     
@@ -2033,21 +2071,21 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <input type="search" class="thread-search" placeholder="在这段对话里找" aria-label="在这段对话里找" data-thread-search>
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     
 
-<div class="msg note" id="m-02b0a5924b40"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-9dbfdbb657d2"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-07d2123bd2e0">
+<div class="msg user" id="m-6052bcc3d679">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
 </div>
 
 
-<div class="msg bot" id="m-215fe6189cf1" >
+<div class="msg bot" id="m-18ec799278a4" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -2120,18 +2158,18 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-215fe6189cf1" class="inline-err"></div>
+    <div id="err-18ec799278a4" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg user" id="m-bdf6dc59a80b">
+<div class="msg user" id="m-0b0e375c9426">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
 </div>
 
 
-<div class="msg bot" id="m-3c91d1704c20" >
+<div class="msg bot" id="m-4561cd3238bc" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -2197,12 +2235,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-3c91d1704c20" class="inline-err"></div>
+    <div id="err-4561cd3238bc" class="inline-err"></div>
   </div>
 </div>
 
 
-<div class="msg bot" id="m-d737344d8a92">
+<div class="msg bot" id="m-89e704194352">
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="filecard">
@@ -2214,7 +2252,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <a class="btn ghost small" href="#doc-10">对照底稿</a>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-d737344d8a92" class="small"></span>
+    <span id="open-89e704194352" class="small"></span>
     
     
     
@@ -2229,7 +2267,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-d737344d8a92" class="inline-err"></div>
+    <div id="err-89e704194352" class="inline-err"></div>
   </div>
 </div>
 
@@ -2406,7 +2444,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2429,7 +2467,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -2450,7 +2488,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:39</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2473,7 +2511,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:39</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2562,28 +2600,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -2600,7 +2638,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例医学传播</p>
@@ -2616,11 +2654,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-01-D01" class="">
+    <a href="#c-c20261214-01-D01" class="" >
       <span class="dot st-在办"></span>D01 媒体推文
     </a>
     
-    <a href="#c-c20261214-01-D02" class="on">
+    <a href="#c-c20261214-01-D02" class="on" aria-current="page">
       <span class="dot st-等待"></span>D02 会议纪要
     </a>
     
@@ -2628,7 +2666,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     <div class="hello">
@@ -2779,7 +2817,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2802,7 +2840,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2825,7 +2863,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:39</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2848,7 +2886,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:39</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -2937,28 +2975,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class="on idle">
+      <a href="#c-c20261214-04" class="on idle" aria-current="page">
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -2975,7 +3013,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例医学传播</p>
@@ -2991,7 +3029,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-04-D01" class="on">
+    <a href="#c-c20261214-04-D01" class="on" aria-current="page">
       <span class="dot st-结项"></span>D01 病例讨论稿
     </a>
     
@@ -2999,7 +3037,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     <div class="hello">
@@ -3212,28 +3250,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -3250,7 +3288,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例学会</p>
@@ -3266,7 +3304,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-03-D01" class="on">
+    <a href="#c-c20261214-03-D01" class="on" aria-current="page">
       <span class="dot st-在办"></span>D01 综述
     </a>
     
@@ -3274,15 +3312,15 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <input type="search" class="thread-search" placeholder="在这段对话里找" aria-label="在这段对话里找" data-thread-search>
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     
 
-<div class="msg note" id="m-f31bf15b6e03"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-6590af464aee"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-3e078642bb2a">
+<div class="msg user" id="m-ce7ae9752659">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
 </div>
@@ -3290,7 +3328,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-b7e74524effd" >
+<div class="msg bot wide" id="m-1e5ec2e1478b" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -3309,9 +3347,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-b7e74524effd" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-b7e74524effd" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-b7e74524effd" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-1e5ec2e1478b" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-1e5ec2e1478b" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-1e5ec2e1478b" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -3611,7 +3649,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让 Codex 出修改清单</button>
     </div>
     
-    <div id="err-b7e74524effd" class="inline-err"></div>
+    <div id="err-1e5ec2e1478b" class="inline-err"></div>
   </div>
 </div>
 
@@ -3743,7 +3781,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -3830,28 +3868,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -3868,7 +3906,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例药企医学部</p>
@@ -3884,11 +3922,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-02-D01" class="on">
+    <a href="#c-c20261214-02-D01" class="on" aria-current="page">
       <span class="dot st-在办"></span>D01 患者教育材料
     </a>
     
-    <a href="#c-c20261214-02-D02" class="">
+    <a href="#c-c20261214-02-D02" class="" >
       <span class="dot st-暂停"></span>D02 幻灯片
     </a>
     
@@ -3896,15 +3934,15 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <input type="search" class="thread-search" placeholder="在这段对话里找" aria-label="在这段对话里找" data-thread-search>
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     
 
-<div class="msg note" id="m-6b0a229ae2c9"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-8d289e342b82"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
-<div class="msg user" id="m-594baba384e0">
+<div class="msg user" id="m-592335453717">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
 </div>
@@ -3912,7 +3950,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-0184264501a6" >
+<div class="msg bot wide" id="m-721d52017046" >
   <div class="avatar" aria-hidden="true">M</div>
   <div class="bot-body">
     <div class="bot-head">
@@ -3931,12 +3969,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 09:39 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 09:49 交回</p>
         
         
         
         
-        <div id="err-0184264501a6-codex" class="inline-err"></div>
+        <div id="err-721d52017046-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -3957,11 +3995,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-0184264501a6-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-721d52017046-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-0184264501a6-antigravity" class="small"></span>
+          <span id="pkgmsg-721d52017046-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-0184264501a6-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-721d52017046-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -4007,7 +4045,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-0184264501a6-antigravity" class="inline-err"></div>
+        <div id="err-721d52017046-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -4028,11 +4066,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-0184264501a6-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-721d52017046-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-0184264501a6-claude" class="small"></span>
+          <span id="pkgmsg-721d52017046-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-0184264501a6-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-721d52017046-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -4078,7 +4116,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-0184264501a6-claude" class="inline-err"></div>
+        <div id="err-721d52017046-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -4089,7 +4127,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-0184264501a6" class="inline-err"></div>
+    <div id="err-721d52017046" class="inline-err"></div>
   </div>
 </div>
 
@@ -4219,7 +4257,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -4306,28 +4344,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -4344,7 +4382,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="convo">
+<main id="main" tabindex="-1" class="convo">
   <header class="convo-head">
     <div class="convo-title">
       <p class="eyebrow">示例药企医学部</p>
@@ -4360,11 +4398,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   </header>
   <nav class="dtabs" aria-label="交付物">
     
-    <a href="#c-c20261214-02-D01" class="">
+    <a href="#c-c20261214-02-D01" class="" >
       <span class="dot st-在办"></span>D01 患者教育材料
     </a>
     
-    <a href="#c-c20261214-02-D02" class="on">
+    <a href="#c-c20261214-02-D02" class="on" aria-current="page">
       <span class="dot st-暂停"></span>D02 幻灯片
     </a>
     
@@ -4372,7 +4410,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
   </nav>
 
-  <div class="thread" id="thread">
+  <div class="thread" id="thread" role="log" aria-label="对话">
     
     
     <div class="hello">
@@ -4517,7 +4555,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:39</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-14 09:49</small></span>
         
         <span class="factions">
           
@@ -4606,28 +4644,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -4644,7 +4682,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -4704,28 +4742,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -4742,7 +4780,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -4824,28 +4862,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -4862,7 +4900,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -4914,28 +4952,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -4952,7 +4990,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-02-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例药企医学部 · 患教_示例降糖药_患者手册</p>
@@ -5010,28 +5048,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5048,7 +5086,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5108,28 +5146,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5146,7 +5184,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5206,28 +5244,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5244,7 +5282,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5304,28 +5342,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5342,7 +5380,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5402,28 +5440,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5440,7 +5478,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5500,28 +5538,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5538,7 +5576,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5620,28 +5658,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5658,7 +5696,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5716,28 +5754,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5754,7 +5792,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5814,28 +5852,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5852,7 +5890,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -5904,28 +5942,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -5942,7 +5980,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6024,28 +6062,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6062,7 +6100,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6120,28 +6158,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6158,7 +6196,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6216,28 +6254,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6254,7 +6292,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6314,28 +6352,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6352,7 +6390,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6404,28 +6442,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class="on ">
+      <a href="#c-c20261214-01" class="on " aria-current="page">
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6442,7 +6480,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-01-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 学术会议_示例单抗_王教授访谈</p>
@@ -6502,28 +6540,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class="on idle">
+      <a href="#c-c20261214-04" class="on idle" aria-current="page">
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6540,7 +6578,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-04-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例医学传播 · 病例讨论_示例单抗_秋季</p>
@@ -6588,28 +6626,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6626,7 +6664,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -6686,28 +6724,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6724,7 +6762,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -6784,28 +6822,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6822,7 +6860,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -6882,28 +6920,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -6920,7 +6958,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -6980,28 +7018,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7018,7 +7056,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -7078,28 +7116,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class="on ">
+      <a href="#c-c20261214-03" class="on " aria-current="page">
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class=" ">
+      <a href="#c-c20261214-02" class=" " >
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7116,7 +7154,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-03-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例学会 · 年会_综述_免疫治疗进展</p>
@@ -7176,28 +7214,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7214,7 +7252,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-02-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例药企医学部 · 患教_示例降糖药_患者手册</p>
@@ -7272,28 +7310,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7310,7 +7348,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-02-D01">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例药企医学部 · 患教_示例降糖药_患者手册</p>
@@ -7368,28 +7406,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7406,7 +7444,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-02-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例药企医学部 · 患教_示例降糖药_患者手册</p>
@@ -7464,28 +7502,28 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <div class="side-list">
       
       
-      <a href="#c-c20261214-01" class=" ">
+      <a href="#c-c20261214-01" class=" " >
         <span class="s-title">学术会议_示例单抗_王教授访谈</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-03" class=" ">
+      <a href="#c-c20261214-03" class=" " >
         <span class="s-title">年会_综述_免疫治疗进展</span>
         <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-02" class="on ">
+      <a href="#c-c20261214-02" class="on " aria-current="page">
         <span class="s-title">患教_示例降糖药_患者手册</span>
         <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
       </a>
       
       
       
-      <a href="#c-c20261214-04" class=" idle">
+      <a href="#c-c20261214-04" class=" idle" >
         <span class="s-title">病例讨论_示例单抗_秋季</span>
         <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
       </a>
@@ -7502,7 +7540,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   <button class="icon-btn side-opener" type="button" data-side="open" aria-label="展开侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
   
-<main class="page doc-page">
+<main id="main" tabindex="-1" class="page doc-page">
   <header class="doc-head">
     <a class="btn ghost small" href="#c-c20261214-02-D02">← 回到对话</a>
     <div class="doc-title"><p class="eyebrow">示例药企医学部 · 患教_示例降糖药_患者手册</p>
@@ -7755,6 +7793,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     pos = Math.max(0, Math.min(i, all.length - 1));
     all.forEach(el => el.classList.remove('kb'));
     all[pos].classList.add('kb');
+    all[pos].tabIndex = -1; all[pos].focus({ preventScroll: true });
     all[pos].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const press = (label) => {
@@ -7834,6 +7873,20 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     if (!location.hash.startsWith('#m-')) return;
     const m = document.getElementById(location.hash.slice(1));
     if (m) setTimeout(() => m.scrollIntoView({ block: 'center' }), 50);
+  });
+}
+{
+  // while an instruction is being sent, show a placeholder reply so the page never looks stuck
+  document.addEventListener('htmx:beforeRequest', e => {
+    if (e.target.id !== 'composer') return;
+    const t = document.getElementById('thread'); if (!t) return;
+    const sk = document.createElement('div');
+    sk.className = 'msg bot skeleton'; sk.id = 'sending'; sk.setAttribute('aria-label', '正在发送');
+    sk.innerHTML = '<div class="avatar" aria-hidden="true">M</div><div class="bot-body"><i></i><i></i><i class="short"></i></div>';
+    t.append(sk); t.scrollTop = t.scrollHeight;
+  });
+  document.addEventListener('htmx:afterRequest', e => {
+    if (e.target.id === 'composer') { const s = document.getElementById('sending'); if (s) s.remove(); }
   });
 }
 </script>
