@@ -4,144 +4,413 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedEditor 工作空间预览</title>
-<meta name="claude:search" content="MedEditor 医学编辑工作空间的可点击预览，使用虚构示例数据。可以查看看板上各交付物的期限、状态和下一步，按状态筛选和搜索，打开委托详情，并试填接稿表单；预览不保存任何内容。界面为简洁的浅色办公应用风格。">
+<meta name="claude:search" content="MedEditor 医学编辑工作空间的可点击预览，全部使用虚构示例数据。左侧是委托列表，中间是在某个委托里用中文对话下指令（审稿、按反馈返修），结果逐条采纳或否决并生成标记版，右侧是交付物状态、底稿、文件和发件登记。另有总览看板、接稿表单和设置页。预览不保存任何内容。">
 <style>:root { color-scheme: light; }
 :root {
-  --ink: #1d2433; --muted: #5d6677; --line: #dde2ea; --bg: #f6f7f9; --card: #fff;
-  --accent: #1f5fbf; --good: #1f7a46; --warn: #9a6200; --bad: #b42318;
-  --late-bg: #fdecea; --soon-bg: #fff4dc;
+  --bg: #fbfbfa; --side: #f4f4f2; --card: #ffffff; --ink: #17181c; --ink2: #3d4049; --muted: #75787f;
+  --line: #e6e6e2; --line2: #d9d9d4; --accent: #3451d1; --accent-ink: #ffffff; --accent-soft: #eef1fd;
+  --good: #1d7a4c; --good-soft: #e9f5ee; --warn: #9a5b00; --warn-soft: #fdf4e3; --bad: #b3261e; --bad-soft: #fcecea;
+  --r: 12px; --shadow: 0 1px 2px rgba(20, 20, 30, .04), 0 4px 16px rgba(20, 20, 30, .04);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  color: var(--ink); background: var(--bg); }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; font: 15px/1.6 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.top { display: flex; align-items: center; gap: 32px; padding: 12px 32px; background: var(--card);
-  border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; font-size: 18px; color: var(--ink); }
-.top nav { display: flex; gap: 8px; }
-.top nav a { padding: 6px 14px; border-radius: 8px; color: var(--muted); }
-.top nav a.on { background: #e8effb; color: var(--accent); font-weight: 600; }
-main { max-width: 1180px; margin: 0 auto; padding: 24px 32px 64px; }
-h1 { font-size: 26px; margin: 0 0 8px; }
-h2 { font-size: 19px; margin: 28px 0 12px; }
-h3 { font-size: 17px; margin: 0; }
-.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-.lead, .meta, small { color: var(--muted); }
-.crumb { margin: 0 0 8px; }
-.btn { display: inline-block; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line);
-  background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
-.btn:hover { border-color: #b9c2d0; text-decoration: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-.btn.small { padding: 2px 10px; font-size: 14px; margin-left: 8px; }
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 8px 0 16px; }
-.tabs { display: flex; background: #e9ecf1; border-radius: 10px; padding: 3px; }
-.tab input { position: absolute; opacity: 0; }
-.tab span { display: block; padding: 5px 16px; border-radius: 8px; cursor: pointer; color: var(--muted); }
-.tab input:checked + span { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.tab input:focus-visible + span { outline: 2px solid var(--accent); }
-.search { flex: 1; min-width: 240px; }
-input[type=text], input[type=search], input[type=date], select {
-  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
-input:focus, select:focus { outline: 2px solid #9dbbec; border-color: var(--accent); }
-table.board { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
-  border-radius: 10px; overflow: hidden; }
-.board th, .board td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.board th { background: #f0f2f6; font-weight: 600; font-size: 14px; color: var(--muted); white-space: nowrap; }
-.board tr:last-child td { border-bottom: 0; }
-.board td.due { white-space: nowrap; }
-.board td.due small { display: block; }
-.board tr.st-暂停, .board tr.st-结项 { color: var(--muted); }
-.due-late { color: var(--bad); font-weight: 600; }
-.due-soon { color: var(--warn); font-weight: 600; }
-.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
-.pill.st-在办 { background: #e6f0ff; color: var(--accent); }
-.pill.st-等待 { background: var(--soon-bg); color: var(--warn); }
-.pill.st-暂停 { background: #eceef2; color: var(--muted); }
-.pill.st-结项 { background: #e5f4ea; color: var(--good); }
-.empty { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 32px; text-align: center; color: var(--muted); }
-.notice { border-radius: 10px; padding: 12px 18px; margin: 0 0 16px; border: 1px solid; }
-.notice h2 { margin: 4px 0 8px; font-size: 17px; }
-.notice p { margin: 4px 0; }
-.notice.bad { background: var(--late-bg); border-color: #f3c3bd; }
-.notice.warn { background: var(--soon-bg); border-color: #f0d9a6; }
-.notice.good { background: #e8f5ec; border-color: #bfe2cb; }
-.notice-item { padding: 6px 0; border-top: 1px solid rgba(0,0,0,.06); }
-details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
-pre { white-space: pre-wrap; font-size: 13px; background: rgba(255,255,255,.6); padding: 8px; border-radius: 6px; }
-.card, .dcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
-.dcard.st-结项, .dcard.st-暂停 { opacity: .8; }
-.dhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.did { color: var(--muted); font-weight: 400; margin-right: 4px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 18px; margin: 12px 0; }
-.grid label, fieldset { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 15px; }
-.grid label.wide { grid-column: 1 / -1; }
-em { font-style: normal; font-weight: 400; color: var(--bad); font-size: 13px; }
-fieldset.classes { border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px 14px; margin: 18px 0; }
-label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400; padding: 4px 0; cursor: pointer; }
-.actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
-.err { color: var(--bad); font-weight: 600; }
-.ok { color: var(--good); }
-.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; background: var(--card);
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; margin: 0 0 16px; }
-.facts dt { font-size: 14px; color: var(--muted); }
-.facts dd { margin: 0; }
-.facts div:last-child { grid-column: 1 / -1; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0; font-weight: 650; letter-spacing: -.01em; }
+h2 { font-size: 17px; margin: 0 0 10px; font-weight: 650; }
+h3 { font-size: 15px; margin: 0; font-weight: 650; }
+p { margin: 0 0 8px; }
+small, .small { font-size: 13px; }
+.muted { color: var(--muted); }
+.eyebrow { color: var(--muted); font-size: 13px; margin: 0 0 2px; }
+.ok { color: var(--good); } .err { color: var(--bad); font-weight: 600; }
+.due-late { color: var(--bad); font-weight: 600; } .due-soon { color: var(--warn); font-weight: 600; }
+.due-ok, .due-none { color: var(--muted); }
 
-.demo-banner { background: #1d2433; color: #fff; padding: 8px 32px; font-size: 14px; }
-.view { display: none; } .view.on { display: block; }
-.scroll { overflow-x: auto; }
-.demo-msg { color: #9a6200; font-weight: 600; }
-@media (max-width: 700px) { main { padding: 16px; } .top { padding: 10px 16px; gap: 16px; }
-  .demo-banner { padding: 8px 16px; } .board th:nth-child(3), .board td:nth-child(3) { display: none; } }
+/* shell */
+.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; }
+body.work .shell { grid-template-columns: 264px minmax(0, 1fr) 340px; }
+.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column;
+  padding: 16px 12px; gap: 10px; overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--ink); padding: 4px 8px 6px; }
+.brand:hover { text-decoration: none; }
+.logo { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center;
+  font-size: 14px; font-weight: 700; }
+.side-nav a, .side-foot a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--ink2); }
+.side-nav a:hover, .side-foot a:hover, .side-list a:hover { background: rgba(0,0,0,.04); text-decoration: none; }
+.side-nav a.on, .side-foot a.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+.side-head { font-size: 12px; color: var(--muted); padding: 6px 10px 0; }
+.side-search { padding: 6px 10px !important; font-size: 13px !important; background: #fff; }
+.side-list { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.side-list a { display: block; padding: 8px 10px; border-radius: 9px; color: var(--ink); margin-bottom: 2px; }
+.side-list a.on { background: #fff; box-shadow: var(--shadow); }
+.side-list a.idle { opacity: .6; }
+.s-title { display: block; font-weight: 550; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.s-sub span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-sub span:last-child { white-space: nowrap; }
+.side-empty { color: var(--muted); font-size: 13px; padding: 8px 10px; }
+.side-foot { border-top: 1px solid var(--line); padding-top: 8px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); vertical-align: middle; }
+.dot.warn { background: #e2a400; } .dot.st-在办 { background: var(--accent); } .dot.st-等待 { background: #e2a400; }
+.dot.st-暂停 { background: #b9b9b4; } .dot.st-结项 { background: var(--good); }
+
+/* buttons & inputs */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 9px;
+  border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: inherit; font-weight: 550;
+  cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #c4c4be; text-decoration: none; background: #fafaf8; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2b2d33; }
+.btn.primary:disabled { background: #c9c9c4; border-color: #c9c9c4; cursor: not-allowed; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 4px 12px; font-size: 13px; border-radius: 8px; }
+.btn.block { width: 100%; }
+.btn.ok-btn { border-color: #b7dcc7; color: var(--good); }
+.btn.ok-btn:hover { background: var(--good-soft); }
+button.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+button.link:hover { text-decoration: underline; }
+input[type=text], input[type=search], input[type=date], input:not([type]), select, textarea {
+  width: 100%; padding: 8px 11px; border: 1px solid var(--line2); border-radius: 9px; font: inherit; font-weight: 400;
+  background: #fff; color: var(--ink); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid #9db0f2; outline-offset: 1px; }
+.seg { display: inline-flex; background: #ececea; border-radius: 10px; padding: 3px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; }
+.seg span { display: block; padding: 5px 14px; border-radius: 8px; cursor: pointer; color: var(--muted); font-weight: 550; }
+.seg input:checked + span { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.seg input:focus-visible + span { outline: 2px solid #9db0f2; }
+.seg.small span { padding: 3px 10px; font-size: 13px; }
+.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pill.st-在办 { background: var(--accent-soft); color: var(--accent); }
+.pill.st-等待 { background: var(--warn-soft); color: var(--warn); }
+.pill.st-暂停 { background: #eeeeec; color: var(--muted); }
+.pill.st-结项 { background: var(--good-soft); color: var(--good); }
+.badge { font-size: 12.5px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; }
+.badge.cls-L3 { border-color: #f0b8b2; color: var(--bad); background: var(--bad-soft); }
+.badge.cls-L2 { border-color: #f1d9a8; color: var(--warn); background: var(--warn-soft); }
+
+/* pages */
+.page { overflow-y: auto; padding: 28px 40px 64px; }
+.page > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.page.narrow > * { max-width: 760px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.lead { color: var(--ink2); margin-bottom: 16px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--shadow); }
+.stat .num { display: block; font-size: 30px; font-weight: 650; line-height: 1.1; letter-spacing: -.02em; }
+.stat .lbl { color: var(--muted); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.filters .search { flex: 1; min-width: 220px; width: auto; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+table.board { width: 100%; border-collapse: collapse; }
+.board th, .board td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.board th { font-weight: 550; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.board tr:last-child td { border-bottom: 0; }
+.board td small { display: block; color: var(--muted); }
+.board td.due { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board td.due small.due-late, .board td.due small.due-soon { color: inherit; }
+.board td.due small.due-late { color: var(--bad); } .board td.due small.due-soon { color: var(--warn); }
+.board a.strong { font-weight: 600; color: var(--ink); }
+.board tr.st-暂停 td, .board tr.st-结项 td { color: var(--muted); }
+.empty { background: var(--card); border: 1px dashed var(--line2); border-radius: var(--r); padding: 36px; text-align: center; color: var(--muted); }
+.notice { border-radius: var(--r); padding: 12px 16px; margin-bottom: 16px; border: 1px solid; }
+.notice h2 { font-size: 15px; margin: 2px 0 6px; }
+.notice p { margin: 3px 0; }
+.notice.small { font-size: 13px; padding: 10px 12px; }
+.notice.bad { background: var(--bad-soft); border-color: #f2c6c1; }
+.notice.warn { background: var(--warn-soft); border-color: #f0dcae; }
+.notice-item { padding: 6px 0; border-top: 1px solid rgba(0,0,0,.06); }
+details summary { cursor: pointer; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.notice details summary { color: var(--muted); font-size: 13px; }
+pre { white-space: pre-wrap; font-size: 12.5px; background: rgba(255,255,255,.7); padding: 8px; border-radius: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-head h2 { margin: 0; }
+.form h2 { margin-top: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 16px; margin: 10px 0 14px; }
+.grid label, .stack label { display: flex; flex-direction: column; gap: 4px; font-weight: 550; font-size: 13.5px; color: var(--ink2); }
+.grid label.wide { grid-column: 1 / -1; }
+.grid small { color: var(--muted); font-weight: 400; }
+em { font-style: normal; font-weight: 400; color: var(--bad); font-size: 12px; }
+fieldset.classes { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 16px 12px; margin: 16px 0; }
+legend { font-weight: 600; font-size: 13.5px; padding: 0 4px; }
+label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400; padding: 4px 0; cursor: pointer; }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+dl.kv { margin: 0 0 10px; display: grid; gap: 6px; }
+dl.kv div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; }
+.path { word-break: break-all; font-size: 13px; }
+.kvtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.kvtable th, .kvtable td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.kvtable th { color: var(--muted); font-weight: 550; font-size: 12.5px; }
+
+/* conversation */
+.convo { display: flex; flex-direction: column; height: 100vh; background: var(--card); }
+.convo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 32px 10px; }
+.dtabs { display: flex; gap: 4px; padding: 0 28px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.dtabs a { padding: 8px 12px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 550; font-size: 14px; }
+.dtabs a:hover { color: var(--ink); text-decoration: none; }
+.dtabs a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.dtabs a .dot { margin-right: 6px; }
+.dtabs a.add { color: var(--accent); }
+.thread { flex: 1; overflow-y: auto; padding: 24px 32px 12px; }
+.thread > * { max-width: 780px; margin-left: auto; margin-right: auto; }
+.hello { text-align: center; padding: 6vh 0 12px; }
+.hello h2 { font-size: 22px; }
+.hello > p { color: var(--muted); max-width: 520px; margin: 0 auto 20px; }
+.starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.starter { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; font: inherit;
+  font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; }
+.starter:hover { border-color: var(--line2); background: #fafaf8; }
+.starter small { display: block; color: var(--muted); font-weight: 400; }
+.msg { margin-bottom: 22px; }
+.msg.user { display: flex; flex-direction: column; align-items: flex-end; }
+.msg.user .bubble { background: #f1f1ee; border-radius: 16px 16px 4px 16px; padding: 10px 14px; max-width: 80%; white-space: pre-wrap; }
+.att-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); }
+.msg.note { text-align: center; }
+.msg.note p { display: inline-block; font-size: 13px; color: var(--muted); background: var(--side); padding: 5px 12px; border-radius: 999px; margin: 0; }
+.msg.bot { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+.avatar { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.bot-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+.mode { font-size: 12.5px; font-weight: 650; padding: 1px 9px; border-radius: 6px; }
+.mode-review { background: var(--accent-soft); color: var(--accent); }
+.mode-draft { background: var(--good-soft); color: var(--good); }
+.summary { color: var(--ink2); }
+.steps { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 6px; }
+.steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.steps li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line2); flex: none; }
+.steps li.done { color: var(--ink2); }
+.steps li.done::before { background: var(--good); border-color: var(--good); box-shadow: inset 0 0 0 2px #fff; }
+.steps li.now { color: var(--ink); font-weight: 600; }
+.steps li.now::before { border-color: var(--accent); border-right-color: transparent; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .steps li.now::before { animation: none; } .thread { scroll-behavior: auto; } }
+.fail { background: var(--bad-soft); border: 1px solid #f2c6c1; color: #7a1c16; border-radius: 10px; padding: 10px 12px; }
+.items { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; counter-reset: it; }
+.item { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: #fff; position: relative; counter-increment: it; }
+.item::before { content: counter(it); position: absolute; left: -26px; top: 12px; font-size: 12px; color: var(--muted); width: 18px; text-align: right; }
+.item.v-采纳 { border-color: #b7dcc7; background: #f8fcf9; }
+.item.v-否决 { background: #fafaf9; }
+.item.v-否决 > *:not(.verdict) { opacity: .55; }
+.it-head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.sev { font-size: 12px; font-weight: 650; padding: 0 8px; border-radius: 6px; }
+.sev-确定错误 { background: var(--bad-soft); color: var(--bad); }
+.sev-建议 { background: var(--accent-soft); color: var(--accent); }
+.sev-待核 { background: var(--warn-soft); color: var(--warn); }
+.cat { font-size: 12px; color: var(--ink2); background: var(--side); padding: 0 8px; border-radius: 6px; }
+blockquote { margin: 0 0 6px; padding: 4px 10px; border-left: 3px solid var(--line2); color: var(--ink2); background: #fafaf8; border-radius: 0 6px 6px 0; }
+.sugg { color: var(--ink2); }
+.basis { font-size: 12.5px; color: var(--muted); margin: 0; }
+.diff { font-size: 15px; line-height: 1.8; }
+.diff del { background: #fde8e6; color: #8f1d16; text-decoration-color: rgba(143,29,22,.5); padding: 1px 3px; border-radius: 4px; }
+.diff ins { background: #e3f4e9; color: #14532d; text-decoration: none; padding: 1px 3px; border-radius: 4px; }
+.diff .arrow { color: var(--muted); margin: 0 8px; }
+.verdict { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.vd { font-size: 13px; font-weight: 650; }
+.vd-采纳 { color: var(--good); } .vd-否决 { color: var(--muted); }
+.bot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.bot-foot .mark { display: flex; gap: 8px; margin-left: auto; }
+.bot-foot .mark select { width: auto; padding: 4px 8px; font-size: 13px; }
+.inline-err:not(:empty) { margin-top: 8px; }
+.inline-err .toast, #composer-msg .toast, #panel-msg .toast { position: static; transform: none; box-shadow: none; animation: none; }
+.filecard { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: #fff; }
+.fc-main { flex: 1; } .fc-main strong { display: block; word-break: break-all; } .fc-main small { color: var(--muted); }
+.ficon { display: inline-grid; place-items: center; min-width: 34px; height: 22px; padding: 0 4px; border-radius: 5px; background: #e8eefc;
+  color: #2c4bb8; font-size: 10px; font-weight: 700; flex: none; }
+.ficon.big { min-width: 46px; height: 46px; border-radius: 10px; font-size: 11px; }
+.ficon.sent { background: var(--good-soft); color: var(--good); }
+.skipped { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 13.5px; }
+.sendbox { margin-top: 10px; }
+.sendbox[open] summary { margin-bottom: 8px; }
+.stack { display: grid; gap: 10px; }
+.stack.mini { gap: 6px; margin-top: 6px; }
+.stack.mini input { padding: 5px 9px; font-size: 13px; }
+.stack.row { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.composer { margin: 0 32px 20px; border: 1px solid var(--line2); border-radius: 16px; background: #fff; box-shadow: 0 2px 12px rgba(20,20,30,.06);
+  padding: 10px 12px 8px; max-width: 780px; width: calc(100% - 64px); align-self: center; }
+.composer textarea { border: 0; padding: 6px 4px; resize: none; font-size: 15px; outline: none; min-height: 52px; }
+.composer textarea:focus-visible { outline: none; }
+.composer:focus-within { border-color: #aab7e9; }
+.composer-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.composer .hint { font-size: 12.5px; color: var(--muted); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.composer .send { padding: 6px 16px; }
+.att-chips:not(:empty) { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 4px 6px; }
+.att-pick { position: relative; }
+.att-menu { position: absolute; bottom: 36px; left: 0; width: 360px; max-height: 280px; overflow-y: auto; background: #fff; border: 1px solid var(--line2);
+  border-radius: var(--r); box-shadow: 0 8px 28px rgba(20,20,30,.12); padding: 6px; z-index: 5; }
+.att-menu label { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+.att-menu label:hover { background: var(--side); }
+.att-menu small { grid-column: 2; color: var(--muted); font-size: 12px; }
+.composer-msg:empty { display: none; }
+
+/* right panel */
+.panel { background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; }
+.panel .card { padding: 14px 16px; }
+.file-line { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 6px 0; word-break: break-all; }
+.file-line small { display: block; color: var(--muted); font-size: 12px; }
+.meter { height: 6px; background: var(--side); border-radius: 999px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--good); border-radius: 999px; }
+.files { list-style: none; padding: 0; margin: 6px 0 0; }
+.files li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.files li:first-child { border-top: 0; }
+.fname { display: block; word-break: break-all; }
+.fname small { display: block; color: var(--muted); font-size: 12px; }
+.factions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; align-items: baseline; }
+.factions details.inline { flex-basis: 100%; }
+.factions details.inline:not([open]) { flex-basis: auto; }
+.tag { font-size: 12px; color: var(--good); font-weight: 650; }
+.facts dl { margin: 0; display: grid; gap: 8px; }
+.facts dt { font-size: 12px; color: var(--muted); } .facts dd { margin: 0; font-size: 13.5px; }
+
+.dlg { border: 0; border-radius: 16px; padding: 22px 24px; width: min(640px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+.dlg::backdrop { background: rgba(20,20,30,.35); }
+.toast-slot { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; }
+.toast { background: #fff4f2; color: #7a1c16; border: 1px solid #f2c6c1; border-radius: 10px; padding: 10px 14px; font-weight: 550; font-size: 14px; }
+
+@media (max-width: 1180px) {
+  body.work .shell { grid-template-columns: 240px minmax(0, 1fr); }
+  body.work .panel { display: none; }
+}
+@media (max-width: 760px) {
+  .shell, body.work .shell { grid-template-columns: 1fr; height: auto; }
+  .shell, body.work .shell { grid-template-rows: auto minmax(0, 1fr); }
+  .side { flex-direction: row; align-items: center; padding: 8px 12px; gap: 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side .side-head, .side .side-search, .side .side-list { display: none; }
+  .side .brand { padding: 0; margin-right: auto; }
+  .side .btn.block { width: auto; order: 3; padding: 5px 12px; font-size: 13px; }
+  .side-nav a, .side-foot a { padding: 4px 8px; }
+  .side-nav a.on, .side-foot a.on { box-shadow: none; }
+  .side-foot { border-top: 0; padding-top: 0; }
+  .convo { height: auto; min-height: 0; }
+  .page { padding: 20px 16px 48px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thread { padding: 16px; } .convo-head { padding: 14px 16px 8px; } .dtabs { padding: 0 12px; }
+  .composer { margin: 0 12px 12px; width: calc(100% - 24px); }
+  .starters { grid-template-columns: 1fr; }
+  .stack.row { grid-template-columns: 1fr; }
+  .composer .hint { display: none; }
+}
+
+body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.demo-banner { flex: none; background: #17181c; color: #f2f2f0; padding: 7px 20px; font-size: 13px; text-align: center; }
+.views { flex: 1; min-height: 0; }
+.view { display: none; height: 100%; } .view.on { display: block; }
+.view .shell { height: 100%; }
+.view.work .shell { grid-template-columns: 264px minmax(0, 1fr) 340px; }
+.view .convo { height: 100%; }
+@media (max-width: 1180px) { .view.work .shell { grid-template-columns: 240px minmax(0, 1fr); } .view.work .panel { display: none; } }
+@media (max-width: 760px) { .view.work .shell, .view .shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .demo-banner { font-size: 12px; padding: 6px 12px; } }
+.toast.info { background: #fff; color: #17181c; border-color: #d9d9d4; box-shadow: 0 8px 28px rgba(20,20,30,.15); }
 </style>
 </head>
 <body>
-<div class="demo-banner">预览版：页面内容均为虚构示例。可以点击和填写，但不会保存任何内容。正式版在本机运行，资料只存在自己电脑上。</div>
-<header class="top">
-  <a class="brand" href="#board">MedEditor</a>
-  <nav>
-    <a href="#board">看板</a>
-    <a href="#intake" >接稿</a>
-  </nav>
-</header>
-<main>
-<section class="view" id="v-board" data-nav="board">
+<div class="demo-banner">预览版 · 所有委托、药名和数据都是虚构示例。可以点击、填写、试着发消息，但不会保存或执行任何操作。正式版在本机运行，资料只留在自己的电脑上。</div>
+<div class="views">
+<div class="view " id="v-home"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" class="on">总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">2026 年 12 月 14 日</p>
+      <h1>总览</h1>
+    </div>
+    <a class="btn primary" href="#intake">＋ 接新稿</a>
+  </header>
 
-<div class="head-row">
-  <h1>看板</h1>
-  <a class="btn primary" href="#intake">＋ 接新稿</a>
-</div>
-
-
-
-
-
-<form class="filters">
-  <div class="tabs" role="radiogroup" aria-label="按状态筛选">
+  <section class="stats">
     
-    <label class="tab"><input type="radio" name="show" value="进行中" checked><span>进行中</span></label>
+    <div class="stat"><span class="num ">4</span><span class="lbl">进行中</span></div>
     
-    <label class="tab"><input type="radio" name="show" value="暂停" ><span>暂停</span></label>
+    <div class="stat"><span class="num ">1</span><span class="lbl">等待他人</span></div>
     
-    <label class="tab"><input type="radio" name="show" value="结项" ><span>结项</span></label>
+    <div class="stat"><span class="num due-soon">2</span><span class="lbl">7 天内到期</span></div>
     
-    <label class="tab"><input type="radio" name="show" value="全部"><span>全部</span></label>
+    <div class="stat"><span class="num due-late">1</span><span class="lbl">已过期</span></div>
     
-  </div>
-  <input class="search" type="search" name="q" value="" placeholder="搜索客户、项目、交付物或检索词" aria-label="搜索">
-  <noscript><button class="btn">筛选</button></noscript>
-</form>
+  </section>
 
-<div id="rows">
+  
+  
 
-<div class="scroll"><table class="board">
+  <form class="filters" action="/">
+    <div class="seg" role="radiogroup" aria-label="按状态筛选">
+      
+      <label><input type="radio" name="show" value="进行中" checked><span>进行中</span></label>
+      
+      <label><input type="radio" name="show" value="暂停" ><span>暂停</span></label>
+      
+      <label><input type="radio" name="show" value="结项" ><span>结项</span></label>
+      
+      <label><input type="radio" name="show" value="全部"><span>全部</span></label>
+      
+    </div>
+    <input class="search" type="search" name="q" value="" placeholder="搜索客户、项目、交付物或检索词" aria-label="搜索">
+    <noscript><button class="btn">筛选</button></noscript>
+  </form>
+  <div id="rows"><div class="empty demo-empty" hidden><p>没有符合条件的交付物。</p></div>
+
+<div class="table-wrap">
+<table class="board">
   <thead><tr><th>期限</th><th>委托与交付物</th><th>渠道</th><th>状态</th><th>下一步</th><th>谁行动</th></tr></thead>
   <tbody>
   
   <tr class="st-在办" data-status="在办">
-    <td class="due"><span class="due-soon">2026-12-14</span><small class="due-soon">今天到期</small></td>
-    <td><a href="#c-c20261214-03--D01">示例学会 · 年会综述 · 综述</a></td>
+    <td class="due"><span>2026-12-14</span><small class="due-soon">今天到期</small></td>
+    <td><a class="strong" href="#c-c20261214-03-D01">年会_综述_免疫治疗进展</a><small>示例学会 · 综述</small></td>
     <td>期刊</td>
     <td><span class="pill st-在办">在办</span></td>
     <td>按审稿意见改第三节</td>
@@ -149,17 +418,17 @@ label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400;
   </tr>
   
   <tr class="st-在办" data-status="在办">
-    <td class="due"><span class="due-soon">2026-12-17</span><small class="due-soon">还有 3 天</small></td>
-    <td><a href="#c-c20261214-01--D01">示例医学传播 · 春季专家访谈 · 媒体推文</a></td>
+    <td class="due"><span>2026-12-17</span><small class="due-soon">还有 3 天</small></td>
+    <td><a class="strong" href="#c-c20261214-01-D01">学术会议_示例单抗_王教授访谈</a><small>示例医学传播 · 媒体推文</small></td>
     <td>专业媒体</td>
     <td><span class="pill st-在办">在办</span></td>
-    <td>核对第二问的数据出处</td>
+    <td>按客户反馈返修 r02</td>
     <td>我</td>
   </tr>
   
   <tr class="st-在办" data-status="在办">
-    <td class="due"><span class="due-ok">2026-12-26</span><small class="due-ok">还有 12 天</small></td>
-    <td><a href="#c-c20261214-02--D01">示例药企医学部 · 糖尿病患者手册 · 患者教育材料</a></td>
+    <td class="due"><span>2026-12-26</span><small class="due-ok">还有 12 天</small></td>
+    <td><a class="strong" href="#c-c20261214-02-D01">患教_示例降糖药_患者手册</a><small>示例药企医学部 · 患者教育材料</small></td>
     <td>患者手册</td>
     <td><span class="pill st-在办">在办</span></td>
     <td>通读来稿，确认要求</td>
@@ -167,8 +436,8 @@ label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400;
   </tr>
   
   <tr class="st-等待" data-status="等待">
-    <td class="due"><span class="due-late">2026-12-12</span><small class="due-late">已过期 2 天</small></td>
-    <td><a href="#c-c20261214-01--D02">示例医学传播 · 春季专家访谈 · 会议纪要</a></td>
+    <td class="due"><span>2026-12-12</span><small class="due-late">已过期 2 天</small></td>
+    <td><a class="strong" href="#c-c20261214-01-D02">学术会议_示例单抗_王教授访谈</a><small>示例医学传播 · 会议纪要</small></td>
     <td>学术会议</td>
     <td><span class="pill st-等待">等待</span></td>
     <td>等专家确认修改</td>
@@ -176,8 +445,8 @@ label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400;
   </tr>
   
   <tr class="st-暂停" data-status="暂停">
-    <td class="due"><span class="due-none">—</span><small class="due-none"></small></td>
-    <td><a href="#c-c20261214-02--D02">示例药企医学部 · 糖尿病患者手册 · 幻灯片</a></td>
+    <td class="due"><span>—</span></td>
+    <td><a class="strong" href="#c-c20261214-02-D02">患教_示例降糖药_患者手册</a><small>示例药企医学部 · 幻灯片</small></td>
     <td>院内培训</td>
     <td><span class="pill st-暂停">暂停</span></td>
     <td>通读来稿，确认要求</td>
@@ -185,8 +454,8 @@ label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400;
   </tr>
   
   <tr class="st-结项" data-status="结项">
-    <td class="due"><span class="due-none">—</span><small class="due-none"></small></td>
-    <td><a href="#c-c20261214-04--D01">示例医学传播 · 秋季病例讨论 · 病例讨论稿</a></td>
+    <td class="due"><span>—</span></td>
+    <td><a class="strong" href="#c-c20261214-04-D01">病例讨论_示例单抗_秋季</a><small>示例医学传播 · 病例讨论稿</small></td>
     <td>学术会议</td>
     <td><span class="pill st-结项">结项</span></td>
     <td>已交付</td>
@@ -194,524 +463,1876 @@ label.radio { display: flex; gap: 10px; align-items: baseline; font-weight: 400;
   </tr>
   
   </tbody>
-</table></div><div class="empty demo-empty" hidden><p>没有符合条件的交付物。</p></div>
-
+</table>
 </div>
 
-</section><section class="view" id="v-intake" data-nav="intake">
-
-<h1>接新稿</h1>
-<p class="lead">填好后，应用会自动建好委托文件夹（含 01–04 编号子文件夹）和续作单。</p>
-<form class="card" method="post" action="/intake">
-  
-  <h2>委托</h2>
-  <div class="grid">
-    <label><span>客户名称 <em>必填</em></span>
-      <input type="text" name="client" value="" required maxlength="60" placeholder="例如：某某医学传播公司">
-    </label>
-    <label><span>项目名称 <em>必填</em></span>
-      <input type="text" name="title" value="" required maxlength="60" placeholder="例如：会议_产品名_春季访谈">
-    </label>
-    <label>最终受众
-      <input type="text" name="audience" value="" list="audiences" placeholder="不清楚就留空，之后再补">
-    </label>
-    <label>检索词
-      <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 乙教授">
-    </label>
-  </div>
-  <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
-
-  <fieldset class="classes">
-    <legend>资料保密级别 <em>必填</em></legend>
-    
-    <label class="radio"><input type="radio" name="data_class" value="L0"  required>
-      <span><strong>L0</strong>　公开资料（已公开发表、可随意引用）</span></label>
-    
-    <label class="radio"><input type="radio" name="data_class" value="L1"  required>
-      <span><strong>L1</strong>　内部一般（不涉及客户机密）</span></label>
-    
-    <label class="radio"><input type="radio" name="data_class" value="L2" checked required>
-      <span><strong>L2</strong>　客户保密（大多数委托属于这一级）</span></label>
-    
-    <label class="radio"><input type="radio" name="data_class" value="L3"  required>
-      <span><strong>L3</strong>　受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</span></label>
-    
-  </fieldset>
-
-  <h2>第一个交付物</h2>
-  <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-  <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
-    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
-  </label>
-  <label><span>交付渠道 <em>必填</em></span>
-    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
-  </label>
-  <label>期限
-    <input type="date" name="due" value="">
-    <small>客户没给期限就留空</small>
-  </label>
-  <label>谁行动
-    <input type="text" name="owner" value="我" list="owners" placeholder="我">
-  </label>
-  <label class="wide">下一步
-    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
-  </label>
 </div>
-<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
-<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-  <div class="actions"><button class="btn primary">建好委托</button> <a href="#board">取消</a></div>
-</form>
-
-</section><section class="view" id="v-c-c20261214-01" data-nav="board">
-
-<p class="crumb"><a href="#board">← 看板</a></p>
-
-<div class="head-row">
-  <h1>示例医学传播 · 春季专家访谈</h1>
-</div>
-<dl class="facts">
-  <div><dt>受众</dt><dd>专科医生</dd></div>
-  <div><dt>保密级别</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
-  <div><dt>检索词</dt><dd>春季　王教授　访谈</dd></div>
-  <div><dt>文件夹</dt><dd>01-医学作业/示例医学传播/春季专家访谈
-    
-    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
-    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
-    <span class="demo-open ok"></span>
-    
-  </dd></div>
-</dl>
-
-
-
-<h2>交付物</h2>
-<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-
-
-<form class="dcard st-在办" id="v-c-c20261214-01-D01" method="post" action="/c/c20261214-01/d/D01">
-  <div class="dhead">
-    <h3><span class="did">D01</span> 示例医学传播 · 春季专家访谈 · 媒体推文</h3>
-    <span class="pill st-在办">在办</span>
-  </div>
-  <p class="meta">渠道：专业媒体　·　类型：媒体推文
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="2026-12-17">
-      <small class="due-soon">还有 3 天</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="核对第二问的数据出处" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<form class="dcard st-等待" id="v-c-c20261214-01-D02" method="post" action="/c/c20261214-01/d/D02">
-  <div class="dhead">
-    <h3><span class="did">D02</span> 示例医学传播 · 春季专家访谈 · 会议纪要</h3>
-    <span class="pill st-等待">等待</span>
-  </div>
-  <p class="meta">渠道：学术会议　·　类型：会议纪要
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option >在办</option><option selected>等待</option><option >暂停</option><option >结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="2026-12-12">
-      <small class="due-late">已过期 2 天</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="等专家确认修改" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="专家" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<h2 id="add">添加交付物</h2>
-<form class="card" method="post" action="/c/c20261214-01/add">
-  
-  <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
-    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
-  </label>
-  <label><span>交付渠道 <em>必填</em></span>
-    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
-  </label>
-  <label>期限
-    <input type="date" name="due" value="">
-    <small>客户没给期限就留空</small>
-  </label>
-  <label>谁行动
-    <input type="text" name="owner" value="我" list="owners" placeholder="我">
-  </label>
-  <label class="wide">下一步
-    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
-  </label>
-</div>
-<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
-<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-  <div class="actions"><button class="btn primary">添加</button></div>
-</form>
-
-</section><section class="view" id="v-c-c20261214-02" data-nav="board">
-
-<p class="crumb"><a href="#board">← 看板</a></p>
-
-<div class="head-row">
-  <h1>示例药企医学部 · 糖尿病患者手册</h1>
-</div>
-<dl class="facts">
-  <div><dt>受众</dt><dd>患者及家属</dd></div>
-  <div><dt>保密级别</dt><dd>内部一般（不涉及客户机密）</dd></div>
-  <div><dt>检索词</dt><dd>糖尿病　患教</dd></div>
-  <div><dt>文件夹</dt><dd>01-医学作业/示例药企医学部/糖尿病患者手册
-    
-    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
-    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
-    <span class="demo-open ok"></span>
-    
-  </dd></div>
-</dl>
-
-
-
-<h2>交付物</h2>
-<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-
-
-<form class="dcard st-在办" id="v-c-c20261214-02-D01" method="post" action="/c/c20261214-02/d/D01">
-  <div class="dhead">
-    <h3><span class="did">D01</span> 示例药企医学部 · 糖尿病患者手册 · 患者教育材料</h3>
-    <span class="pill st-在办">在办</span>
-  </div>
-  <p class="meta">渠道：患者手册　·　类型：患者教育材料
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="2026-12-26">
-      <small class="due-ok">还有 12 天</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<form class="dcard st-暂停" id="v-c-c20261214-02-D02" method="post" action="/c/c20261214-02/d/D02">
-  <div class="dhead">
-    <h3><span class="did">D02</span> 示例药企医学部 · 糖尿病患者手册 · 幻灯片</h3>
-    <span class="pill st-暂停">暂停</span>
-  </div>
-  <p class="meta">渠道：院内培训　·　类型：幻灯片
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option >在办</option><option >等待</option><option selected>暂停</option><option >结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="">
-      <small class="due-none">未给期限</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<h2 id="add">添加交付物</h2>
-<form class="card" method="post" action="/c/c20261214-02/add">
-  
-  <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
-    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
-  </label>
-  <label><span>交付渠道 <em>必填</em></span>
-    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
-  </label>
-  <label>期限
-    <input type="date" name="due" value="">
-    <small>客户没给期限就留空</small>
-  </label>
-  <label>谁行动
-    <input type="text" name="owner" value="我" list="owners" placeholder="我">
-  </label>
-  <label class="wide">下一步
-    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
-  </label>
-</div>
-<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
-<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-  <div class="actions"><button class="btn primary">添加</button></div>
-</form>
-
-</section><section class="view" id="v-c-c20261214-03" data-nav="board">
-
-<p class="crumb"><a href="#board">← 看板</a></p>
-
-<div class="head-row">
-  <h1>示例学会 · 年会综述</h1>
-</div>
-<dl class="facts">
-  <div><dt>受众</dt><dd>全科医生</dd></div>
-  <div><dt>保密级别</dt><dd>公开资料（已公开发表、可随意引用）</dd></div>
-  <div><dt>检索词</dt><dd>年会　综述</dd></div>
-  <div><dt>文件夹</dt><dd>01-医学作业/示例学会/年会综述
-    
-    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
-    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
-    <span class="demo-open ok"></span>
-    
-  </dd></div>
-</dl>
-
-
-
-<h2>交付物</h2>
-<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-
-
-<form class="dcard st-在办" id="v-c-c20261214-03-D01" method="post" action="/c/c20261214-03/d/D01">
-  <div class="dhead">
-    <h3><span class="did">D01</span> 示例学会 · 年会综述 · 综述</h3>
-    <span class="pill st-在办">在办</span>
-  </div>
-  <p class="meta">渠道：期刊　·　类型：综述
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="2026-12-14">
-      <small class="due-soon">今天到期</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="按审稿意见改第三节" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<h2 id="add">添加交付物</h2>
-<form class="card" method="post" action="/c/c20261214-03/add">
-  
-  <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
-    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
-  </label>
-  <label><span>交付渠道 <em>必填</em></span>
-    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
-  </label>
-  <label>期限
-    <input type="date" name="due" value="">
-    <small>客户没给期限就留空</small>
-  </label>
-  <label>谁行动
-    <input type="text" name="owner" value="我" list="owners" placeholder="我">
-  </label>
-  <label class="wide">下一步
-    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
-  </label>
-</div>
-<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
-<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-  <div class="actions"><button class="btn primary">添加</button></div>
-</form>
-
-</section><section class="view" id="v-c-c20261214-04" data-nav="board">
-
-<p class="crumb"><a href="#board">← 看板</a></p>
-
-<div class="head-row">
-  <h1>示例医学传播 · 秋季病例讨论</h1>
-</div>
-<dl class="facts">
-  <div><dt>受众</dt><dd>专科医生</dd></div>
-  <div><dt>保密级别</dt><dd>受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</dd></div>
-  <div><dt>检索词</dt><dd>病例</dd></div>
-  <div><dt>文件夹</dt><dd>01-医学作业/示例医学传播/秋季病例讨论
-    
-    <button class="btn small" type="button" data-demo-open>打开文件夹</button>
-    <button class="btn small" type="button" data-demo-open>打开01_原始资料</button>
-    <span class="demo-open ok"></span>
-    
-  </dd></div>
-</dl>
-
-
-
-<h2>交付物</h2>
-<datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
-
-
-<form class="dcard st-结项" id="v-c-c20261214-04-D01" method="post" action="/c/c20261214-04/d/D01">
-  <div class="dhead">
-    <h3><span class="did">D01</span> 示例医学传播 · 秋季病例讨论 · 病例讨论稿</h3>
-    <span class="pill st-结项">结项</span>
-  </div>
-  <p class="meta">渠道：学术会议　·　类型：病例讨论稿
-    　·　底稿：尚未指定
-    　·　已发登记：0 次</p>
-  <div class="grid">
-    <label>状态
-      <select name="status">
-        <option >在办</option><option >等待</option><option >暂停</option><option selected>结项</option>
-      </select>
-    </label>
-    <label>期限
-      <input type="date" name="due" value="">
-      <small class="due-none">未给期限</small>
-    </label>
-    <label class="wide">下一步
-      <input type="text" name="next" value="已交付" placeholder="例如：等客户确认第二问">
-    </label>
-    <label>谁行动
-      <input type="text" name="owner" value="我" list="owners" placeholder="我 / 客户 / 专家">
-    </label>
-  </div>
-  <div class="actions">
-    <button class="btn">保存</button>
-    
-  </div>
-</form>
-
-
-
-<h2 id="add">添加交付物</h2>
-<form class="card" method="post" action="/c/c20261214-04/add">
-  
-  <div class="grid">
-  <label><span>交付物类型 <em>必填</em></span>
-    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
-  </label>
-  <label><span>交付渠道 <em>必填</em></span>
-    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
-  </label>
-  <label>期限
-    <input type="date" name="due" value="">
-    <small>客户没给期限就留空</small>
-  </label>
-  <label>谁行动
-    <input type="text" name="owner" value="我" list="owners" placeholder="我">
-  </label>
-  <label class="wide">下一步
-    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
-  </label>
-</div>
-<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
-<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
-  <div class="actions"><button class="btn primary">添加</button></div>
-</form>
-
-</section>
 </main>
+
+</div></div><div class="view " id="v-intake"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="page narrow">
+  <header class="page-head"><div><p class="eyebrow">新委托</p><h1>接新稿</h1></div></header>
+  <p class="lead">填好后会自动建好委托文件夹（含 01–04 编号子文件夹）和续作单，然后直接进入这个委托的对话。</p>
+  <form class="card form" method="post" action="/intake">
+    
+    <h2>委托</h2>
+    <div class="grid">
+      <label><span>客户名称 <em>必填</em></span>
+        <input type="text" name="client" value="" required maxlength="60" placeholder="例如：某某医学传播公司">
+      </label>
+      <label><span>项目名称 <em>必填</em></span>
+        <input type="text" name="title" value="" required maxlength="60" placeholder="例如：会议_产品名_春季访谈">
+      </label>
+      <label>最终受众
+        <input type="text" name="audience" value="" list="audiences" placeholder="不清楚就留空，之后再补">
+      </label>
+      <label>检索词
+        <input type="text" name="keywords" value="" placeholder="用空格分开，例如：春季 王教授">
+      </label>
+    </div>
+    <datalist id="audiences"><option>专科医生</option><option>全科医生</option><option>护士</option><option>药师</option><option>患者及家属</option><option>大众</option></datalist>
+
+    <fieldset class="classes">
+      <legend>资料保密级别 <em>必填</em></legend>
+      
+      <label class="radio"><input type="radio" name="data_class" value="L0"  required>
+        <span><strong>L0</strong>　公开资料（已公开发表、可随意引用）</span></label>
+      
+      <label class="radio"><input type="radio" name="data_class" value="L1"  required>
+        <span><strong>L1</strong>　内部一般（不涉及客户机密）</span></label>
+      
+      <label class="radio"><input type="radio" name="data_class" value="L2" checked required>
+        <span><strong>L2</strong>　客户保密（大多数委托属于这一级）</span></label>
+      
+      <label class="radio"><input type="radio" name="data_class" value="L3"  required>
+        <span><strong>L3</strong>　受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</span></label>
+      
+    </fieldset>
+
+    <h2>第一个交付物</h2>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">建好委托</button> <a class="btn ghost" href="#home">取消</a></div>
+  </form>
+</main>
+
+</div></div><div class="view " id="v-settings"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" class="on">设置</a>
+    </nav>
+  </aside>
+  
+<main class="page narrow">
+  <header class="page-head"><div><p class="eyebrow">MedEditor</p><h1>设置</h1></div></header>
+
+  <section class="card">
+    <div class="card-head"><h2>Codex</h2>
+      <span class="pill st-暂停">预览版不检测</span></div>
+    <dl class="kv">
+      <div><dt>版本</dt><dd>正式版在这里显示本机 Codex 的版本</dd></div>
+      <div><dt>最高可交给 Codex 的资料</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
+      <div><dt>模型</dt><dd>Codex 默认</dd></div>
+      <div><dt>标记版默认高亮</dt><dd>黄色</dd></div>
+    </dl>
+    
+    <p class="muted small">每次交给 Codex 前，材料会转成文字、换成匿名文件名，复制到一个临时文件夹；Codex 看不到你的 MedEditor 文件夹。每次运行都会留下记录。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>工具登记</h2></div>
+    <table class="kvtable">
+      <thead><tr><th>工具</th><th>方式</th><th>用途</th></tr></thead>
+      <tbody><tr><td><strong>Codex</strong></td><td>自动</td><td>首审、按指令返修（在本机运行，材料先复制到临时目录）</td></tr><tr><td><strong>Antigravity</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr><tr><td><strong>Claude</strong></td><td>半手动（下一版）</td><td>导出任务包后人工粘回结果，用于盲审</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>存放位置</h2></div>
+    <dl class="kv">
+      <div><dt>工作文件夹</dt><dd class="path">/tmp/tmpmailxsmv/ws</dd></div>
+      <div><dt>对话记录与运行记录</dt><dd class="path">/tmp/tmpmailxsmv/data</dd></div>
+    </dl>
+    <p class="muted small">续作单是正本；对话记录是工作日志，删掉不影响委托状态。</p>
+  </section>
+</main>
+
+</div></div><div class="view work" id="v-c-c20261214-01-D01" data-alias="c-c20261214-01"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class="on ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例医学传播</p>
+      <h1>学术会议_示例单抗_王教授访谈</h1>
+    </div>
+    <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-01-D01" class="on">
+      <span class="dot st-在办"></span>D01 媒体推文
+    </a>
+    
+    <a href="#c-c20261214-01-D02" class="">
+      <span class="dot st-等待"></span>D02 会议纪要
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-01-D01">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    
+
+<div class="msg note" id="m-d8088b0e910b"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+
+
+<div class="msg user" id="m-12b537ecb6ea">
+  <div class="bubble">审一下这稿，重点看数据和结论表述</div>
+  
+</div>
+
+
+<div class="msg bot" id="m-126e1652d70a" >
+  <div class="avatar" aria-hidden="true">M</div>
+  <div class="bot-body">
+    <div class="bot-head">
+      <span class="mode mode-review">审阅</span>
+      <span class="muted small">王教授访谈_推文_r01.docx · 底稿已锁定</span>
+    </div>
+    
+    
+    
+    <p class="summary">整体通顺。主要问题是结论强度超出单臂研究能支持的范围，另有一处分级写法不统一。</p>
+    
+    <p class="muted small">3 条意见 · 已裁决 3 条</p>
+    <ol class="items">
+      <li class="item v-采纳">
+  
+  <div class="it-head">
+    <span class="sev sev-确定错误">确定错误</span><span class="cat">逻辑</span>
+    <span class="muted small">第 2 段</span>
+  </div>
+  <blockquote>证实了示例单抗可以显著延长患者生存</blockquote>
+  <p>ZX-101 是单臂研究，客观缓解率不能证实生存获益。</p>
+  <p class="sugg">建议：改为“提示示例单抗具有抗肿瘤活性”，并说明生存获益有待随机对照研究证实。</p>
+  
+  <p class="basis">依据：材料1 第 2 段；AGENTS.md 证据层级规则</p>
+  <div class="verdict">
+    
+    <span class="vd vd-采纳">已采纳</span>
+    
+    
+  </div>
+</li><li class="item v-采纳">
+  
+  <div class="it-head">
+    <span class="sev sev-建议">建议</span><span class="cat">术语</span>
+    <span class="muted small">第 3 段</span>
+  </div>
+  <blockquote>3 级以上</blockquote>
+  <p>不良反应分级写法与客户既往稿件不一致。</p>
+  <p class="sugg">建议：统一写作“≥3 级”。</p>
+  
+  <p class="basis">依据：无依据</p>
+  <div class="verdict">
+    
+    <span class="vd vd-采纳">已采纳</span>
+    
+    
+  </div>
+</li><li class="item v-否决">
+  
+  <div class="it-head">
+    <span class="sev sev-待核">待核</span><span class="cat">合规</span>
+    <span class="muted small">第 4 段</span>
+  </div>
+  <blockquote>有望成为晚期肺癌的标准治疗</blockquote>
+  <p>涉及未来适应证和地位的推断，材料中没有依据。</p>
+  <p class="sugg">建议：删去，或改为“后续研究值得关注”。</p>
+  
+  <p class="basis">依据：无依据</p>
+  <div class="verdict">
+    
+    <span class="vd vd-否决">已否决</span>
+    
+    
+  </div>
+</li>
+    </ol>
+    <div class="bot-foot">
+      
+      
+    </div>
+    
+    
+    <div id="err-126e1652d70a" class="inline-err"></div>
+  </div>
+</div>
+
+
+<div class="msg user" id="m-6d9933a97012">
+  <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
+  <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
+</div>
+
+
+<div class="msg bot" id="m-ae78d4ce6526" >
+  <div class="avatar" aria-hidden="true">M</div>
+  <div class="bot-body">
+    <div class="bot-head">
+      <span class="mode mode-draft">修改</span>
+      <span class="muted small">王教授访谈_推文_r01.docx、客户反馈_r01.md · 底稿已锁定</span>
+    </div>
+    
+    
+    
+    <p class="summary">只改了客户反馈提到的三处，其余保留原文。</p>
+    
+    <p class="muted small">3 条修改 · 已裁决 3 条</p>
+    <ol class="items">
+      <li class="item v-采纳">
+  
+  <div class="it-head"><span class="muted small">第 1 段</span></div>
+  <p class="diff"><del>最新结果</del><span class="arrow">→</span><ins>初步结果</ins></p>
+  <p>研究尚未完成。</p>
+  
+  <p class="basis">依据：材料2 第 1 条</p>
+  <div class="verdict">
+    
+    <span class="vd vd-采纳">已采纳</span>
+    
+    
+  </div>
+</li><li class="item v-采纳">
+  
+  <div class="it-head"><span class="muted small">第 2 段</span></div>
+  <p class="diff"><del>证实了示例单抗可以显著延长患者生存</del><span class="arrow">→</span><ins>提示示例单抗具有抗肿瘤活性，生存获益有待随机对照研究证实</ins></p>
+  <p>单臂研究不能证实生存获益。</p>
+  
+  <p class="basis">依据：材料2 第 2 条</p>
+  <div class="verdict">
+    
+    <span class="vd vd-采纳">已采纳</span>
+    
+    
+  </div>
+</li><li class="item v-采纳">
+  
+  <div class="it-head"><span class="muted small">第 3 段</span></div>
+  <p class="diff"><del>3 级以上</del><span class="arrow">→</span><ins>≥3 级</ins></p>
+  <p>统一分级写法。</p>
+  
+  <p class="basis">依据：材料2 第 3 条</p>
+  <div class="verdict">
+    
+    <span class="vd vd-采纳">已采纳</span>
+    
+    
+  </div>
+</li>
+    </ol>
+    <div class="bot-foot">
+      
+      
+      <form class="mark">
+        <select name="color" aria-label="高亮颜色"><option value="YELLOW" selected>黄色高亮</option><option value="BRIGHT_GREEN" >亮绿高亮</option><option value="TURQUOISE" >青色高亮</option><option value="PINK" >粉色高亮</option></select>
+        <button class="btn primary small" >用采纳的 3 条生成标记版</button>
+      </form>
+      
+    </div>
+    
+    
+    <div id="err-ae78d4ce6526" class="inline-err"></div>
+  </div>
+</div>
+
+
+<div class="msg bot" id="m-212c6645273f">
+  <div class="avatar" aria-hidden="true">M</div>
+  <div class="bot-body">
+    <div class="filecard">
+      <span class="ficon big">DOCX</span>
+      <div class="fc-main">
+        <strong>D01_王教授访谈_推文_r02_标记版.docx</strong>
+        <small>04_作业交付 · 写入 3 处修改 · 黄色高亮 · 原稿未改动</small>
+      </div>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
+    </div>
+    <span id="open-212c6645273f" class="small"></span>
+    
+    
+    <details class="sendbox"><summary class="btn small">登记为已发…</summary>
+      <form class="stack mini row">
+        <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+        <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+        <button class="btn primary small">确认登记</button>
+      </form>
+      <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
+    </details>
+    
+    <div id="err-212c6645273f" class="inline-err"></div>
+  </div>
+</div>
+
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D01">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D01 媒体推文 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <label><input type="checkbox" name="att" value="01_原始资料/客户反馈_r01.md"><span>客户反馈_r01.md</span><small>01_原始资料</small></label>
+          
+          <label><input type="checkbox" name="att" value="01_原始资料/王教授访谈_推文_r01.docx"><span>王教授访谈_推文_r01.docx</span><small>01_原始资料</small></label>
+          
+          <label><input type="checkbox" name="att" value="03_参考文献/ZX-101_会议摘要.md"><span>ZX-101_会议摘要.md</span><small>03_参考文献</small></label>
+          
+          <label><input type="checkbox" name="att" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx"><span>D01_王教授访谈_推文_r02_标记版.docx</span><small>04_作业交付</small></label>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：王教授访谈_推文_r01.docx</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D01 媒体推文</h3><span class="pill st-在办">在办</span></div>
+    <p class="muted small">专业媒体 · 受众：专科医生</p>
+    <form class="stack" method="post" action="/c/c20261214-01/d/D01">
+      <label>状态
+        <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="按客户反馈返修 r02" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
+        <label>期限<input type="date" name="due" value="2026-12-17"></label>
+      </div>
+      <p class="small"><span class="due-soon">还有 3 天</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="file-line"><span class="ficon">DOCX</span><span>王教授访谈_推文_r01.docx<small>2026-12-14 由本人指定 · 已记下文件指纹</small></span></p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="small">2 次处理 · 共 6 条意见，已裁决 6 条</p>
+    <div class="meter"><span style="width: 100%"></span></div>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="01_原始资料/客户反馈_r01.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/客户反馈_r01.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          <span class="tag">底稿</span>
+          <button class="link" type="button" data-attach="01_原始资料/王教授访谈_推文_r01.docx">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="01_原始资料/王教授访谈_推文_r01.docx">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="03_参考文献/ZX-101_会议摘要.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="03_参考文献/ZX-101_会议摘要.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D01"><input type="hidden" name="rel" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
+      <div><dt>检索词</dt><dd>示例单抗　王教授　ZX-101</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例医学传播/学术会议_示例单抗_王教授访谈</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-01-D01" class="dlg" >
+  <form method="post" action="/c/c20261214-01/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div><div class="view work" id="v-c-c20261214-01-D02"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class="on ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例医学传播</p>
+      <h1>学术会议_示例单抗_王教授访谈</h1>
+    </div>
+    <span class="badge cls-L2" title="客户保密（大多数委托属于这一级）">L2 · 客户保密</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-01-D01" class="">
+      <span class="dot st-在办"></span>D01 媒体推文
+    </a>
+    
+    <a href="#c-c20261214-01-D02" class="on">
+      <span class="dot st-等待"></span>D02 会议纪要
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-01-D02">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    <div class="hello">
+      <h2>想让我做什么？</h2>
+      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
+      <div class="starters">
+        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
+        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
+        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
+        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D02">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D02 会议纪要 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <label><input type="checkbox" name="att" value="01_原始资料/客户反馈_r01.md"><span>客户反馈_r01.md</span><small>01_原始资料</small></label>
+          
+          <label><input type="checkbox" name="att" value="01_原始资料/王教授访谈_推文_r01.docx"><span>王教授访谈_推文_r01.docx</span><small>01_原始资料</small></label>
+          
+          <label><input type="checkbox" name="att" value="03_参考文献/ZX-101_会议摘要.md"><span>ZX-101_会议摘要.md</span><small>03_参考文献</small></label>
+          
+          <label><input type="checkbox" name="att" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx"><span>D01_王教授访谈_推文_r02_标记版.docx</span><small>04_作业交付</small></label>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：未指定</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D02 会议纪要</h3><span class="pill st-等待">等待</span></div>
+    <p class="muted small">学术会议 · 受众：专科医生</p>
+    <form class="stack" method="post" action="/c/c20261214-01/d/D02">
+      <label>状态
+        <select name="status"><option >在办</option><option selected>等待</option><option >暂停</option><option >结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="等专家确认修改" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="专家" list="owners"></label>
+        <label>期限<input type="date" name="due" value="2026-12-12"></label>
+      </div>
+      <p class="small"><span class="due-late">已过期 2 天</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="01_原始资料/客户反馈_r01.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/客户反馈_r01.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="01_原始资料/王教授访谈_推文_r01.docx">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="01_原始资料/王教授访谈_推文_r01.docx">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="03_参考文献/ZX-101_会议摘要.md">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="03_参考文献/ZX-101_会议摘要.md">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+      <li>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-14 09:04</small></span>
+        
+        <span class="factions">
+          
+          <button type="button" data-demo="正式版会把这个文件设为底稿，并记下文件指纹。" class="link">设为底稿</button>
+          
+          <button class="link" type="button" data-attach="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">附加</button>
+          <details class="inline"><summary class="link">登记已发</summary>
+            <form class="stack mini">
+              <input type="hidden" name="d" value="D02"><input type="hidden" name="rel" value="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">
+              <input name="to" placeholder="发给谁" required><input name="via" placeholder="怎么发的，如：邮件" required>
+              <input name="evidence" placeholder="凭据，如：12 月 14 日邮件" required>
+              <button class="btn small">登记</button>
+            </form>
+          </details>
+        </span>
+        
+      </li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>客户保密（大多数委托属于这一级）</dd></div>
+      <div><dt>检索词</dt><dd>示例单抗　王教授　ZX-101</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例医学传播/学术会议_示例单抗_王教授访谈</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-01-D02" class="dlg" >
+  <form method="post" action="/c/c20261214-01/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div><div class="view work" id="v-c-c20261214-04-D01" data-alias="c-c20261214-04"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class="on idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例医学传播</p>
+      <h1>病例讨论_示例单抗_秋季</h1>
+    </div>
+    <span class="badge cls-L3" title="受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）">L3 · 受限</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-04-D01" class="on">
+      <span class="dot st-结项"></span>D01 病例讨论稿
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-04-D01">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    <div class="hello">
+      <h2>想让我做什么？</h2>
+      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
+      <div class="starters">
+        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
+        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
+        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
+        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D01">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D01 病例讨论稿 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：未指定</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D01 病例讨论稿</h3><span class="pill st-结项">结项</span></div>
+    <p class="muted small">学术会议 · 受众：专科医生</p>
+    <form class="stack" method="post" action="/c/c20261214-04/d/D01">
+      <label>状态
+        <select name="status"><option >在办</option><option >等待</option><option >暂停</option><option selected>结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="已交付" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
+        <label>期限<input type="date" name="due" value=""></label>
+      </div>
+      <p class="small"><span class="due-none">未给期限</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li class="muted small">文件夹里还没有文件。</li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>受限（含可识别的患者信息、机密方案或受限资料，不会交给自动复核）</dd></div>
+      <div><dt>检索词</dt><dd>病例</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例医学传播/病例讨论_示例单抗_秋季</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-04-D01" class="dlg" >
+  <form method="post" action="/c/c20261214-04/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div><div class="view work" id="v-c-c20261214-03-D01" data-alias="c-c20261214-03"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class="on ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class=" ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例学会</p>
+      <h1>年会_综述_免疫治疗进展</h1>
+    </div>
+    <span class="badge cls-L0" title="公开资料（已公开发表、可随意引用）">L0 · 公开资料</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-03-D01" class="on">
+      <span class="dot st-在办"></span>D01 综述
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-03-D01">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    <div class="hello">
+      <h2>想让我做什么？</h2>
+      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
+      <div class="starters">
+        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
+        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
+        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
+        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D01">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D01 综述 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：未指定</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D01 综述</h3><span class="pill st-在办">在办</span></div>
+    <p class="muted small">期刊 · 受众：全科医生</p>
+    <form class="stack" method="post" action="/c/c20261214-03/d/D01">
+      <label>状态
+        <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="按审稿意见改第三节" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
+        <label>期限<input type="date" name="due" value="2026-12-14"></label>
+      </div>
+      <p class="small"><span class="due-soon">今天到期</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li class="muted small">文件夹里还没有文件。</li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>公开资料（已公开发表、可随意引用）</dd></div>
+      <div><dt>检索词</dt><dd>年会　综述</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例学会/年会_综述_免疫治疗进展</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-03-D01" class="dlg" >
+  <form method="post" action="/c/c20261214-03/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div><div class="view work" id="v-c-c20261214-02-D01" data-alias="c-c20261214-02"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class="on ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例药企医学部</p>
+      <h1>患教_示例降糖药_患者手册</h1>
+    </div>
+    <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-02-D01" class="on">
+      <span class="dot st-在办"></span>D01 患者教育材料
+    </a>
+    
+    <a href="#c-c20261214-02-D02" class="">
+      <span class="dot st-暂停"></span>D02 幻灯片
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-02-D01">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    <div class="hello">
+      <h2>想让我做什么？</h2>
+      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
+      <div class="starters">
+        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
+        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
+        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
+        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D01">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D01 患者教育材料 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：未指定</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D01 患者教育材料</h3><span class="pill st-在办">在办</span></div>
+    <p class="muted small">患者手册 · 受众：患者及家属</p>
+    <form class="stack" method="post" action="/c/c20261214-02/d/D01">
+      <label>状态
+        <select name="status"><option selected>在办</option><option >等待</option><option >暂停</option><option >结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
+        <label>期限<input type="date" name="due" value="2026-12-26"></label>
+      </div>
+      <p class="small"><span class="due-ok">还有 12 天</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li class="muted small">文件夹里还没有文件。</li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>内部一般（不涉及客户机密）</dd></div>
+      <div><dt>检索词</dt><dd>糖尿病　患教</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例药企医学部/患教_示例降糖药_患者手册</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-02-D01" class="dlg" >
+  <form method="post" action="/c/c20261214-02/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div><div class="view work" id="v-c-c20261214-02-D02"><div class="shell">
+  <aside class="side" aria-label="委托列表">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">M</span>MedEditor</a>
+    <a class="btn primary block" href="#intake">＋ 接新稿</a>
+    <nav class="side-nav">
+      <a href="#home" >总览</a>
+    </nav>
+    <div class="side-head">委托</div>
+    <input class="side-search" type="search" placeholder="筛选委托" aria-label="筛选委托" data-filter=".side-list a">
+    <div class="side-list">
+      
+      
+      <a href="#c-c20261214-01" class=" ">
+        <span class="s-title">学术会议_示例单抗_王教授访谈</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-late">已过期 2 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-03" class=" ">
+        <span class="s-title">年会_综述_免疫治疗进展</span>
+        <span class="s-sub"><span>示例学会</span><span class="due-soon">今天到期</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-02" class="on ">
+        <span class="s-title">患教_示例降糖药_患者手册</span>
+        <span class="s-sub"><span>示例药企医学部</span><span class="due-ok">还有 12 天</span></span>
+      </a>
+      
+      
+      
+      <a href="#c-c20261214-04" class=" idle">
+        <span class="s-title">病例讨论_示例单抗_秋季</span>
+        <span class="s-sub"><span>示例医学传播</span><span class="due-none"></span></span>
+      </a>
+      
+      
+    </div>
+    <nav class="side-foot">
+      <a href="#settings" >设置</a>
+    </nav>
+  </aside>
+  
+<main class="convo">
+  <header class="convo-head">
+    <div class="convo-title">
+      <p class="eyebrow">示例药企医学部</p>
+      <h1>患教_示例降糖药_患者手册</h1>
+    </div>
+    <span class="badge cls-L1" title="内部一般（不涉及客户机密）">L1 · 内部一般</span>
+  </header>
+  <nav class="dtabs" aria-label="交付物">
+    
+    <a href="#c-c20261214-02-D01" class="">
+      <span class="dot st-在办"></span>D01 患者教育材料
+    </a>
+    
+    <a href="#c-c20261214-02-D02" class="on">
+      <span class="dot st-暂停"></span>D02 幻灯片
+    </a>
+    
+    <a href="#add" class="add" data-open="add-dlg-c-c20261214-02-D02">＋ 交付物</a>
+  </nav>
+
+  <div class="thread" id="thread">
+    
+    
+    <div class="hello">
+      <h2>想让我做什么？</h2>
+      <p>在下面用中文说就行。我会把材料交给 Codex 处理，结果逐条给你确认，不会直接改动原稿。</p>
+      <div class="starters">
+        <button type="button" class="starter" data-fill="审一下这稿，重点看数据和术语">审一下这稿<small>逐条列出问题，不改原稿</small></button>
+        <button type="button" class="starter" data-fill="按附上的反馈返修，只改反馈提到的地方">按反馈返修<small>附上反馈文件，给出修改清单</small></button>
+        <button type="button" class="starter" data-fill="统一全文术语和缩写，首次出现给全称">统一术语<small>首次出现给全称，后文用缩写</small></button>
+        <button type="button" class="starter" data-fill="检查结论表述是否超出研究证据">核对证据强度<small>探索性结果不能写成确证</small></button>
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <form class="composer" id="composer">
+    <input type="hidden" name="d" value="D02">
+    <div id="composer-msg" class="composer-msg"></div>
+    <div class="att-chips" id="att-chips"></div>
+    <textarea name="text" rows="2" placeholder="对 D02 幻灯片 说点什么，例如：按这份反馈返修 r02" aria-label="指令" data-submit-on-enter></textarea>
+    <div class="composer-bar">
+      <details class="att-pick">
+        <summary class="btn ghost small">＋ 附加文件</summary>
+        <div class="att-menu">
+          
+          <p class="muted">委托文件夹里还没有可用的文件。</p>
+          
+        </div>
+      </details>
+      <div class="seg small" role="radiogroup" aria-label="方式">
+        <label><input type="radio" name="mode" value="auto" checked><span>自动判断</span></label>
+        <label><input type="radio" name="mode" value="review"><span>审阅</span></label>
+        <label><input type="radio" name="mode" value="draft"><span>修改</span></label>
+      </div>
+      <span class="hint">底稿：未指定</span>
+      <button class="btn primary send" aria-label="发送">发送</button>
+    </div>
+  </form>
+</main>
+
+<aside class="panel" aria-label="交付物信息">
+  <div id="panel-msg"></div>
+  
+
+  <section class="card">
+    <div class="card-head"><h3>D02 幻灯片</h3><span class="pill st-暂停">暂停</span></div>
+    <p class="muted small">院内培训 · 受众：患者及家属</p>
+    <form class="stack" method="post" action="/c/c20261214-02/d/D02">
+      <label>状态
+        <select name="status"><option >在办</option><option >等待</option><option selected>暂停</option><option >结项</option></select>
+      </label>
+      <label>下一步<input type="text" name="next" value="通读来稿，确认要求" placeholder="例如：等客户确认第二问"></label>
+      <div class="two">
+        <label>谁行动<input type="text" name="owner" value="我" list="owners"></label>
+        <label>期限<input type="date" name="due" value=""></label>
+      </div>
+      <p class="small"><span class="due-none">未给期限</span></p>
+      <button class="btn small">保存</button>
+    </form>
+    <datalist id="owners"><option>我</option><option>客户</option><option>专家</option><option>对接人</option></datalist>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>底稿</h3></div>
+    
+    <p class="muted small">还没有指定。在下方文件列表里点“设为底稿”。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>复核记录</h3></div>
+    
+    <p class="muted small">还没有。对话里的审阅和修改结果会记在这里。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>已发</h3><span class="muted small">0 次</span></div>
+    
+    <p class="muted small">还没有登记。</p>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>文件</h3>
+      <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中打开</button>
+    </div>
+    <span id="open-msg" class="small"></span>
+    <ul class="files">
+      
+      <li class="muted small">文件夹里还没有文件。</li>
+      
+    </ul>
+  </section>
+
+  <section class="card facts">
+    <dl>
+      <div><dt>保密级别</dt><dd>内部一般（不涉及客户机密）</dd></div>
+      <div><dt>检索词</dt><dd>糖尿病　患教</dd></div>
+      <div><dt>文件夹</dt><dd class="path">01-医学作业/示例药企医学部/患教_示例降糖药_患者手册</dd></div>
+    </dl>
+  </section>
+</aside>
+
+<dialog id="add-dlg-c-c20261214-02-D02" class="dlg" >
+  <form method="post" action="/c/c20261214-02/add">
+    <h2>添加交付物</h2>
+    
+    <div class="grid">
+  <label><span>交付物类型 <em>必填</em></span>
+    <input type="text" name="type" value="" list="types" required placeholder="例如：媒体推文">
+  </label>
+  <label><span>交付渠道 <em>必填</em></span>
+    <input type="text" name="channel" value="" list="channels" required placeholder="例如：专业媒体">
+  </label>
+  <label>期限
+    <input type="date" name="due" value="">
+    <small>客户没给期限就留空</small>
+  </label>
+  <label>谁行动
+    <input type="text" name="owner" value="我" list="owners" placeholder="我">
+  </label>
+  <label class="wide">下一步
+    <input type="text" name="next" value="" placeholder="留空则为：通读来稿，确认要求">
+  </label>
+</div>
+<datalist id="types"><option>媒体推文</option><option>会议纪要</option><option>专家访谈稿</option><option>患者教育材料</option><option>幻灯片</option><option>综述</option></datalist>
+<datalist id="channels"><option>专业媒体</option><option>公众号</option><option>学术会议</option><option>期刊</option><option>院内培训</option><option>患者手册</option></datalist>
+    <div class="actions"><button class="btn primary">添加</button><button class="btn ghost" type="button" data-close>取消</button></div>
+  </form>
+</dialog>
+
+</div></div>
+</div>
+<div id="toast" class="toast-slot" aria-live="polite"></div>
+<script>// Small progressive enhancements. Every action still works as a plain form or link.
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  window.composerReset = (f) => {
+    f.reset();
+    $('#att-chips').innerHTML = '';
+    $('#composer-msg').innerHTML = '';
+    const t = $('#thread'); if (t) t.scrollTop = t.scrollHeight;
+    const h = $('.hello'); if (h) h.remove();
+  };
+  const syncChips = () => {
+    const box = $('#att-chips'); if (!box) return;
+    box.innerHTML = '';
+    document.querySelectorAll('#composer input[name=att]:checked').forEach(c => {
+      const s = document.createElement('span'); s.className = 'chip';
+      s.textContent = c.closest('label').querySelector('span').textContent;
+      box.append(s);
+    });
+  };
+  document.addEventListener('change', e => { if (e.target.matches('#composer input[name=att]')) syncChips(); });
+  document.addEventListener('click', e => {
+    const fill = e.target.closest('[data-fill]');
+    if (fill) { const ta = $('#composer textarea'); ta.value = fill.dataset.fill; ta.focus(); }
+    const att = e.target.closest('[data-attach]');
+    if (att) {
+      const c = [...document.querySelectorAll('#composer input[name=att]')].find(x => x.value === att.dataset.attach);
+      if (c) { c.checked = true; syncChips(); $('#composer textarea').focus(); }
+    }
+    const open = e.target.closest('[data-open]');
+    if (open) { e.preventDefault(); document.getElementById(open.dataset.open).showModal(); }
+    if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.matches('[data-submit-on-enter]')) {
+      e.preventDefault(); e.target.form.requestSubmit();
+    }
+  });
+  document.addEventListener('input', e => {
+    const f = e.target.closest('[data-filter]'); if (!f) return;
+    const w = f.value.trim();
+    document.querySelectorAll(f.dataset.filter).forEach(a => { a.hidden = w && !a.textContent.includes(w); });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const t = $('#thread'); if (t) t.scrollTop = t.scrollHeight;
+    const d = $('dialog[data-autopen]'); if (d) d.showModal();
+  });
+}
+</script>
 <script>
 {
+  const $ = (s, r = document) => r.querySelector(s);
   const views = [...document.querySelectorAll('.view')];
   const show = () => {
-    const [id, sub] = (location.hash.slice(1) || 'board').split('--');
-    const v = views.find(x => x.id === 'v-' + id) || views[0];
+    const id = location.hash.slice(1) || 'home';
+    const v = views.find(x => x.id === 'v-' + id) || views.find(x => x.dataset.alias === id) || views[0];
     views.forEach(x => x.classList.toggle('on', x === v));
-    document.querySelectorAll('.top nav a').forEach(a =>
-      a.classList.toggle('on', a.getAttribute('href') === '#' + (v.dataset.nav || '')));
-    const anchor = sub ? document.getElementById(v.id + '-' + sub) : null;
-    (anchor || document.body).scrollIntoView();
+    const t = v.querySelector('.thread'); if (t) t.scrollTop = t.scrollHeight;
   };
   addEventListener('hashchange', show);
   show();
 
-  const board = document.getElementById('v-board');
-  const filter = () => {
-    const st = board.querySelector('input[name=show]:checked').value;
-    const want = {'进行中': ['在办', '等待'], '暂停': ['暂停'], '结项': ['结项']}[st];
-    const words = board.querySelector('input[name=q]').value.trim().split(/\s+/).filter(Boolean);
-    let n = 0;
-    board.querySelectorAll('tbody tr').forEach(tr => {
-      const ok = (!want || want.includes(tr.dataset.status)) && words.every(w => tr.textContent.includes(w));
-      tr.hidden = !ok; n += ok;
-    });
-    board.querySelector('table').hidden = !n;
-    board.querySelector('.demo-empty').hidden = !!n;
+  let timer;
+  const toast = (text) => {
+    const slot = $('#toast');
+    slot.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'toast info'; d.textContent = text; slot.append(d);
+    clearTimeout(timer); timer = setTimeout(() => { slot.innerHTML = ''; }, 3200);
   };
-  board.querySelector('form.filters').addEventListener('input', filter);
-  board.querySelector('form.filters').addEventListener('submit', e => e.preventDefault());
-  filter();
 
-  document.querySelectorAll('form:not(.filters)').forEach(f => f.addEventListener('submit', e => {
+  // home board: filter on the client
+  document.querySelectorAll('form.filters').forEach(f => {
+    const run = () => {
+      const st = f.querySelector('input[name=show]:checked').value;
+      const want = {'进行中': ['在办', '等待'], '暂停': ['暂停'], '结项': ['结项']}[st];
+      const words = f.querySelector('input[name=q]').value.trim().split(/\s+/).filter(Boolean);
+      const box = f.parentElement;
+      let n = 0;
+      box.querySelectorAll('tbody tr').forEach(tr => {
+        const ok = (!want || want.includes(tr.dataset.status)) && words.every(w => tr.textContent.includes(w));
+        tr.hidden = !ok; n += ok;
+      });
+      box.querySelector('.table-wrap').hidden = !n;
+      box.querySelector('.demo-empty').hidden = !!n;
+    };
+    f.addEventListener('input', run);
+    f.addEventListener('submit', e => { e.preventDefault(); run(); });
+    run();
+  });
+
+  // verdicts toggle on the page only
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    const msg = b.closest('.msg');
+    const items = b.closest('.item') ? [b.closest('.item')] : [...msg.querySelectorAll('.item.v-open')];
+    items.forEach(it => {
+      it.className = 'item v-' + b.dataset.v;
+      const s = document.createElement('span'); s.className = 'vd vd-' + b.dataset.v; s.textContent = '已' + b.dataset.v;
+      it.querySelector('.verdict').replaceChildren(s);
+    });
+  });
+
+  // composer: show the instruction, explain what the real app does
+  document.querySelectorAll('form.composer').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
-    let m = f.querySelector('.demo-msg');
-    if (!m) { m = document.createElement('span'); m.className = 'demo-msg'; f.querySelector('.actions').append(m); }
-    m.textContent = '预览版不会保存。正式版会在这里保存并更新看板。';
+    const ta = f.querySelector('textarea');
+    const text = ta.value.trim();
+    if (!text) { toast('先写下要做什么，例如“审一下这稿”。'); return; }
+    const thread = f.closest('.convo').querySelector('.thread');
+    const hello = thread.querySelector('.hello'); if (hello) hello.remove();
+    const u = document.createElement('div'); u.className = 'msg user';
+    const bub = document.createElement('div'); bub.className = 'bubble'; bub.textContent = text; u.append(bub);
+    const bot = document.createElement('div'); bot.className = 'msg bot';
+    bot.innerHTML = '<div class="avatar">M</div><div class="bot-body"><div class="bot-head"><span class="mode mode-review">预览</span></div>' +
+      '<p class="summary">这是预览版，不会真的执行。正式版会在这里把材料交给 Codex，显示“准备材料 → 交给 Codex 处理 → 检查结果”的进度，' +
+      '然后列出逐条意见或修改，供你采纳或否决。</p></div>';
+    thread.append(u, bot);
+    thread.scrollTop = thread.scrollHeight;
+    f.reset();
+    const chips = f.querySelector('.att-chips'); if (chips) chips.innerHTML = '';
   }));
-  document.querySelectorAll('[data-demo-open]').forEach(b => b.addEventListener('click', () => {
-    b.parentElement.querySelector('.demo-open').textContent = '正式版会在访达中打开这个文件夹。';
-  }));
+
+  // every other action
+  document.addEventListener('submit', e => {
+    if (e.defaultPrevented) return;
+    e.preventDefault();
+    toast('预览版不会保存。正式版会在这里保存，并更新续作单。');
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-demo]');
+    if (b) { e.preventDefault(); toast(b.dataset.demo); }
+  });
 }
 </script>
 </body>
