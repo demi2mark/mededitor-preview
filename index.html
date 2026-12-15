@@ -133,7 +133,7 @@ small, .small { font-size: 12px; }
 .mascot { display: block; border-radius: 50%; flex: none; object-fit: cover; box-shadow: 0 2px 10px rgba(80, 48, 96, .18); }
 .logo .mascot, .avatar .mascot { width: 100%; height: 100%; border-radius: inherit; box-shadow: none; }
 .logo, .avatar { overflow: hidden; padding: 0; }
-.brand-text { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; line-height: 1.2; }
 .brand-text b { font-weight: 600; }
 .brand-sub { font-size: 11px; font-weight: 400; color: var(--t3); white-space: nowrap; }
 
@@ -209,6 +209,9 @@ body.work .shell { grid-template-columns: 296px minmax(0, 1fr) 340px; }
 .side-top { display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; color: var(--t1); padding: 2px 6px; }
 .brand:hover { text-decoration: none; }
+.brand-row { display: inline-flex; align-items: baseline; gap: 6px; }
+.ver-tag { font-size: 11px; font-weight: 500; color: var(--t3); background: var(--card-sel);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; line-height: 1.5; }
 .logo { width: 24px; height: 24px; border-radius: 8px; background: var(--accent-grad); color: #0B1320; display: grid; place-items: center;
   font-size: 13px; font-weight: 700; }
 .side-close, .side-opener, .scrim { display: none; }
@@ -997,12 +1000,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 <body>
 <svg class="mascot-defs" style="display:none" aria-hidden="true"><defs><symbol id="mascot" viewBox="0 0 64 64"><image href="data:image/jpeg;base64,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" width="64" height="64" preserveAspectRatio="xMidYMid slice"/></symbol></defs></svg>
 <div class="sky" aria-hidden="true"></div>
-<div class="demo-banner">预览版 · 所有委托、药名和数据都是虚构示例。可以点击、填写、试着发消息，但不会保存或执行任何操作。正式版在本机运行，资料只留在自己的电脑上。</div>
+<div class="demo-banner">预览版 v0.1.0（更新于 2026-12-15 00:20）· 所有委托、药名和数据都是虚构示例。可以点击、填写、试着发消息，但不会保存或执行任何操作。正式版在本机运行，资料只留在自己的电脑上。</div>
 <div class="views">
 <div class="view " id="v-home"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -1461,7 +1464,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-intake"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -1804,7 +1807,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-settings"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -2233,7 +2236,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -2375,7 +2378,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-migrate"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -2586,7 +2589,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-efficiency"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -2783,7 +2786,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-byline"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -2956,7 +2959,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-interview"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3129,7 +3132,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-case-post"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3302,7 +3305,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-slides"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3475,7 +3478,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-proofread"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3647,7 +3650,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-script"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3820,7 +3823,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-table"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -3993,7 +3996,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-prompt-image"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -4166,7 +4169,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-library"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -4335,7 +4338,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-library-new"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -4531,7 +4534,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-lib-r20261215-02"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -4713,7 +4716,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-lib-r20261215-01"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -4902,7 +4905,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search-0"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -5086,14 +5089,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261215-01-D01">
           <span class="r-main">D01 底稿设为“<mark>王教授</mark>访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:07</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261215-01-D01">
           <span class="r-main">D01_<mark>王教授</mark>访谈_推文_r02_标记版.docx</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:07</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
@@ -5105,7 +5108,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search-1"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -5290,7 +5293,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search-2"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -5510,7 +5513,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261215-01-D01">
           <span class="r-main">…给的数据表 〔研究 r20261215-01：<mark>ZX-101</mark> 示例单抗 II 期单…〕</span>
-          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:07</small>
+          <small>示例医学传播 · 学术会议_示例单抗_王教授访谈 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
@@ -5522,7 +5525,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search-3"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -5747,14 +5750,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261215-02-D01">
           <span class="r-main">D01 底稿设为“降糖药<mark>患者</mark>手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:07</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261215-02-D01">
           <span class="r-main">发起盲审：<mark>患者</mark>能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:07</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
@@ -5766,7 +5769,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-search-4"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -5910,14 +5913,14 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <li>
         <a href="#c-c20261215-03-D01">
           <span class="r-main">发起<mark>盲审</mark>：重点看结论强度和数据表述</span>
-          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-15 00:07</small>
+          <small>示例学会 · 年会_综述_免疫治疗进展 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
       <li>
         <a href="#c-c20261215-02-D01">
           <span class="r-main">发起<mark>盲审</mark>：患者能不能看懂，有没有不安全的说法</span>
-          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:07</small>
+          <small>示例药企医学部 · 患教_示例降糖药_患者手册 · D01 · 12-15 00:20</small>
         </a>
       </li>
       
@@ -5929,7 +5932,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-01-D01" data-alias="c-c20261215-01"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -6091,11 +6094,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
 
 
-<div class="msg note" id="m-1ee9c2d11087"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-f51e0c0e1441"><p>D01 底稿设为“王教授访谈_推文_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
 
-<div class="msg user" id="m-1359cd1de7c8">
+<div class="msg user" id="m-f49cdc3f183c">
   <div class="bubble">审一下这稿，重点看数据和结论表述</div>
   
   
@@ -6103,7 +6106,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot" id="m-34aa5319a2a5" >
+<div class="msg bot" id="m-51c238daaecc" >
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6140,7 +6143,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/34aa5319a2a5/i/0/cite" data-cite-msg="m-34aa5319a2a5">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/51c238daaecc/i/0/cite" data-cite-msg="m-51c238daaecc">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -6161,7 +6164,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/34aa5319a2a5/i/1/cite" data-cite-msg="m-34aa5319a2a5">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/51c238daaecc/i/1/cite" data-cite-msg="m-51c238daaecc">引用研究</button>
   </div>
 </li><li class="item v-否决">
   
@@ -6182,7 +6185,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-否决">已否决</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/34aa5319a2a5/i/2/cite" data-cite-msg="m-34aa5319a2a5">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/51c238daaecc/i/2/cite" data-cite-msg="m-51c238daaecc">引用研究</button>
   </div>
 </li>
     </ol>
@@ -6192,13 +6195,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-34aa5319a2a5" class="inline-err"></div>
+    <div id="err-51c238daaecc" class="inline-err"></div>
   </div>
 </div>
 
 
 
-<div class="msg user" id="m-e017046ccc45">
+<div class="msg user" id="m-7e2d39b027f4">
   <div class="bubble">按客户反馈返修，只改反馈提到的地方</div>
   <div class="att-row"><span class="chip">客户反馈_r01.md</span></div>
   
@@ -6206,7 +6209,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot" id="m-24aa1236ccdb" >
+<div class="msg bot" id="m-1782073682d4" >
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6239,7 +6242,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/24aa1236ccdb/i/0/cite" data-cite-msg="m-24aa1236ccdb">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/1782073682d4/i/0/cite" data-cite-msg="m-1782073682d4">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -6256,7 +6259,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/24aa1236ccdb/i/1/cite" data-cite-msg="m-24aa1236ccdb">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/1782073682d4/i/1/cite" data-cite-msg="m-1782073682d4">引用研究</button>
   </div>
 </li><li class="item v-采纳">
   
@@ -6273,7 +6276,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <span class="vd vd-采纳">已采纳</span>
     
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/24aa1236ccdb/i/2/cite" data-cite-msg="m-24aa1236ccdb">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/1782073682d4/i/2/cite" data-cite-msg="m-1782073682d4">引用研究</button>
   </div>
 </li>
     </ol>
@@ -6290,13 +6293,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-24aa1236ccdb" class="inline-err"></div>
+    <div id="err-1782073682d4" class="inline-err"></div>
   </div>
 </div>
 
 
 
-<div class="msg bot" id="m-8a37cee4aa1c">
+<div class="msg bot" id="m-caed33770151">
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="filecard">
@@ -6308,7 +6311,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <a class="btn ghost small" href="#doc-11">对照底稿</a>
       <button type="button" data-demo="正式版会在访达中打开对应的文件或文件夹。" class="btn ghost small">在访达中显示</button>
     </div>
-    <span id="open-8a37cee4aa1c" class="small"></span>
+    <span id="open-caed33770151" class="small"></span>
     
     
     
@@ -6324,13 +6327,13 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       <p class="muted small">会把这个文件的原样副本存进“已发”，并记入续作单。应用不会替你发送。</p>
     </details>
     
-    <div id="err-8a37cee4aa1c" class="inline-err"></div>
+    <div id="err-caed33770151" class="inline-err"></div>
   </div>
 </div>
 
 
 
-<div class="msg user" id="m-641e84873be5">
+<div class="msg user" id="m-20aa621e7e79">
   <div class="bubble">核对一下客户给的数据表 <a class="cite" href="#lib-r20261215-01">〔研究 r20261215-01：ZX-101 示例单抗 II 期单…〕</a></div>
   <div class="att-row"><span class="chip">ZX-101_数据表.xlsx</span></div>
   
@@ -6338,7 +6341,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot" id="m-0b4558a3342b" >
+<div class="msg bot" id="m-dbe94d7caa42" >
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="bot-head">
@@ -6397,7 +6400,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/0b4558a3342b/i/0/cite" data-cite-msg="m-0b4558a3342b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/dbe94d7caa42/i/0/cite" data-cite-msg="m-dbe94d7caa42">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -6418,7 +6421,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/0b4558a3342b/i/1/cite" data-cite-msg="m-0b4558a3342b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/dbe94d7caa42/i/1/cite" data-cite-msg="m-dbe94d7caa42">引用研究</button>
   </div>
 </li><li class="item v-open">
   
@@ -6439,7 +6442,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <button class="btn small ok-btn" data-v="采纳">采纳</button>
     <button class="btn small ghost" data-v="否决">否决</button>
     
-    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/0b4558a3342b/i/2/cite" data-cite-msg="m-0b4558a3342b">引用研究</button>
+    <button type="button" class="link cite-add" data-cite-open="/c/c20261215-01/m/dbe94d7caa42/i/2/cite" data-cite-msg="m-dbe94d7caa42">引用研究</button>
   </div>
 </li>
     </ol>
@@ -6452,7 +6455,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     </div>
     
     
-    <div id="err-0b4558a3342b" class="inline-err"></div>
+    <div id="err-dbe94d7caa42" class="inline-err"></div>
   </div>
 </div>
 
@@ -6677,7 +6680,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -6700,7 +6703,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -6721,7 +6724,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-15 00:07</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -6744,7 +6747,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-15 00:07</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -6767,7 +6770,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-15 00:07</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7022,7 +7025,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-01-D02"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -7368,7 +7371,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/客户反馈_r01.md">客户反馈_r01.md<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7391,7 +7394,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/王教授访谈_推文_r01.docx">王教授访谈_推文_r01.docx<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7414,7 +7417,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-15 00:07</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_会议摘要.md">ZX-101_会议摘要.md<small>03_参考文献 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7437,7 +7440,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-15 00:07</small></span>
+        <span class="fname" title="03_参考文献/ZX-101_数据表.xlsx">ZX-101_数据表.xlsx<small>03_参考文献 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7460,7 +7463,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-15 00:07</small></span>
+        <span class="fname" title="04_作业交付/D01_王教授访谈_推文_r02_标记版.docx">D01_王教授访谈_推文_r02_标记版.docx<small>04_作业交付 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -7715,7 +7718,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-04-D01" data-alias="c-c20261215-04"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -8461,7 +8464,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-03-D01" data-alias="c-c20261215-03"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -8619,11 +8622,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
 
 
-<div class="msg note" id="m-98a7851856b0"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-3f7731b77135"><p>D01 底稿设为“免疫治疗综述_r01.docx”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
 
-<div class="msg user" id="m-a1af42d54428">
+<div class="msg user" id="m-b49aa2c539c5">
   <div class="bubble">发起盲审：重点看结论强度和数据表述</div>
   
   
@@ -8634,7 +8637,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-5c866b1d7eb2" >
+<div class="msg bot wide" id="m-439302e18e84" >
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="bot-head">
@@ -8653,9 +8656,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         <span><b>2</b> / 6 已裁决</span>
       </div>
       <div class="seg small adj-filter" role="radiogroup" aria-label="筛选">
-        <label><input type="radio" name="f-5c866b1d7eb2" value="all" checked><span>全部</span></label>
-        <label><input type="radio" name="f-5c866b1d7eb2" value="open"><span>未裁决</span></label>
-        <label><input type="radio" name="f-5c866b1d7eb2" value="single"><span>仅一人提到</span></label>
+        <label><input type="radio" name="f-439302e18e84" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="f-439302e18e84" value="open"><span>未裁决</span></label>
+        <label><input type="radio" name="f-439302e18e84" value="single"><span>仅一人提到</span></label>
       </div>
     </div>
     
@@ -8955,7 +8958,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
               >按采纳的 2 处让主模型出修改清单</button>
     </div>
     
-    <div id="err-5c866b1d7eb2" class="inline-err"></div>
+    <div id="err-439302e18e84" class="inline-err"></div>
   </div>
 </div>
 
@@ -9130,7 +9133,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/免疫治疗综述_r01.docx">免疫治疗综述_r01.docx<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -9383,7 +9386,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-02-D01" data-alias="c-c20261215-02"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -9545,11 +9548,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     
 
 
-<div class="msg note" id="m-67fde6ce6a0c"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
+<div class="msg note" id="m-d6da0508b3d6"><p>D01 底稿设为“降糖药患者手册_r01.md”，已记下文件指纹；之后文件若被改动会提示。</p></div>
 
 
 
-<div class="msg user" id="m-382cb471d8b9">
+<div class="msg user" id="m-e05f63a8becc">
   <div class="bubble">发起盲审：患者能不能看懂，有没有不安全的说法</div>
   
   
@@ -9560,7 +9563,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
 
 
-<div class="msg bot wide" id="m-4574037851ab" >
+<div class="msg bot wide" id="m-5258e3db49d2" >
   <div class="avatar" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></div>
   <div class="bot-body">
     <div class="bot-head">
@@ -9579,12 +9582,12 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
             
           </span>
         </div>
-        <p class="t3 small">揭晓前不显示内容 · 00:07 交回</p>
+        <p class="t3 small">揭晓前不显示内容 · 00:20 交回</p>
         
         
         
         
-        <div id="err-4574037851ab-codex" class="inline-err"></div>
+        <div id="err-5258e3db49d2-codex" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -9605,11 +9608,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-4574037851ab-antigravity">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-5258e3db49d2-antigravity">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-4574037851ab-antigravity" class="small"></span>
+          <span id="pkgmsg-5258e3db49d2-antigravity" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-4574037851ab-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
+        <textarea class="pkg" id="pkg-5258e3db49d2-antigravity" readonly hidden># 审阅任务（审阅者：Antigravity）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -9681,7 +9684,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-4574037851ab-antigravity" class="inline-err"></div>
+        <div id="err-5258e3db49d2-antigravity" class="inline-err"></div>
       </div>
       
       <div class="rev rev-waiting">
@@ -9702,11 +9705,11 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           <li>把它回复的整张表格复制回来，粘到下面。</li>
         </ol>
         <div class="pkg-actions">
-          <button class="btn small" type="button" data-copy="#pkg-4574037851ab-claude">复制任务包</button>
+          <button class="btn small" type="button" data-copy="#pkg-5258e3db49d2-claude">复制任务包</button>
           <button class="btn ghost small">在访达中显示</button>
-          <span id="pkgmsg-4574037851ab-claude" class="small"></span>
+          <span id="pkgmsg-5258e3db49d2-claude" class="small"></span>
         </div>
-        <textarea class="pkg" id="pkg-4574037851ab-claude" readonly hidden># 审阅任务（审阅者：Claude）
+        <textarea class="pkg" id="pkg-5258e3db49d2-claude" readonly hidden># 审阅任务（审阅者：Claude）
 
 你是独立审阅者。只依据下面的稿件判断，不要联网查找，也不要参考任何其他人的意见。
 
@@ -9778,7 +9781,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
           </div>
         </form>
         
-        <div id="err-4574037851ab-claude" class="inline-err"></div>
+        <div id="err-5258e3db49d2-claude" class="inline-err"></div>
       </div>
       
     </div>
@@ -9789,7 +9792,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       
     </div>
     
-    <div id="err-4574037851ab" class="inline-err"></div>
+    <div id="err-5258e3db49d2" class="inline-err"></div>
   </div>
 </div>
 
@@ -9957,7 +9960,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           <span class="tag">底稿</span>
@@ -9978,7 +9981,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -10233,7 +10236,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view work" id="v-c-c20261215-02-D02"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -10580,7 +10583,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     <ul class="files">
       
       <li>
-        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/降糖药患者手册_r01.md">降糖药患者手册_r01.md<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -10603,7 +10606,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
       </li>
       
       <li>
-        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-15 00:07</small></span>
+        <span class="fname" title="01_原始资料/院内培训_讲稿_r01.pptx">院内培训_讲稿_r01.pptx<small>01_原始资料 · 12-15 00:20</small></span>
         
         <span class="factions">
           
@@ -10858,7 +10861,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-1"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11030,7 +11033,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-2"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11219,7 +11222,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-3"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11379,7 +11382,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-4"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11548,7 +11551,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-5"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11717,7 +11720,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-6"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -11889,7 +11892,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-7"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12061,7 +12064,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-8"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12233,7 +12236,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-9"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12405,7 +12408,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-10"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12577,7 +12580,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-11"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12766,7 +12769,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-12"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -12935,7 +12938,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-13"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13107,7 +13110,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-14"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13267,7 +13270,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-15"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13436,7 +13439,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-16"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13625,7 +13628,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-17"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13794,7 +13797,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-18"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -13963,7 +13966,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-19"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14135,7 +14138,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-20"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14295,7 +14298,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-21"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14464,7 +14467,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-22"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14636,7 +14639,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-23"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14791,7 +14794,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-24"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -14963,7 +14966,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-25"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15135,7 +15138,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-26"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15307,7 +15310,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-27"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15479,7 +15482,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-28"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15651,7 +15654,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-29"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15823,7 +15826,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-30"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -15992,7 +15995,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-31"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -16161,7 +16164,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-32"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -16342,7 +16345,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-33"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -16511,7 +16514,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-34"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
@@ -16680,7 +16683,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 </div></div><div class="view " id="v-doc-35"><div class="shell">
   <aside class="side" id="side" aria-label="委托列表">
     <div class="side-top">
-      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><b>MedEditor</b><small class="brand-sub">我的工作空间</small></span></a>
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg class="mascot" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg></span><span class="brand-text"><span class="brand-row"><b>MedEditor</b><span class="ver-tag" title="当前版本">v0.1.0</span></span><small class="brand-sub">我的工作空间</small></span></a>
       <button class="icon-btn side-close" type="button" data-side="close" aria-label="收起侧栏"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/>
 </svg></button>
     </div>
